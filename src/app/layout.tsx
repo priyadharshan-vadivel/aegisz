@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontMono, fontSans } from "@/styles/fonts";
 import { companyLinkedIn, site } from "@/content/site";
-import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CardGlowTracker } from "@/components/motion/CardGlowTracker";
@@ -46,14 +46,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${fontSans.variable} ${fontMono.variable}`}>
+    <html lang="en-IN" data-theme="dark" className={`${fontSans.variable} ${fontMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <script
           type="application/ld+json"
           // Static object built from site constants, never user input. Escape "<" so it can't close the tag.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
         />
-        <ThemeProvider>
+        <MotionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <CardGlowTracker />
-        </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

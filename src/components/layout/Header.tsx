@@ -8,7 +8,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { Wordmark } from "@/components/brand/Logo";
 import { demoCta, mainNav } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
 
 export function isActive(pathname: string, href: string) {
@@ -62,7 +61,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ThemeToggle />
           <LinkButton href={demoCta.href} size="sm" className="hidden sm:inline-flex">
             {demoCta.label}
           </LinkButton>
