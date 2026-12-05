@@ -87,6 +87,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 - Do NOT claim: MSSP / SOC / 24/7 monitoring; authorised distributor status; commercial availability of the Sandbox (it is a **working prototype** — label "Prototype available", CTA "Request early access"); unverified IAAC performance numbers or specs; client logos, testimonials, certifications or awards we don't have.
 - Metier Genesis = cross-border consulting relationship. Dedcell Security = technical research and offensive security collaboration. Neither is a "channel partner".
 - Partnerships page must keep: "Product availability and commercial arrangements are subject to individual vendor and partner agreements."
+- **Never publish commercial information anywhere on the site, in code or in `public/`:** no prices, plans or tiers, trials, discounts, usage or event limits, seat counts, retention periods, minimum servers, or "priced per server" wording. Direct every commercial question to "Contact us". (A retention period in the privacy notice is a legal disclosure, not commercial information.)
 
 ## SEO requirements (every page)
 - One H1 containing the page's main keyword; unique `<title>` under 60 chars; meta description under 155 chars; canonical URL on `https://aegisz.in` (apex is canonical; `www` must 308-redirect to it). Use `site.url` everywhere; no hard-coded hosts.
