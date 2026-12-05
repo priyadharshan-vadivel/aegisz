@@ -47,7 +47,8 @@ function Chrome({ caption }: { caption: string }) {
       <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
       <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
       <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
-      <span className="ml-2 truncate font-mono text-[0.75rem] text-fg-subtle">{caption}</span>
+      {/* fg-muted, not fg-subtle: #71717A on the terminal surface is 3.9:1, under AA. */}
+      <span className="ml-2 truncate font-mono text-[0.75rem] text-fg-muted">{caption}</span>
     </div>
   );
 }

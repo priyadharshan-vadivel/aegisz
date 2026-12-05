@@ -9,7 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI-driven cybersecurity platforms, built in India`,
+    default: `${site.name} | Cybersecurity Products & Solutions in India`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

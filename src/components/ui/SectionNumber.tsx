@@ -9,8 +9,10 @@ import type { Tone } from "./tone";
  * It positions itself, so the parent must be `relative` (SectionHeading does
  * this for you).
  *
- * Hidden below `md`: there it has nowhere to sit and lands on top of the wrapped
- * heading, which is the one thing a background numeral must never do.
+ * Hidden below `lg`: narrower than that it has nowhere to sit and lands on top
+ * of the wrapped heading, which is the one thing a background numeral must never
+ * do. It was `md`, but a 768px viewport still put 01-05 straight across the
+ * section headings — caught by the Home stage's numeral-overlap assertion.
  */
 export function SectionNumber({
   children,
@@ -25,7 +27,7 @@ export function SectionNumber({
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute -top-6 right-0 hidden font-extrabold leading-none tracking-[-0.04em] select-none md:block",
+        "pointer-events-none absolute -top-8 right-0 hidden font-extrabold leading-none tracking-[-0.04em] select-none lg:block",
         "text-[clamp(4.5rem,13vw,10rem)]",
         // Barely-there on black; the profile's zinc-200 on white.
         tone === "dark" ? "text-surface-2" : "text-zinc-200",

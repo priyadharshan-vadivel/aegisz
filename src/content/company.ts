@@ -1,6 +1,11 @@
+/*
+ * `overview`, `vision` and `mission` have no call sites: the About stage rebuilds
+ * them from docs/copy.md. The first overview line is the profile's; `vision`
+ * still carries the retired "top 10 by 2030" claim that CLAUDE.md drops.
+ */
 export const company = {
   overview: [
-    "AegisZ is an Indian cybersecurity product company. We design, build and own AI-driven security platforms that protect enterprise and government infrastructure.",
+    "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
     "Modern attackers rarely break in. They log in with stolen credentials, act as insiders, or use trusted system tools that look like normal admin work. Our products are built for that reality: they judge what an action is trying to do, not just whether the user is allowed to do it.",
     "All intellectual property is built and owned in-house.",
   ],

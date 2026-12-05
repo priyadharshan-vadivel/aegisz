@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // TODO: replace with designed OG artwork in the theming phase.
 // Colours are inlined because ImageResponse can't read CSS variables; keep in sync with theme.css.
-export const alt = "AegisZ — AI-driven cybersecurity platforms, built in India";
+export const alt = "AegisZ — Defend What Matters.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default function OgImage() {
             Security that judges intent, not just permission.
           </div>
           <div style={{ marginTop: 28, fontSize: 30, color: "#a6a8b0" }}>
-            AI-driven cybersecurity platforms for enterprises and governments. From India, for the world.
+            Cybersecurity technology, product engineering and enterprise security solutions. Built in India.
           </div>
         </div>
       </div>

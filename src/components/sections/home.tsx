@@ -114,19 +114,20 @@ export function Overview() {
   const o = home.overview;
   return (
     <section id="overview" aria-labelledby="overview-title" className="bg-white py-section">
+      {/* No ghost numeral here: this section's right half is the pillar list, so
+          the numeral had nowhere to sit but on top of the copy — and it
+          double-numbered against the pillars' own 01. The numeral is kept for
+          the sections whose heading row is otherwise empty. */}
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-24">
-          <div className="relative">
-            <SectionNumber tone="light">01</SectionNumber>
-            <div className="relative">
-              <Eyebrow number="01" tone="light" className="mb-5">
-                {o.eyebrow}
-              </Eyebrow>
-              <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
-                {o.title}
-              </h2>
-              <p className="mt-7 max-w-measure text-lead text-zinc-500">{o.body}</p>
-            </div>
+          <div>
+            <Eyebrow number="01" tone="light" className="mb-5">
+              {o.eyebrow}
+            </Eyebrow>
+            <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
+              {o.title}
+            </h2>
+            <p className="mt-7 max-w-measure text-lead text-zinc-500">{o.body}</p>
           </div>
 
           <div>
@@ -206,30 +207,30 @@ export function IaacSection() {
   const c = home.iaac;
   return (
     <section id="iaac" aria-labelledby="iaac-title" className="bg-white py-section">
+      {/* No ghost numeral: the terminal card fills the right half. */}
       <Container>
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
+        {/* Heading first in the DOM: with the card first, a 375px screen opened
+            the section on an unexplained terminal. Desktop order is unchanged. */}
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+          <div>
+            <Eyebrow number="03" tone="light" className="mb-5">
+              {c.eyebrow}
+            </Eyebrow>
+            <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-ink">
+              {c.title}
+            </h2>
+            <p className="mt-7 max-w-measure text-lead text-zinc-500">{c.body}</p>
+            <Link
+              href={c.href}
+              className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text underline-offset-4 hover:underline"
+            >
+              {c.link}
+              <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
+            </Link>
+          </div>
           <Reveal>
             <TerminalCard mode="demo" />
           </Reveal>
-          <div className="relative lg:order-first">
-            <SectionNumber tone="light">03</SectionNumber>
-            <div className="relative">
-              <Eyebrow number="03" tone="light" className="mb-5">
-                {c.eyebrow}
-              </Eyebrow>
-              <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-ink">
-                {c.title}
-              </h2>
-              <p className="mt-7 max-w-measure text-lead text-zinc-500">{c.body}</p>
-              <Link
-                href={c.href}
-                className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text underline-offset-4 hover:underline"
-              >
-                {c.link}
-                <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
-              </Link>
-            </div>
-          </div>
         </div>
 
         <div className="mt-20 border-t border-zinc-200 pt-14">
@@ -297,17 +298,15 @@ export function Principles() {
   const p = home.principles;
   return (
     <section id="principles" aria-labelledby="principles-title" className="bg-white py-section">
-      <Container>
+      <Container className="relative">
+        <SectionNumber tone="light">04</SectionNumber>
         <div className="relative max-w-4xl">
-          <SectionNumber tone="light">04</SectionNumber>
-          <div className="relative">
-            <Eyebrow number="04" tone="light" className="mb-5">
-              {p.eyebrow}
-            </Eyebrow>
-            <h2 id="principles-title" className="text-h2 text-ink">
-              {p.title}
-            </h2>
-          </div>
+          <Eyebrow number="04" tone="light" className="mb-5">
+            {p.eyebrow}
+          </Eyebrow>
+          <h2 id="principles-title" className="text-h2 text-ink">
+            {p.title}
+          </h2>
         </div>
         <ol className="mt-16 grid gap-x-16 gap-y-10 md:grid-cols-2">
           {p.items.map((item, i) => (

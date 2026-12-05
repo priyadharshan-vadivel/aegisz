@@ -47,9 +47,15 @@ export function SectionHeading({
 }: HeadingProps) {
   const dark = surface === "dark";
   return (
-    <div className={cn("relative max-w-4xl", align === "center" && "mx-auto text-center", className)}>
+    /*
+     * Two wrappers on purpose. The ghost numeral anchors to the FULL content
+     * width, so it sits out at the right margin; the text is capped at
+     * max-w-4xl. Anchoring both to the same box put the numeral straight on top
+     * of the heading whenever the heading ran long.
+     */
+    <div className={cn("relative", className)}>
       {number && <SectionNumber tone={surface}>{number}</SectionNumber>}
-      <div className="relative">
+      <div className={cn("relative max-w-4xl", align === "center" && "mx-auto text-center")}>
         {eyebrow && (
           <Eyebrow number={number} tone={surface} className={cn("mb-5", align === "center" && "justify-center")}>
             {eyebrow}
