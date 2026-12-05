@@ -43,7 +43,12 @@
 
   --ae-fg: var(--ae-white);
   --ae-fg-muted: var(--ae-zinc-400);
-  --ae-fg-subtle: var(--ae-zinc-500);
+  /* Contrast fix (Products stage): zinc-500 is only 4.09:1 on --ae-black and
+     3.90:1 on --ae-surface, so every small label drawn in it failed AA. This
+     grey is 5.74:1 on black and 5.46:1 on the surface, and still reads a step
+     below --ae-fg-muted. zinc-500 stays the secondary text on light sections,
+     where it is 4.83:1 on white. */
+  --ae-fg-subtle: #8a8a94;
 
   /* Primary CTA: orange fill, near-black text (6.06:1). Never white text on orange. */
   --ae-cta: var(--ae-accent);
