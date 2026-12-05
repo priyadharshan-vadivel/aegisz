@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Cpu, LayoutDashboard } from "lucide-react";
-import { VerdictBadge } from "@/components/ui/Badge";
+import { VerdictPill } from "@/components/ui/VerdictPill";
 import { iaac, terminalDemo } from "@/content/iaac";
 import { dur, easeOutExpo, spring } from "@/styles/motion";
 import { cn } from "@/lib/cn";
@@ -65,7 +65,7 @@ function StoryVisual({ step }: { step: number }) {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="text-fg-subtle">iaac →</span>
                     <motion.span initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={spring} className="inline-flex">
-                      <VerdictBadge verdict={sample.verdict} live />
+                      <VerdictPill verdict={sample.verdict} live />
                     </motion.span>
                   </div>
                   <p className="text-fg-muted">{sample.reason}</p>
@@ -75,7 +75,7 @@ function StoryVisual({ step }: { step: number }) {
           </AnimatePresence>
           <div className="mt-auto flex gap-2">
             {(["allow", "block", "review"] as const).map((v) => (
-              <VerdictBadge key={v} verdict={v} className={cn(step === 2 && v === sample.verdict ? "" : "opacity-40")} />
+              <VerdictPill key={v} verdict={v} className={cn(step === 2 && v === sample.verdict ? "" : "opacity-40")} />
             ))}
           </div>
         </div>

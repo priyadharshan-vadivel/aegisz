@@ -6,8 +6,7 @@ import { Bento, span } from "@/components/ui/Bento";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { Marquee } from "@/components/motion/Marquee";
-import { Terminal } from "@/components/sections/Terminal";
-import { BreakItTerminal } from "@/components/sections/BreakItTerminal";
+import { TerminalCard } from "@/components/ui/TerminalCard";
 import { DownloadGate } from "@/components/sections/DownloadGate";
 import { ArchitectureDiagram, Roadmap, StickyStory } from "@/components/sections/iaac";
 import { ClosingCta, CtaPair } from "@/components/sections/home";
@@ -46,7 +45,7 @@ export default function IaacPage() {
             <CtaPair secondary={{ href: "#how-it-works", label: "How it works" }} />
           </div>
           <Reveal y={48} className="mx-auto mt-16 max-w-4xl sm:mt-20">
-            <Terminal />
+            <TerminalCard mode="demo" />
           </Reveal>
         </Container>
       </section>
@@ -114,7 +113,7 @@ export default function IaacPage() {
             title="Try to break it."
             body={<p>Type a command an attacker, or a tired admin, might run. See what IAAC would decide, and why.</p>}
           />
-          <BreakItTerminal />
+          <TerminalCard mode="interactive" />
         </div>
       </Section>
 
