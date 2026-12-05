@@ -38,21 +38,39 @@ export const company = {
       body: "Take Indian-built security to enterprises and governments in every region we serve.",
     },
   ],
-  // photo: path under /public (square, 400px WebP in public/team/), or null to show initials.
-  // No phone numbers on the site.
+  /*
+   * The profile's four leaders, in profile order. `photo` is a path under
+   * /public (square WebP in public/team/) or null, which falls back to the
+   * initials. `linkedin` is null where we have no URL — never invent one.
+   * No phone numbers on the site.
+   */
   leadership: [
+    {
+      name: "Satyajith Palliyil",
+      initials: "SP",
+      role: "Director",
+      linkedin: null as string | null,
+      photo: null as string | null,
+    },
     {
       name: "Priyadharshan Vadivel",
       initials: "PV",
       role: "Founder & CEO",
-      linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/",
+      linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/" as string | null,
       photo: "/team/priyadharshan-vadivel.webp" as string | null,
+    },
+    {
+      name: "Vadivel S",
+      initials: "VS",
+      role: "Director",
+      linkedin: null as string | null,
+      photo: null as string | null,
     },
     {
       name: "Jejo J",
       initials: "JJ",
-      role: "Co-founder & CTO",
-      linkedin: "https://www.linkedin.com/in/jejo-j/",
+      role: "Co-Founder & CTO",
+      linkedin: "https://www.linkedin.com/in/jejo-j/" as string | null,
       photo: "/team/jejo-j.webp" as string | null,
     },
   ],
