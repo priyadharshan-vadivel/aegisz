@@ -130,6 +130,7 @@ WCAG 2.2 AA: 4.5:1 body contrast (check orange-on-white text — use orange only
 ## Repo and deployment
 - The repo is **public**: never commit `.env` files, API keys, tokens or private data. Secrets go in Vercel environment variables only.
 - Keep `.agents/`, `.claude/` and `skills-lock.json` in `.gitignore`. `CLAUDE.md` and `docs/` are committed. **Do not commit `brand/*.pdf`**; add it to `.gitignore` and keep it local only.
+- **Never run `git add -A` or `git add .`** Stage named paths only. Never commit `brand/*.pdf`.
 - CSP approach: keep static rendering. JSON-LD `<script type="application/ld+json">` is a data block that browsers do not execute, so it is not the CSP problem; Next.js's own hydration scripts are. Try hash-based or nonce-free CSP that keeps static output first; if that fails on this Next version, allow `'unsafe-inline'` for `script-src` only and keep every other directive strict (`default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, plus an allowlist for Turnstile and the cal.id booking). Document what you chose.
 - Vercel is connected to GitHub: every push to `redesign-2026` creates a preview URL; every push to `main` deploys aegisz.in. Only merge to `main` when Priyadharshan approves.
 
