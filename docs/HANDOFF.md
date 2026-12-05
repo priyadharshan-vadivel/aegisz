@@ -1,47 +1,122 @@
 # HANDOFF — AegisZ website rebuild
 
 ## Goal
-Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (design tokens + base components) is done and pushed.** Next stage is **Home**.
+Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (tokens +
+base components) and the Home stage are done and pushed.** Next stage is
+**IAAC and the Products pages**.
+
+## Read these first, not the PDF
+- `CLAUDE.md` — brand, copy and workflow rules.
+- **`docs/copy.md` — the profile's approved copy, verbatim.** New this stage.
+  Pillars, the four offerings, IAAC, the Sandbox, the five principles,
+  leadership and contact. **Do not re-read `brand/*.pdf`.** If a claim is not in
+  `copy.md` or `CLAUDE.md`, it has no profile support: delete it, do not invent
+  a replacement.
+- `docs/website-upgrade-plan.md` — per-page SEO titles and descriptions. SEO
+  stage only.
 
 ## Done
-- **Housekeeping + claims hotfix** (earlier stages): `CLAUDE.md` at the repo root, SEO plan at `docs/website-upgrade-plan.md`, `/brand/*.pdf` gitignored, all "channel partner" / "distributor" wording removed.
-- **Stage 1, sections A–G, all pushed to `redesign-2026`:**
-  - **A. Tokens.** `theme.css` is the 2026 palette: `--ae-accent` #FF5100, `--ae-accent-text` #B83800, `--ae-black` #0A0A0B, `--ae-ink` #121112, zinc ramp F4F4F5/E4E4E7/A1A1AA/71717A. Dark surface steps and borders are `color-mix` of brand zinc over brand black, so no new hues. Display capped at 72px, headings 800, tracking -0.02em, eyebrow tracking 0.2em. Glow/grain/shadow-lit tokens gone.
-  - **B. Fonts.** Plus Jakarta Sans + JetBrains Mono via `next/font/google` (self-hosted at build, so no `fonts.gstatic.com` in the CSP). Both load as variable fonts.
-  - **C. three.js removed.** `IntentShieldScene.tsx` deleted; `three`, `@react-three/fiber`, `@types/three` uninstalled. `src/components/three/` keeps its name and holds `ShieldPoster`.
-  - **D. Theme toggle removed.** `ThemeProvider`/`ThemeToggle` deleted, `next-themes` uninstalled, `data-theme="dark"` hardcoded.
-  - **E. AI-look layers stripped.** Grain, `.glow`, `.shine`, `.card-glow`, `CardGlowTracker` and every call site gone.
-  - **F. Base components** in `src/components/ui/`: `Eyebrow`, `SectionNumber`, `NumberedCard`, `VerdictPill`, `ProcessSteps`, `CTABand`, `TerminalCard`, plus `tone.ts`. `SectionHeading` now takes `number` and `surface`.
-  - **G. `/components-preview`** shows every primitive on a dark and a white section, plus type scale and palette. noindex + disallowed in `robots.txt`.
-- **Audits run and applied:** unslop and hallmark (`sloplint`). Fixes and waivers are in the commit messages.
-- Build green: 12 prerendered pages, `/` 160 kB, `/products/iaac` 191 kB First Load JS. `npm test` 84/84. Lint and typecheck clean.
+- **Stage 1, A–G** (pushed earlier): the 2026 palette in `theme.css`, Plus
+  Jakarta Sans + JetBrains Mono via `next/font/google`, three.js removed, theme
+  toggle removed, grain/glow/shine stripped, base components in
+  `src/components/ui/`, and `/components-preview`.
+- **Home stage, this chat:**
+  - **Every unverified IAAC spec is gone from the repo.** Rule counts ("240+"),
+    MITRE ATT&CK mappings and tactic counts, on-box / customer-server AI
+    reasoning, and the sub-second timing claim. They were in six places:
+    `TerminalCard`'s disclaimer, `simulator.ts`'s header comment,
+    `iaac.summary`, `iaac.steps`, `architecture.enforcement`, three capability
+    tiles, the IAAC page's meta description and the step-2 visual. Deleted, not
+    reworded. `iaac.steps` is now the profile's "How IAAC works" verbatim, so
+    the homepage and the IAAC page share one approved wording.
+  - **Homepage rebuilt**: hero (dark) · overview + three pillars (white) · four
+    offerings as linked NumberedCards (dark) · IAAC terminal split + the 3-step
+    row (white) · Sandbox band (dark) · five principles (white) · leadership
+    (dark) · CTABand (white). No two sections share a shape.
+  - **Header**: nav is Services, Products, Partnerships, About, Contact plus the
+    demo button. Opaque once scrolled.
+  - **Footer**: the profile's line, contact@aegisz.in, +91 90808 83442, the new
+    sitemap, Trust / Privacy / Terms in the bottom bar.
+  - **The retired positioning line is gone from the whole repo**, including the
+    `<title>` default, the OG image and `company.overview`.
+- Build green: 13 prerendered pages, `/` 178 kB First Load JS. `npm test` 84/84.
+  Lint and typecheck clean.
 
 ## Left
-Home → IAAC → Services → Sandbox + Products hub → About → Partnerships → Contact → SEO → security hardening → full QA.
+IAAC → Services → Sandbox + Products hub → About → Partnerships → Contact → SEO
+→ security hardening → full QA.
 
-## Decisions made in stage 1 (beyond the approved plan)
-- **Deleted the dead `[data-theme="light"]` block.** No toggle, and it still carried the retired deck red.
-- **CTA and focus ring moved to orange.** CLAUDE.md names orange as the CTA colour; the old white pill came from the IAAC deck. Focus is orange so it stays visible on dark *and* white (3.27:1 on white clears the 3:1 UI-component bar, 6.06:1 on black).
-- **Verdict tokens follow the profile's pills**, dropping the deck's green/amber: ALLOW white, BLOCK orange, REVIEW zinc.
-- **`MotionProvider` created.** `ThemeProvider` also carried `<MotionConfig reducedMotion="user">`; unwrapping it wholesale would have silently dropped reduced-motion support.
-- **`suppressHydrationWarning` kept on `<html>`** — not for next-themes, but because extensions write classes and `data-*` onto `<html>` before React hydrates.
-- **`VerdictBadge` deleted**, replaced by `VerdictPill` at its 3 call sites. `StatusBadge` stays.
-- **`Section`'s own `tone` prop left alone.** Section surfaces are the Home stage's call.
-
-## Open questions for Priyadharshan
-- **"The real IAAC uses on-box AI and 240+ MITRE-mapped rules"** (`TerminalCard`, interactive mode) — carried over verbatim, not edited. CLAUDE.md bans unverified IAAC specs. Confirm the number or replace the line.
-- **Footer still carries the retired positioning line** ("AI-driven cybersecurity platforms for enterprises and governments, from India, for the world."). CLAUDE.md says retire it; the approved plan deferred Footer to the Home stage.
-- **Home hero copy** is still the old line; the Home stage replaces it.
-
-## Known items the next stage inherits
-- `.label` in `globals.css` is mono and uppercase, a second label voice beside `Eyebrow`. It goes when pages migrate to `Eyebrow`.
-- `ArrowLink` in `Button.tsx` has no call sites and no longer carries an arrow; its name is a leftover. Decide whether it survives.
-- `VerdictTriptych` still does a 3D `rotateX` flip-in — worth revisiting on the IAAC stage.
-- Header is transparent over white sections, so it reads muddy there. Deferred to the Home stage with the rest of the Header/Footer restyle.
+## Decisions made in the Home stage
+- **Ghost numerals only where the heading row is empty.** `SectionHeading` used
+  to anchor the numeral and the text to the same `max-w-4xl` box, so a long
+  heading ran under it; the numeral now anchors to the full content width. It
+  also showed from `md`, but 768px has no room for both, so it shows from `lg`.
+  Two-column sections (Overview, IAAC) drop it rather than paint it over their
+  right-hand column.
+- **Four leaders, two placeholders.** `company.leadership` is the profile's
+  four in profile order. Satyajith Palliyil and Vadivel S show initials and no
+  LinkedIn link. `photo` and `linkedin` are both nullable now. **Do not invent
+  a LinkedIn URL for either.**
+- **One label voice.** `text-label` bakes in 0.2em tracking and weight 600, so
+  it is the Eyebrow's voice. Sub-headings use the body face in sentence case.
+  This closes the stage-1 `.label` item for the Header, Footer and homepage;
+  `.label` in `globals.css` still has call sites on the pages not yet rebuilt.
+- **The IAAC card moved out of `sections/home.tsx` into `/products`**, its only
+  call site, when `home.ts` stopped carrying its copy. `/products` is a
+  placeholder until the Products stage.
+- **Waived against hallmark, on brand grounds**: `VerdictPill`'s uppercase 11px
+  at 0.12em is the profile's ALLOW / BLOCK / REVIEW pill set. `Badge.tsx`
+  raises the same pattern and belongs to a later stage.
+- **`CTABand` is used for the homepage's closing band.** `ClosingCta` in
+  `sections/home.tsx` survives only for the pages not yet rebuilt — delete it
+  when none are left.
 
 ## What failed
-- **Never run `npm run build` while `next dev` is running.** `next build` overwrites `.next` and the dev server then 404s its CSS, so pages render unstyled. This silently made several QA passes meaningless until a styles-applied assertion caught it. QA specs must assert the stylesheet applied, not just check overflow.
-- Two real defects the sweep caught and fixed: the home hero clipped "India." at 375 (inline-block words with a non-breaking space inside and no break opportunity between them), and `/products/iaac` broke hydration under `prefers-reduced-motion` (`WordReveal` rendered a different tree server vs client). Both pre-existing; the first was exposed by stage 1's heavier, looser headings.
+- **`pkill -f "next start"` does not kill the server on Windows.** A stale
+  `next start` survived it and kept serving HTML that pointed at a CSS hash the
+  new build had replaced, so the whole page rendered unstyled — the same trap
+  stage 1 hit. Kill it by port instead:
+  `Get-NetTCPConnection -LocalPort 3100 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
+- The QA script now **asserts the stylesheet applied** (body background is
+  `rgb(10, 10, 11)` and the font family is Plus Jakarta Sans) before it
+  screenshots, and **fails loudly** otherwise. Keep that gate.
+- Full-page Playwright screenshots do not fire `whileInView`, so every
+  `Reveal`-wrapped block captured blank and looked like a bug. Scroll the page
+  through in steps before capturing.
+
+## QA the Home stage passed
+At 375 / 768 / 1440: stylesheet applied, no horizontal overflow, no ghost
+numeral touching a heading, one `h1`, headings in order, every `target="_blank"`
+carries `rel="noopener noreferrer"`, every image has `alt`, and no text fails
+WCAG AA contrast. Tabbing the whole page shows the orange focus ring on every
+focusable element.
+
+Reusable scripts (scratchpad, not committed): the sweep and the contrast audit.
+Worth re-writing per stage rather than restoring.
+
+## Known, inherited by the next stage
+- `/services`, `/partnerships`, `/about` and `/products/cyber-sandbox` are
+  linked from the Header, Footer and homepage and **404 on the preview** until
+  their stages land. `next/link` prefetches them, so the console shows 404s on
+  `/`. Expected.
+- **`/products/iaac` has not been rebuilt**, only de-claimed. Its
+  `architecture`, `capabilities`, `compliance`, `deployment` tiers and
+  `roadmap` still come from the IAAC deck, not the profile. `compliance` lists
+  PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP, which CLAUDE.md says to
+  remove because it reads as certifications we hold. **That is the next
+  stage's first job.**
+- `company.overview`, `company.vision` and `company.mission` have no call
+  sites. `vision` still carries the retired "top 10 by 2030" claim. The About
+  stage rebuilds them from `docs/copy.md`.
+- `ArrowLink` in `Button.tsx` still has no call sites.
+- `VerdictTriptych` still does a 3D `rotateX` flip-in — worth revisiting on the
+  IAAC stage.
+- `/design-services` still exists and still has the old copy. The sitemap wants
+  it 301'd to `/services/security-engineering`; the Services stage owns that.
 
 ## Next step
-Start the **Home** stage: rebuild `/` against the profile, including the Header and Footer restyle and the retired copy lines above. Do not re-read the brand PDF — the brand rules are in `CLAUDE.md`.
+**IAAC and Products.** Rebuild `/products/iaac` and `/products` against
+`docs/copy.md`, starting by deleting the compliance block and every remaining
+deck-sourced claim. The only approved description of IAAC is:
+"IAAC evaluates the intent of administrative commands in Linux environments
+before execution."
