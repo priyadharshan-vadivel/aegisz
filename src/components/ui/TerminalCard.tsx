@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { VerdictPill } from "./VerdictPill";
+import type { Tone } from "./tone";
 import { terminalDemo, type Verdict } from "@/content/iaac";
 import { judge, suggestions } from "@/content/simulator";
 import { spring } from "@/styles/motion";
@@ -194,7 +195,7 @@ function Transcript({ still, caption, className }: { still: boolean; caption: st
 
 type Entry = { id: number; cmd: string; verdict: Verdict; reason: string };
 
-function Interactive({ caption, className }: { caption: string; className?: string }) {
+function Interactive({ caption, tone, className }: { caption: string; tone: Tone; className?: string }) {
   const [value, setValue] = useState("");
   const [log, setLog] = useState<Entry[]>([]);
   const [live, setLive] = useState<number | null>(null);
@@ -202,6 +203,8 @@ function Interactive({ caption, className }: { caption: string; className?: stri
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = useId();
   const latest = log[log.length - 1];
+  // Everything below the panel sits on the section's surface, not on the black card.
+  const dark = tone === "dark";
 
   useEffect(() => {
     if (live === null) return;
@@ -274,7 +277,10 @@ function Interactive({ caption, className }: { caption: string; className?: stri
       </Panel>
 
       <div className="mt-5">
-        <p id={`${inputId}-try`} className="label">
+        <p
+          id={`${inputId}-try`}
+          className={cn("font-mono text-label uppercase", dark ? "text-fg-subtle" : "text-zinc-500")}
+        >
           Try one
         </p>
         <ul aria-labelledby={`${inputId}-try`} className="mt-3 flex flex-wrap gap-2">
@@ -286,16 +292,21 @@ function Interactive({ caption, className }: { caption: string; className?: stri
                   run(s);
                   inputRef.current?.focus();
                 }}
-                className="rounded-pill border border-border-strong px-3.5 py-1.5 font-mono text-[0.75rem] text-fg transition-colors hover:border-fg-subtle hover:bg-surface-2"
+                className={cn(
+                  "rounded-pill border px-3.5 py-1.5 font-mono text-[0.75rem] transition-colors",
+                  dark
+                    ? "border-border-strong text-fg hover:border-fg-subtle hover:bg-surface-2"
+                    : "border-zinc-200 text-ink hover:border-zinc-500 hover:bg-zinc-100",
+                )}
               >
                 {s}
               </button>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-sm text-fg-subtle">
-          <span className="font-semibold text-fg-muted">Simulation.</span> The real IAAC uses on-box AI and 240+ MITRE-mapped
-          rules. Nothing you type is executed or sent anywhere.
+        <p className={cn("mt-5 text-sm", dark ? "text-fg-subtle" : "text-zinc-500")}>
+          <span className={cn("font-semibold", dark ? "text-fg-muted" : "text-ink")}>Simulation.</span> The real IAAC uses
+          on-box AI and 240+ MITRE-mapped rules. Nothing you type is executed or sent anywhere.
         </p>
       </div>
 
@@ -312,14 +323,20 @@ function Interactive({ caption, className }: { caption: string; className?: stri
 export function TerminalCard({
   mode = "demo",
   caption,
+  tone = "dark",
   className,
 }: {
   mode?: Mode;
   caption?: string;
+  /**
+   * The card itself is always a dark panel. This is for the bits that sit
+   * outside it — only `interactive` has any.
+   */
+  tone?: Tone;
   className?: string;
 }) {
   if (mode === "interactive") {
-    return <Interactive caption={caption ?? "try-to-break-it — IAAC simulation"} className={className} />;
+    return <Interactive caption={caption ?? "try-to-break-it — IAAC simulation"} tone={tone} className={className} />;
   }
   return <Transcript still={mode === "still"} caption={caption ?? "root@prod-01 — IAAC enforcing"} className={className} />;
 }

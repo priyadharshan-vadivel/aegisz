@@ -230,7 +230,7 @@ export default function ComponentsPreview() {
             TerminalCard — interactive
           </h2>
           <div className="mt-12 max-w-3xl">
-            <TerminalCard mode="interactive" />
+            <TerminalCard mode="interactive" tone="light" />
           </div>
         </Container>
       </section>

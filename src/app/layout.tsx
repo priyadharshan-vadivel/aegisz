@@ -45,7 +45,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-theme="dark" className={`${fontSans.variable} ${fontMono.variable}`}>
+    // suppressHydrationWarning covers this element's own attributes only, one level
+    // deep, so it cannot mask a real mismatch further down. It is here because
+    // extensions (password managers, dark-mode and accessibility add-ons) routinely
+    // write classes and data-* onto <html> before React hydrates.
+    <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${fontSans.variable} ${fontMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <script
           type="application/ld+json"
