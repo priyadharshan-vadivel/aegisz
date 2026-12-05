@@ -144,6 +144,19 @@ test("contact: saves the lead, emails owner (interest-tagged), confirms to sende
   assert.equal(sent[1].to, "asha@acme.in");
 });
 
+test("contact: the Sandbox early-access form records its own interest and tag", async () => {
+  const { d, sent, saved } = deps();
+  const r = await submitContact(
+    { ...good, interest: "cyber-sandbox", sourcePage: "/products/cyber-sandbox" },
+    meta,
+    d,
+  );
+  assert.equal(r.status, 200);
+  assert.equal(saved[0].interest, "cyber-sandbox");
+  assert.equal(saved[0].sourcePage, "/products/cyber-sandbox");
+  assert.equal(sent[0].subject, "[Sandbox early access] Acme Corp — Asha Rao");
+});
+
 test("contact: the raw IP is never stored or emailed", async () => {
   const { d, sent, saved } = deps();
   await submitContact(good, meta, d);

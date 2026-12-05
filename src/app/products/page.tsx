@@ -1,67 +1,107 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { StatusBadge } from "@/components/ui/Badge";
-import { ShieldPoster } from "@/components/three/ShieldPoster";
+import { CTABand } from "@/components/ui/CTABand";
 import { Reveal } from "@/components/motion/Reveal";
-import { ClosingCta } from "@/components/sections/home";
 import { iaac } from "@/content/iaac";
+import { sandbox } from "@/content/sandbox";
+import { demoCta } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Products",
+  // The plan's row, minus the brand: the layout template appends " · AegisZ".
+  title: "Cybersecurity Products Built in India",
   description:
-    "IAAC evaluates the intent of administrative commands in Linux environments before execution.",
+    "AegisZ IAAC and the AegisZ Practical Cyber Sandbox: proprietary products for Linux protection and hands-on defender training.",
   path: "/products",
 });
 
 /*
- * Placeholder until the Products stage rebuilds this page against the profile.
- * The IAAC card used to live in sections/home.tsx; the Home stage rebuilt that
- * file around the new homepage, so the card moved here, its only call site.
+ * The products hub: two products, two cards, nothing else. The Sandbox card
+ * carries "Prototype available" and never an availability or purchase claim.
  */
+const products = [
+  {
+    number: "01",
+    name: iaac.name,
+    full: iaac.fullName,
+    body: iaac.oneLiner,
+    href: iaac.href,
+    label: null,
+    link: `Explore ${iaac.name}`,
+  },
+  {
+    number: "02",
+    name: sandbox.shortName,
+    full: sandbox.subtitle,
+    body: sandbox.oneLiner,
+    href: sandbox.href,
+    label: sandbox.label,
+    link: `See the ${sandbox.shortName}`,
+  },
+];
+
 export default function ProductsPage() {
   return (
     <>
-      <section aria-labelledby="products-title" className="relative isolate overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 lg:block">
-          <ShieldPoster className="h-full w-full" />
-        </div>
-        <Container className="pt-14 pb-section sm:pt-20">
-          <p className="label mb-6">Products</p>
-          <h1 id="products-title" className="max-w-[14ch] text-h1 text-fg">
-            Our products
+      <section aria-labelledby="products-title" className="overflow-hidden">
+        <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
+          <h1 id="products-title" className="max-w-[20ch] text-display text-fg">
+            Two products, built in India.
           </h1>
-          <p className="mt-6 max-w-[44ch] text-lead text-fg-muted">
-            Proprietary cybersecurity technologies and hands-on practical platforms, built in India.
+          <p className="mt-8 max-w-[44ch] text-lead text-fg-muted">
+            Proprietary cybersecurity technologies and hands-on practical platforms.
           </p>
-          <div className="mt-16 max-w-3xl">
-            <Reveal>
-              <Link
-                href={iaac.href}
-                className="group grid gap-8 rounded-tile border border-border-strong bg-surface p-6 transition-[border-color,transform] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-fg-subtle sm:p-9 md:grid-cols-[1fr_auto] md:items-end"
-              >
-                <div>
-                  <StatusBadge status={iaac.status} />
-                  <h2 className="mt-8 text-h1 text-fg">{iaac.name}</h2>
-                  <p className="mt-1 text-lead text-fg-muted">{iaac.fullName}</p>
-                  <p className="mt-6 max-w-[48ch] text-fg-muted">
-                    IAAC evaluates the intent of administrative commands in Linux environments before execution.
-                  </p>
-                </div>
-                <span className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-ink">
-                  Explore {iaac.name}{" "}
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                    →
-                  </span>
-                </span>
-              </Link>
-            </Reveal>
-            <p className="mt-6 text-fg-subtle">More AegisZ products are in development.</p>
-          </div>
         </Container>
       </section>
 
-      <ClosingCta />
+      <section aria-label="AegisZ products" className="border-t border-border">
+        <Container className="pb-section">
+          <ul>
+            {products.map((p, i) => (
+              <Reveal as="li" key={p.name} delay={i * 0.06}>
+                <Link
+                  href={p.href}
+                  className="group grid gap-8 border-b border-border py-14 transition-colors duration-[var(--ae-dur-base)] hover:border-fg-subtle lg:grid-cols-[8rem_1fr_auto] lg:items-start lg:gap-16"
+                >
+                  <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
+                    {p.number}
+                  </p>
+                  <div>
+                    <h2 className="text-h1 text-fg">{p.name}</h2>
+                    <p className="mt-2 text-lead text-fg-muted">{p.full}</p>
+                    <p className="mt-7 max-w-measure text-body text-fg-muted">{p.body}</p>
+                  </div>
+                  <div className="flex flex-col items-start gap-6 lg:items-end">
+                    {p.label && (
+                      <span className="inline-flex items-center rounded-pill border border-dashed border-accent px-4 py-1.5 font-mono text-label uppercase text-accent">
+                        {p.label}
+                      </span>
+                    )}
+                    <span className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent">
+                      {p.link}
+                      <ArrowUpRight
+                        aria-hidden
+                        strokeWidth={2}
+                        className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <CTABand
+        tone="light"
+        id="products-cta"
+        title="Tell us what you need to protect."
+        body="We'll show you how IAAC works in your environment, or get you into the Sandbox prototype."
+        cta={{ href: demoCta.href, label: "Book a demo" }}
+        secondary={{ href: "/contact", label: "Talk to us" }}
+      />
     </>
   );
 }
