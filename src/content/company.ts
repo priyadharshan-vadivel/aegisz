@@ -2,7 +2,7 @@ export const company = {
   overview: [
     "AegisZ is an Indian cybersecurity product company. We design, build and own AI-driven security platforms that protect enterprise and government infrastructure.",
     "Modern attackers rarely break in. They log in with stolen credentials, act as insiders, or use trusted system tools that look like normal admin work. Our products are built for that reality: they judge what an action is trying to do, not just whether the user is allowed to do it.",
-    "All intellectual property is built and owned in-house. Products reach global markets through our channel partner, Metier Genesis.",
+    "All intellectual property is built and owned in-house.",
   ],
   vision:
     "To be among India's top 10 cybersecurity product makers by 2030, and a globally recognised name in protecting digital ecosystems.",
@@ -64,21 +64,21 @@ export const partners = [
     href: "https://metiergenesis.com/",
     domain: "metiergenesis.com",
     logo: "/partners/metier-genesis.png",
-    role: "Global channel partner",
-    roleDetail: "Sells and distributes AegisZ products",
+    role: "Cross-border consulting relationship",
+    roleDetail: "Consulting and digital transformation",
     about:
-      "UAE-based (Ajman Free Zone) digital transformation consultancy and technology distributor, founded 2016, active across the UAE, India, Africa and Canada.",
-    why: "Gives AegisZ an established commercial presence in the GCC and beyond.",
+      "UAE-based (Ajman Free Zone) digital transformation consultancy, founded 2016, active across the UAE, India, Africa and Canada.",
+    why: "A cross-border consulting and digital transformation relationship supporting our international business engagements.",
   },
   {
     name: "Dedcell Security",
     href: "https://dedcellsecurity.in/",
     domain: "dedcellsecurity.in",
     logo: "/partners/dedcell.png",
-    role: "Offensive security partner",
-    roleDetail: "Penetration testing and validation",
+    role: "Technical research collaboration",
+    roleDetail: "Security assessment and technical validation",
     about:
       "India-based, expert-led penetration testing firm for startups: web, API, cloud and mobile testing, code review and remediation support.",
-    why: "Attacker-side expertise that helps validate our products against real-world techniques and complements our defensive platforms for customers.",
+    why: "A technical research and offensive security collaboration supporting security assessment and technical validation of our products against real-world techniques.",
   },
 ];
