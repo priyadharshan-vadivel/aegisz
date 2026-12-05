@@ -39,11 +39,9 @@ const organizationLd = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    // Browser UI colour can't read CSS variables; keep in sync with --ae-bg in theme.css.
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  // Browser UI colour can't read CSS variables; keep in sync with --ae-black in theme.css.
+  // One value, not a pair: the site has no light theme.
+  themeColor: "#0A0A0B",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
