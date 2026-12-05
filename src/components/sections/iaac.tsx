@@ -47,9 +47,8 @@ function StoryVisual({ step }: { step: number }) {
               )}
               {step === 1 && (
                 <>
-                  <p className="text-fg-muted">iaac → judging intent</p>
-                  <p className="text-fg-subtle">rules · MITRE ATT&amp;CK mapped</p>
-                  <p className="text-fg-subtle">reasoning · on this server</p>
+                  <p className="text-fg-muted">iaac → evaluating intent</p>
+                  <p className="text-fg-subtle">before execution</p>
                   <div className="h-1 overflow-hidden rounded-pill bg-border">
                     <motion.div
                       className="h-full bg-fg-muted"

@@ -305,8 +305,8 @@ function Interactive({ caption, tone, className }: { caption: string; tone: Tone
           ))}
         </ul>
         <p className={cn("mt-5 text-sm", dark ? "text-fg-subtle" : "text-zinc-500")}>
-          <span className={cn("font-semibold", dark ? "text-fg-muted" : "text-ink")}>Simulation.</span> The real IAAC uses
-          on-box AI and 240+ MITRE-mapped rules. Nothing you type is executed or sent anywhere.
+          <span className={cn("font-semibold", dark ? "text-fg-muted" : "text-ink")}>This is a simulation.</span> The real
+          IAAC evaluates the intent of each command before it runs. Nothing you type is executed or sent anywhere.
         </p>
       </div>
 

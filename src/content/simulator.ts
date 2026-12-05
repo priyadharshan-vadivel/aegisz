@@ -2,8 +2,8 @@ import type { Verdict } from "./iaac";
 
 /*
  * "Try to break it" simulator rules. Pure client-side string matching for the website demo:
- * nothing is executed or sent anywhere. The real IAAC uses on-box AI and 240+ MITRE-mapped
- * rules. Rules are checked top-down; the first match wins for a given command string.
+ * nothing is executed or sent anywhere. The real IAAC evaluates the intent of each command
+ * before it runs. Rules are checked top-down; the first match wins for a given command string.
  */
 
 export type Rule = { verdict: Verdict; pattern: RegExp; reason: string };

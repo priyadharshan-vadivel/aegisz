@@ -6,7 +6,7 @@ export const iaac = {
   oneLiner: "Privileged commands on Linux servers, judged by intent and stopped before they run.",
   headline: "IAAC makes stolen credentials worthless.",
   summary:
-    "It intercepts every command on a Linux server before it runs, judges its intent, and returns Allow, Block or Review in under a second, even when the user is root.",
+    "It evaluates the intent of administrative commands in Linux environments before execution, then allows, blocks or routes the action for review, even when the user is root.",
 
   problem: {
     heading: "Privileged access means unlimited damage",
@@ -21,21 +21,22 @@ export const iaac = {
     { control: "sudo / SELinux", does: "Enforces static permissions", gap: "No intent, blind to obfuscation and living-off-the-land" },
   ],
 
+  // The profile's "How IAAC works", verbatim (docs/copy.md). Shared with the homepage.
   steps: [
     {
-      key: "see",
-      title: "See every command",
-      body: "A lightweight on-host agent intercepts interactive and background commands, backed by kernel-level enforcement.",
+      key: "issued",
+      title: "Command issued",
+      body: "An administrative command is entered in a Linux environment.",
     },
     {
-      key: "judge",
-      title: "Judge its intent",
-      body: "240+ rules mapped to MITRE ATT&CK, plus AI reasoning that runs on the customer's own server.",
+      key: "evaluated",
+      title: "Intent evaluated",
+      body: "IAAC evaluates the intent of the command before it executes.",
     },
     {
-      key: "decide",
-      title: "Allow, Block or Review",
-      body: "Safe work runs silently, harmful actions are blocked, and ambiguous ones pause for a human with an AI briefing.",
+      key: "decision",
+      title: "Decision",
+      body: "The action is allowed, blocked, or routed for review.",
     },
   ],
 
@@ -46,7 +47,7 @@ export const iaac = {
       where: "On your Linux server",
       points: [
         "Intercepts every command at the shell, backed by kernel-level enforcement",
-        "Scores intent with the rule engine and on-box AI, then allows, blocks or sends for review",
+        "Evaluates the intent of each command, then allows, blocks or routes the action for review",
         "Self-protects, and keeps working even if the cloud is unreachable",
       ],
     },
@@ -63,9 +64,6 @@ export const iaac = {
   },
 
   capabilities: [
-    { title: "On-box AI", body: "All AI reasoning runs on your own server; runs fully air-gapped." },
-    { title: "Attack-technique detection", body: "240+ rules mapped to MITRE ATT&CK, across 11+ tactics." },
-    { title: "Under a second", body: "Allow, Block or Review in line, even when the user is root." },
     { title: "Dual approval and quorum", body: "Destructive actions need more than one person; the worst are never releasable." },
     { title: "Tamper-evident audit", body: "Hash-chained log of every decision, exportable in one click." },
     { title: "Self-protecting agent", body: "Attempts to disable the guard are blocked and logged loudly." },

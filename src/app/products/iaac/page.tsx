@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
 export const metadata = pageMetadata({
   title: "IAAC — Intent-Aware Access Control",
   description:
-    "IAAC intercepts every command on a Linux server before it runs, judges its intent, and returns Allow, Block or Review in under a second, even when the user is root.",
+    "IAAC evaluates the intent of administrative commands in Linux environments before execution, then allows, blocks or routes the action for review.",
   path: "/products/iaac",
 });
 
