@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, Factory, Landmark, Server } from "lucide-react";
@@ -43,10 +44,19 @@ export function Hero({ visual }: { visual: React.ReactNode }) {
       <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
         <div className="max-w-5xl">
           <h1 id="hero-title" aria-label={home.hero.title} className="text-display text-fg">
+            {/*
+              The space goes BETWEEN the spans, not inside them. Each word is an
+              inline-block, so a non-breaking space inside it left the headline with
+              no wrap opportunity at all and the last word ran past the viewport —
+              which overflow-x: clip then cut off.
+            */}
             {words.map((w, i) => (
-              <span key={i} aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
-                {w}&nbsp;
-              </span>
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
+                  {w}
+                </span>
+              </Fragment>
             ))}
           </h1>
           <p className="rise mt-8 block max-w-[34ch] text-lead text-fg-muted" style={{ animationDelay: "420ms" }}>

@@ -96,6 +96,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* WordReveal ties each word's colour to scroll position. Settle it at full
+     contrast instead of branching in JS, which would change the rendered tree
+     between the server and the client. */
+  .word-reveal {
+    color: var(--color-fg) !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
