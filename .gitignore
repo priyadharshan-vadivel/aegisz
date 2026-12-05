@@ -20,3 +20,11 @@ playwright-report/
 
 # Lead exports (personal data)
 /exports/
+
+# Agent skill tooling (local, not part of the site)
+.agents/
+.claude/
+skills-lock.json
+
+# Brand source deck (confidential). Local only.
+/brand/*.pdf
