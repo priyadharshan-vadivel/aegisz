@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -14,20 +14,16 @@ type Props = {
 /**
  * Scroll-linked statement: each word brightens from fg-subtle to fg as the section passes.
  * It's a colour blend, not opacity, so text meets AA contrast at every point (including SSR).
+ *
+ * Reduced motion is handled in CSS, not with a branch here. Returning a different
+ * tree when useReducedMotion() is true made the server and the client render
+ * different text, which broke hydration for anyone with the OS setting on and left
+ * useScroll holding a ref that was never hydrated.
  */
 export function WordReveal({ text, as: Tag = "h2", id, className }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
-
-  if (reduce) {
-    return (
-      <Tag id={id} className={className}>
-        {text}
-      </Tag>
-    );
-  }
 
   return (
     <Tag id={id} ref={ref as never} className={cn(className)} aria-label={text}>
@@ -44,7 +40,7 @@ function Word({ children, progress, range }: { children: string; progress: Motio
   const mix = useTransform(progress, range, [0, 100], { clamp: true });
   const color = useTransform(mix, (v) => `color-mix(in oklab, var(--color-fg) ${v}%, var(--color-fg-subtle))`);
   return (
-    <motion.span aria-hidden style={{ color }}>
+    <motion.span aria-hidden className="word-reveal" style={{ color }}>
       {children}{" "}
     </motion.span>
   );

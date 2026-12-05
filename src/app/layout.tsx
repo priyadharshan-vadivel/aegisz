@@ -2,15 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontMono, fontSans } from "@/styles/fonts";
 import { companyLinkedIn, site } from "@/content/site";
-import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CardGlowTracker } from "@/components/motion/CardGlowTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI-driven cybersecurity platforms, built in India`,
+    default: `${site.name} | Cybersecurity Products & Solutions in India`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -39,15 +38,17 @@ const organizationLd = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    // Browser UI colour can't read CSS variables; keep in sync with --ae-bg in theme.css.
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  // Browser UI colour can't read CSS variables; keep in sync with --ae-black in theme.css.
+  // One value, not a pair: the site has no light theme.
+  themeColor: "#0A0A0B",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
+    // suppressHydrationWarning covers this element's own attributes only, one level
+    // deep, so it cannot mask a real mismatch further down. It is here because
+    // extensions (password managers, dark-mode and accessibility add-ons) routinely
+    // write classes and data-* onto <html> before React hydrates.
     <html lang="en-IN" data-theme="dark" suppressHydrationWarning className={`${fontSans.variable} ${fontMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <script
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           // Static object built from site constants, never user input. Escape "<" so it can't close the tag.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
         />
-        <ThemeProvider>
+        <MotionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
@@ -67,8 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          <CardGlowTracker />
-        </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

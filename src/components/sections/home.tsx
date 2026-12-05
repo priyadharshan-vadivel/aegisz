@@ -1,21 +1,42 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, Factory, Landmark, Server } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { LinkButton } from "@/components/ui/Button";
-import { StatusBadge } from "@/components/ui/Badge";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { NumberedCard } from "@/components/ui/NumberedCard";
+import { ProcessSteps } from "@/components/ui/ProcessSteps";
+import { SectionNumber } from "@/components/ui/SectionNumber";
+import { TerminalCard } from "@/components/ui/TerminalCard";
+import { CTABand } from "@/components/ui/CTABand";
 import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { LinkedInIcon } from "@/components/brand/LinkedInIcon";
 import { home } from "@/content/home";
-import { company, partners } from "@/content/company";
-import { iaac } from "@/content/iaac";
+import { company } from "@/content/company";
 import { demoCta } from "@/content/site";
+
+/*
+ * The homepage, rebuilt against the AegisZ Company Profile 2026. Every string
+ * comes from src/content/home.ts, which is the profile's own wording.
+ *
+ * Sections alternate black and white, as the profile's pages do, and no two use
+ * the same shape: hero, asymmetric split, 2x2 numbered cards, terminal split
+ * plus a process row, a full-bleed band, a two-column numbered list, a portrait
+ * row, then the closing band.
+ */
 
 type Cta = { href: string; label: string };
 
-export function CtaPair({ primary = { href: demoCta.href, label: "Book an IAAC demo" }, secondary }: { primary?: Cta; secondary: Cta }) {
+export function CtaPair({
+  primary = { href: demoCta.href, label: "Book an IAAC demo" },
+  secondary,
+}: {
+  primary?: Cta;
+  secondary: Cta;
+}) {
   return (
     <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
       <Magnetic className="flex">
@@ -32,91 +53,142 @@ export function CtaPair({ primary = { href: demoCta.href, label: "Book an IAAC d
   );
 }
 
-/* 1. Hero */
+/* ---------------- 01 Hero (dark) ---------------- */
+
+/**
+ * One headline, one line, one button — no badges or micro-labels. The word rise
+ * is CSS, not framer-motion, so the LCP headline paints before hydration.
+ */
 export function Hero({ visual }: { visual: React.ReactNode }) {
   const words = home.hero.title.split(" ");
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 sm:inset-y-0 sm:top-0 sm:left-[38%]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 sm:inset-y-0 sm:top-0 sm:left-[38%]"
+      >
         {visual}
       </div>
       <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
         <div className="max-w-5xl">
           <h1 id="hero-title" aria-label={home.hero.title} className="text-display text-fg">
+            {/*
+              The space goes BETWEEN the spans, not inside them. Each word is an
+              inline-block, so a non-breaking space inside it left the headline
+              with no wrap opportunity at all and the last word ran past the
+              viewport — which overflow-x: clip then cut off.
+            */}
             {words.map((w, i) => (
-              <span key={i} aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
-                {w}&nbsp;
-              </span>
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
+                  {w}
+                </span>
+              </Fragment>
             ))}
           </h1>
-          <p className="rise mt-8 block max-w-[34ch] text-lead text-fg-muted" style={{ animationDelay: "420ms" }}>
+          <p className="rise mt-8 block max-w-[38ch] text-lead text-fg-muted" style={{ animationDelay: "420ms" }}>
             {home.hero.line}
           </p>
         </div>
         <div className="rise block sm:mt-12" style={{ animationDelay: "520ms" }}>
-          <CtaPair primary={{ href: "/products", label: "Explore products" }} secondary={{ href: demoCta.href, label: "Book a demo" }} />
+          <Magnetic className="flex sm:inline-flex">
+            <LinkButton href={demoCta.href} size="lg" className="w-full sm:w-auto">
+              {home.hero.cta}
+            </LinkButton>
+          </Magnetic>
         </div>
       </Container>
     </section>
   );
 }
 
-/* 2. About */
-export function About() {
-  const a = home.about;
+/* ---------------- 02 Overview + three pillars (white) ---------------- */
+
+/**
+ * Asymmetric split: the overview holds the left column, the three pillars run
+ * down the right as a hairline-ruled list. Deliberately not a three-card grid —
+ * the offerings below are the page's only card grid.
+ */
+export function Overview() {
+  const o = home.overview;
   return (
-    <Section id="about" labelledBy="about-title">
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-20">
-        <div>
-          <p className="label mb-6">{a.eyebrow}</p>
-          <h2 id="about-title" className="text-h1 text-fg">
-            {a.statement}
-          </h2>
-          <p className="mt-8 max-w-[52ch] text-lead text-fg-muted">{a.body}</p>
+    <section id="overview" aria-labelledby="overview-title" className="bg-white py-section">
+      {/* No ghost numeral here: this section's right half is the pillar list, so
+          the numeral had nowhere to sit but on top of the copy — and it
+          double-numbered against the pillars' own 01. The numeral is kept for
+          the sections whose heading row is otherwise empty. */}
+      <Container>
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-24">
+          <div>
+            <Eyebrow number="01" tone="light" className="mb-5">
+              {o.eyebrow}
+            </Eyebrow>
+            <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
+              {o.title}
+            </h2>
+            <p className="mt-7 max-w-measure text-lead text-zinc-500">{o.body}</p>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium text-zinc-500">{o.pillarsLabel}</h3>
+            <ul className="mt-6">
+              {o.pillars.map((p, i) => (
+                <Reveal as="li" key={p.number} delay={i * 0.06}>
+                  <div className="grid gap-x-6 gap-y-2 border-t border-zinc-200 py-7 sm:grid-cols-[auto_1fr]">
+                    <p aria-hidden className="font-mono text-[1.75rem] leading-none font-bold tabular-nums text-accent">
+                      {p.number}
+                    </p>
+                    <div>
+                      <h4 className="text-h3 text-ink">{p.title}</h4>
+                      <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
-        <ul aria-label="Founders" className="grid gap-3">
-          {company.leadership.map((l) => (
-            <li key={l.name} className="flex items-center gap-4 rounded-tile border border-border bg-surface p-4 sm:p-5">
-              <span className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-full border border-border-strong bg-surface-2 font-mono text-fg-muted">
-                {l.photo ? <Image src={l.photo} alt="" fill sizes="56px" className="object-cover" /> : <span aria-hidden>{l.initials}</span>}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold text-fg">{l.name}</p>
-                <p className="text-sm text-fg-muted">{l.role}</p>
-              </div>
-              <a
-                href={l.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${l.name} on LinkedIn (opens in a new tab)`}
-                className="grid size-11 shrink-0 place-items-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
-              >
-                <LinkedInIcon />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }
 
-/* 3. Vision & mission */
-export function VisionMission() {
-  const v = home.vision;
+/* ---------------- 03 Four core offerings (dark) ---------------- */
+
+/** The whole card is the link, so the target is the full tile, not just the title. */
+export function Offerings() {
+  const o = home.offerings;
   return (
-    <Section labelledBy="vision-title" tone="surface">
-      <p className="label mb-8">{v.eyebrow}</p>
-      <h2 id="vision-title" className="max-w-[20ch] text-statement text-fg">
-        {company.vision}
-      </h2>
-      <h3 className="sr-only">Our mission</h3>
-      <ul className="mt-14 flex flex-wrap gap-2.5">
-        {v.mission.map((m, i) => (
-          <Reveal as="li" key={m} delay={i * 0.05}>
-            <span className="inline-flex min-h-11 items-center rounded-pill border border-border-strong bg-bg/40 px-5 text-[0.9375rem] text-fg">
-              {m}
-            </span>
+    <Section id="offerings" labelledBy="offerings-title">
+      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} number="02" title={o.title} />
+      <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
+        {o.items.map((item, i) => (
+          <Reveal as="li" key={item.number} delay={i * 0.05} className="h-full">
+            <Link
+              href={item.href}
+              className="group block h-full rounded-sm focus-visible:outline-offset-4"
+            >
+              <NumberedCard
+                number={item.number}
+                title={item.title}
+                titleAs="h3"
+                body={
+                  <>
+                    {item.body}
+                    <span className="mt-4 flex items-center gap-1.5 font-medium text-fg">
+                      Read more
+                      <ArrowUpRight
+                        aria-hidden
+                        strokeWidth={2}
+                        className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  </>
+                }
+                className="h-full border-border-strong transition-colors duration-[var(--ae-dur-base)] group-hover:border-fg-subtle"
+              />
+            </Link>
           </Reveal>
         ))}
       </ul>
@@ -124,126 +196,203 @@ export function VisionMission() {
   );
 }
 
-/* 4. Who we serve */
-const serveIcons = { landmark: Landmark, bank: Building2, server: Server, factory: Factory };
+/* ---------------- 04 IAAC (white) ---------------- */
 
-export function WhoWeServe() {
-  const s = home.serve;
+/**
+ * Split: the terminal card on the left, the heading and link on the right, then
+ * the profile's three-step row full width beneath. The card draws itself black
+ * on this white section, which is how the profile uses it.
+ */
+export function IaacSection() {
+  const c = home.iaac;
   return (
-    <Section id="who-we-serve" labelledBy="serve-title">
-      <SectionHeading id="serve-title" eyebrow={s.eyebrow} title={s.title} />
-      <ul className="mt-14 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {s.tiles.map((t, i) => {
-          const Icon = serveIcons[t.icon as keyof typeof serveIcons];
-          return (
-            <Reveal as="li" key={t.label} delay={i * 0.05}>
-              <div className="flex h-full flex-col gap-8 rounded-tile border border-border bg-surface p-6 sm:p-7">
-                <Icon aria-hidden strokeWidth={1.5} className="size-7 text-accent-ink" />
-                <div>
-                  <h3 className="text-h3 text-fg">{t.label}</h3>
-                  <p className="mt-2 text-fg-muted">{t.line}</p>
-                </div>
-              </div>
-            </Reveal>
-          );
-        })}
-      </ul>
-    </Section>
-  );
-}
-
-/* 5. Our products: IAAC only (shared with /products). Unreleased products are never named. */
-export function IaacCard({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
-  const H = headingLevel;
-  return (
-    <Reveal>
-      <Link
-        href={iaac.href}
-        className="card-glow group grid gap-8 rounded-tile border border-border-strong bg-surface p-6 transition-[border-color,transform] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-fg-subtle sm:p-9 md:grid-cols-[1fr_auto] md:items-end"
-      >
-        <div>
-          <StatusBadge status={iaac.status} />
-          <H className="mt-8 text-h1 text-fg">{iaac.name}</H>
-          <p className="mt-1 text-lead text-fg-muted">{iaac.fullName}</p>
-          <p className="mt-6 max-w-[48ch] text-fg-muted">{home.products.line}</p>
-        </div>
-        <span className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-ink">
-          Explore {iaac.name}{" "}
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
-        </span>
-      </Link>
-    </Reveal>
-  );
-}
-
-export function MoreProductsNote() {
-  return <p className="mt-6 text-fg-subtle">{home.products.more}</p>;
-}
-
-export function OurProducts() {
-  const p = home.products;
-  return (
-    <Section labelledBy="products-title" tone="surface">
-      <SectionHeading id="products-title" eyebrow={p.eyebrow} title={p.title} />
-      <div className="mt-14">
-        <IaacCard />
-        <MoreProductsNote />
-      </div>
-    </Section>
-  );
-}
-
-/* 6. Partners + closing CTA */
-export function PartnersCta() {
-  return (
-    <section aria-labelledby="cta-title" className="overflow-hidden border-t border-border">
-      <Container className="glow py-section">
-        <div className="text-center">
-          <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h1 text-fg">
-            {home.closing.title}
-          </h2>
-          <div className="mt-10 flex justify-center">
-            <CtaPair secondary={{ href: "/contact", label: "Talk to us" }} />
+    <section id="iaac" aria-labelledby="iaac-title" className="bg-white py-section">
+      {/* No ghost numeral: the terminal card fills the right half. */}
+      <Container>
+        {/* Heading first in the DOM: with the card first, a 375px screen opened
+            the section on an unexplained terminal. Desktop order is unchanged. */}
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+          <div>
+            <Eyebrow number="03" tone="light" className="mb-5">
+              {c.eyebrow}
+            </Eyebrow>
+            <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-ink">
+              {c.title}
+            </h2>
+            <p className="mt-7 max-w-measure text-lead text-zinc-500">{c.body}</p>
+            <Link
+              href={c.href}
+              className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text underline-offset-4 hover:underline"
+            >
+              {c.link}
+              <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
+            </Link>
           </div>
+          <Reveal>
+            <TerminalCard mode="demo" />
+          </Reveal>
         </div>
-        <div className="mt-20">
-          <h3 className="label text-center">{home.closing.partnersLabel}</h3>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
-            {partners.map((p) => (
-              <li key={p.name}>
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center gap-5 rounded-tile border border-border bg-surface p-4 transition-colors hover:border-border-strong sm:p-5"
-                >
-                  <span className="flex h-12 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md bg-plate p-2">
-                    <Image src={p.logo} alt="" width={96} height={48} className="h-full w-auto object-contain" />
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-fg">
-                      {p.name}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </span>
-                    <span className="block text-sm text-fg-muted">{p.role}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+
+        <div className="mt-20 border-t border-zinc-200 pt-14">
+          <h3 className="text-sm font-medium text-zinc-500">{c.stepsLabel}</h3>
+          <ProcessSteps
+            tone="light"
+            className="mt-8"
+            steps={c.steps.map((s, i) => ({
+              number: `0${i + 1}`,
+              label: s.title,
+              body: s.body,
+            }))}
+          />
         </div>
       </Container>
     </section>
   );
 }
 
-/* Shared closing CTA for other pages */
+/* ---------------- 05 Cyber Sandbox teaser (dark) ---------------- */
+
+/**
+ * A full-bleed band, not a card: the Sandbox is one thing, mentioned once. The
+ * status label is "Prototype available" and the link only shows the page —
+ * there is nothing to buy or sign up for.
+ */
+export function SandboxTeaser() {
+  const s = home.sandbox;
+  return (
+    <section id="sandbox" aria-labelledby="sandbox-title" className="border-y border-border bg-surface py-section">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
+          <div className="max-w-2xl">
+            <Eyebrow className="mb-6">{s.eyebrow}</Eyebrow>
+            <h2 id="sandbox-title" className="text-h2 text-fg">
+              {s.title}
+            </h2>
+            <p className="mt-6 max-w-measure text-lead text-fg-muted">{s.body}</p>
+          </div>
+          <div className="flex flex-col items-start gap-6 lg:items-end">
+            <p className="inline-flex items-center rounded-pill border border-dashed border-accent px-4 py-1.5 font-mono text-label uppercase text-accent">
+              {s.status}
+            </p>
+            <Link
+              href={s.href}
+              className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
+            >
+              {s.link}
+              <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- 06 Five core principles (white) ---------------- */
+
+/**
+ * A numbered list that flows into two columns from md up, so 01–05 read as one
+ * sequence rather than an odd row of four plus one.
+ */
+export function Principles() {
+  const p = home.principles;
+  return (
+    <section id="principles" aria-labelledby="principles-title" className="bg-white py-section">
+      <Container className="relative">
+        <SectionNumber tone="light">04</SectionNumber>
+        <div className="relative max-w-4xl">
+          <Eyebrow number="04" tone="light" className="mb-5">
+            {p.eyebrow}
+          </Eyebrow>
+          <h2 id="principles-title" className="text-h2 text-ink">
+            {p.title}
+          </h2>
+        </div>
+        <ol className="mt-16 grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {p.items.map((item, i) => (
+            <Reveal as="li" key={item.number} delay={i * 0.05}>
+              <div className="flex gap-5 border-t border-zinc-200 pt-6">
+                <p aria-hidden className="font-mono text-[1.5rem] leading-none font-bold tabular-nums text-accent">
+                  {item.number}
+                </p>
+                <div>
+                  <h3 className="text-h3 text-ink">{item.title}</h3>
+                  <p className="mt-3 max-w-measure text-body text-zinc-500">{item.body}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- 07 Leadership (dark) ---------------- */
+
+/**
+ * A portrait row, separated by hairlines rather than boxed — the offerings above
+ * already own the bordered-tile treatment. Leaders with no photo show initials,
+ * and leaders with no LinkedIn URL show no link; neither is invented.
+ */
+export function Leadership() {
+  const l = home.leadership;
+  return (
+    <Section id="leadership" labelledBy="leadership-title">
+      <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="05" title={l.title} />
+      <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {company.leadership.map((person, i) => (
+          <Reveal as="li" key={person.name} delay={i * 0.05}>
+            <div className="border-t border-border-strong pt-7">
+              <span className="relative grid size-20 place-items-center overflow-hidden rounded-full border border-border-strong bg-surface-2 font-mono text-lead text-fg-muted">
+                {person.photo ? (
+                  <Image src={person.photo} alt="" fill sizes="80px" className="object-cover" />
+                ) : (
+                  <span aria-hidden>{person.initials}</span>
+                )}
+              </span>
+              <h3 className="mt-6 text-h3 text-fg">{person.name}</h3>
+              <p className="mt-2 text-body text-fg-muted">{person.role}</p>
+              {person.linkedin && (
+                <a
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 grid size-11 place-items-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
+                >
+                  <LinkedInIcon />
+                  <span className="sr-only">{person.name} on LinkedIn (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/* ---------------- 08 Closing band (white) ---------------- */
+
+export function HomeCta() {
+  return (
+    <CTABand
+      tone="light"
+      title={home.closing.title}
+      body={home.closing.body}
+      cta={{ href: demoCta.href, label: "Book a demo" }}
+      secondary={{ href: "/contact", label: "Talk to us" }}
+    />
+  );
+}
+
+/* ---------------- Shared with other pages ---------------- */
+
+/** Closing CTA for pages that have not been rebuilt yet. Remove when none are left. */
 export function ClosingCta({ title = home.closing.title, body }: { title?: string; body?: string }) {
   return (
     <section aria-labelledby="cta-title" className="overflow-hidden border-t border-border">
-      <Container className="glow py-section text-center">
+      <Container className="py-section text-center">
         <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h1 text-fg">
           {title}
         </h2>

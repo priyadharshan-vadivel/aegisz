@@ -5,6 +5,9 @@
   html {
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    /* color-scheme already darkens this in most browsers; name it so the one
+       part of the page we do not draw still comes from the palette. */
+    scrollbar-color: var(--color-border-strong) var(--color-bg);
   }
 
   /* Keep anything scrolled to (anchor links, focused fields) clear of the sticky header. Set on
@@ -23,21 +26,9 @@
     font-family: var(--font-sans);
     font-size: var(--ae-text-body);
     line-height: 1.6;
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
-  }
-
-  /* Film grain over everything. Static, no blend mode, never intercepts input. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: var(--ae-grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4 {
@@ -64,75 +55,9 @@
     font-family: var(--font-mono);
     font-size: var(--ae-text-label);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-fg-subtle);
-  }
-
-  /* Soft radial light behind a hero visual. The ::after layer is the pulse; set --glow-on: 1. */
-  .glow {
-    position: relative;
-    isolation: isolate;
-  }
-  .glow::before,
-  .glow::after {
-    content: "";
-    position: absolute;
-    /* No horizontal bleed: the blur's ink overflow spreads it, without adding scroll width. */
-    inset: -20% 0 -30%;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      50% 50% at 50% 55%,
-      color-mix(in oklab, var(--color-accent) var(--ae-glow-alpha), transparent) 0%,
-      transparent 70%
-    );
-    filter: blur(40px);
-  }
-  .glow::after {
-    inset: -5% 5% -15%;
-    background: radial-gradient(
-      50% 50% at 50% 55%,
-      color-mix(in oklab, var(--color-accent) calc(var(--ae-glow-alpha) * 1.6), transparent) 0%,
-      transparent 70%
-    );
-    opacity: var(--glow-on, 0);
-    transition: opacity var(--ae-dur-slow) var(--ae-ease-out-expo);
-  }
-
-  /* Shine sweep on hover for pill CTAs */
-  .shine {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, var(--ae-shine) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform var(--ae-dur-slow) var(--ae-ease-out-expo);
-  }
-  .shine:hover::after,
-  .shine:focus-visible::after {
-    transform: translateX(120%);
-  }
-
-  /* Cursor-tracked highlight on cards. --mx/--my are set by CardGlowTracker. */
-  .card-glow {
-    background-repeat: no-repeat;
-  }
-  @media (hover: hover) {
-    .card-glow:hover {
-      background-image: radial-gradient(
-        28rem circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in oklab, var(--color-fg) 6%, transparent),
-        transparent 45%
-      );
-    }
   }
 
   .marquee {
@@ -171,6 +96,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* WordReveal ties each word's colour to scroll position. Settle it at full
+     contrast instead of branching in JS, which would change the rendered tree
+     between the server and the client. */
+  .word-reveal {
+    color: var(--color-fg) !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;

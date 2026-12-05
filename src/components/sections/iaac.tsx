@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Cpu, LayoutDashboard } from "lucide-react";
-import { VerdictBadge } from "@/components/ui/Badge";
+import { VerdictPill } from "@/components/ui/VerdictPill";
 import { iaac, terminalDemo } from "@/content/iaac";
 import { dur, easeOutExpo, spring } from "@/styles/motion";
 import { cn } from "@/lib/cn";
@@ -17,8 +17,8 @@ const sample = terminalDemo[2]; // docker rm prod-db → review
 /** The pinned "product shot". Its state follows the active step. */
 function StoryVisual({ step }: { step: number }) {
   return (
-    <div className="glow h-full w-full" style={{ ["--glow-on" as string]: step === 2 ? 1 : 0 }}>
-      <div aria-hidden className="flex h-full flex-col overflow-hidden rounded-lg border border-border-strong bg-surface font-mono text-sm shadow-lit">
+    <div className="h-full w-full">
+      <div aria-hidden className="flex h-full flex-col overflow-hidden rounded-lg border border-border-strong bg-surface font-mono text-sm shadow-tile">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <span className="size-2.5 rounded-full bg-border-strong" />
           <span className="size-2.5 rounded-full bg-border-strong" />
@@ -47,9 +47,8 @@ function StoryVisual({ step }: { step: number }) {
               )}
               {step === 1 && (
                 <>
-                  <p className="text-fg-muted">iaac → judging intent</p>
-                  <p className="text-fg-subtle">rules · MITRE ATT&amp;CK mapped</p>
-                  <p className="text-fg-subtle">reasoning · on this server</p>
+                  <p className="text-fg-muted">iaac → evaluating intent</p>
+                  <p className="text-fg-subtle">before execution</p>
                   <div className="h-1 overflow-hidden rounded-pill bg-border">
                     <motion.div
                       className="h-full bg-fg-muted"
@@ -65,7 +64,7 @@ function StoryVisual({ step }: { step: number }) {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="text-fg-subtle">iaac →</span>
                     <motion.span initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={spring} className="inline-flex">
-                      <VerdictBadge verdict={sample.verdict} live />
+                      <VerdictPill verdict={sample.verdict} live />
                     </motion.span>
                   </div>
                   <p className="text-fg-muted">{sample.reason}</p>
@@ -75,7 +74,7 @@ function StoryVisual({ step }: { step: number }) {
           </AnimatePresence>
           <div className="mt-auto flex gap-2">
             {(["allow", "block", "review"] as const).map((v) => (
-              <VerdictBadge key={v} verdict={v} className={cn(step === 2 && v === sample.verdict ? "" : "opacity-40")} />
+              <VerdictPill key={v} verdict={v} className={cn(step === 2 && v === sample.verdict ? "" : "opacity-40")} />
             ))}
           </div>
         </div>

@@ -6,8 +6,7 @@ import { Bento, span } from "@/components/ui/Bento";
 import { Reveal } from "@/components/motion/Reveal";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { Marquee } from "@/components/motion/Marquee";
-import { Terminal } from "@/components/sections/Terminal";
-import { BreakItTerminal } from "@/components/sections/BreakItTerminal";
+import { TerminalCard } from "@/components/ui/TerminalCard";
 import { DownloadGate } from "@/components/sections/DownloadGate";
 import { ArchitectureDiagram, Roadmap, StickyStory } from "@/components/sections/iaac";
 import { ClosingCta, CtaPair } from "@/components/sections/home";
@@ -18,7 +17,7 @@ import { cn } from "@/lib/cn";
 export const metadata = pageMetadata({
   title: "IAAC — Intent-Aware Access Control",
   description:
-    "IAAC intercepts every command on a Linux server before it runs, judges its intent, and returns Allow, Block or Review in under a second, even when the user is root.",
+    "IAAC evaluates the intent of administrative commands in Linux environments before execution, then allows, blocks or routes the action for review.",
   path: "/products/iaac",
 });
 
@@ -46,7 +45,7 @@ export default function IaacPage() {
             <CtaPair secondary={{ href: "#how-it-works", label: "How it works" }} />
           </div>
           <Reveal y={48} className="mx-auto mt-16 max-w-4xl sm:mt-20">
-            <Terminal lit />
+            <TerminalCard mode="demo" />
           </Reveal>
         </Container>
       </section>
@@ -114,7 +113,7 @@ export default function IaacPage() {
             title="Try to break it."
             body={<p>Type a command an attacker, or a tired admin, might run. See what IAAC would decide, and why.</p>}
           />
-          <BreakItTerminal />
+          <TerminalCard mode="interactive" />
         </div>
       </Section>
 
@@ -174,7 +173,7 @@ export default function IaacPage() {
           {iaac.deployment.map((d) => (
             <Reveal as="li" key={d.name} className={d.highlight ? span.full : span.third}>
               {d.highlight ? (
-                <div className="glow h-full">
+                <div className="h-full">
                   <Card className="grid h-full gap-8 border-accent bg-bg md:grid-cols-[1fr_auto] md:items-end">
                     <div>
                       <p className="label">{d.tagline}</p>
@@ -191,7 +190,7 @@ export default function IaacPage() {
                   </Card>
                 </div>
               ) : (
-                <Card className="card-glow flex h-full min-h-64 flex-col justify-between gap-8 bg-bg">
+                <Card className="flex h-full min-h-64 flex-col justify-between gap-8 bg-bg">
                   <div>
                     <p className="label">{d.tagline}</p>
                     <h3 className="mt-3 text-h2 text-fg">{d.name}</h3>

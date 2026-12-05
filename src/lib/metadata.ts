@@ -8,7 +8,7 @@ type PageMeta = {
 };
 
 // A page-level openGraph object replaces the root one, so the shared image is set explicitly.
-const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — AI-driven cybersecurity platforms` };
+const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — cybersecurity technology, product engineering and enterprise security solutions` };
 
 export function pageMetadata({ title, description, path }: PageMeta): Metadata {
   return {

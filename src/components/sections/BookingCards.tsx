@@ -15,7 +15,7 @@ export function BookingCards() {
       {bookingEvents.map((e) => {
         const Icon = icons[e.id];
         return (
-          <li key={e.id} className="card-glow flex flex-col rounded-tile border border-border-strong bg-surface p-6 sm:p-9">
+          <li key={e.id} className="flex flex-col rounded-tile border border-border-strong bg-surface p-6 sm:p-9">
             <Icon aria-hidden className="size-6 text-accent-ink" strokeWidth={1.5} />
             <h2 id={`book-${e.id}`} className="mt-8 text-h3 text-fg sm:text-h2 lg:text-h3">
               {e.title}

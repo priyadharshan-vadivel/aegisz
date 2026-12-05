@@ -10,16 +10,19 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-bg">
-      <Container className="flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-xs">
+      <Container className="grid gap-12 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:gap-16 lg:gap-24">
+        <div className="max-w-sm">
           <Link href="/" className="inline-flex min-h-11 items-center rounded-sm" aria-label="AegisZ home">
             <Wordmark />
           </Link>
           <p className="mt-3 text-sm text-fg-subtle">{site.tagline}</p>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-1 text-[0.9375rem] sm:grid-cols-3">
-          <ul>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 id="footer-nav-title" className="text-sm font-medium text-fg-subtle">
+            Site
+          </h2>
+          <ul className="mt-2 grid grid-cols-2 gap-x-8 text-[0.9375rem] sm:grid-cols-1">
             {footerNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkCls}>
@@ -28,19 +31,19 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <ul>
-            {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkCls}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ul className="col-span-2 sm:col-span-1">
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-medium text-fg-subtle">Contact</h2>
+          <ul className="mt-2 text-[0.9375rem]">
             <li>
               <a href={`mailto:${site.email}`} className={linkCls}>
                 {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.phoneHref} className={linkCls}>
+                {site.phone}
               </a>
             </li>
             {companyLinkedIn && (
@@ -51,12 +54,24 @@ export function Footer() {
               </li>
             )}
           </ul>
-        </nav>
+        </div>
       </Container>
-      <Container className="border-t border-border py-6 text-sm text-fg-subtle">
+
+      <Container className="flex flex-col gap-2 border-t border-border py-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {site.name}. Built in India.
         </p>
+        <nav aria-label="Legal">
+          <ul className="flex flex-wrap items-center gap-x-6">
+            {legalNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-fg-muted">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
     </footer>
   );
