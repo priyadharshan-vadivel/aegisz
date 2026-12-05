@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 export default function ContactPage() {
-  const channel = partners.find((p) => p.name === "Metier Genesis")!;
+  const metier = partners.find((p) => p.name === "Metier Genesis")!;
   return (
     <>
       {/* 1. Book a call: native cards linking to the public Cal.id events */}
@@ -74,12 +74,13 @@ export default function ContactPage() {
             <div className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
               <h2 className="text-h3 text-fg">Outside India?</h2>
               <p className="mt-3">
-                AegisZ products are also available through our global channel partner,{" "}
-                <a href={channel.href} target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4">
-                  {channel.name}
+                We work with international enquiries directly. AegisZ also maintains a cross-border
+                consulting and digital transformation relationship with{" "}
+                <a href={metier.href} target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4">
+                  {metier.name}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-                .
+                , supporting international business engagements.
               </p>
             </div>
             <div className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
