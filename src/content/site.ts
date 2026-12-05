@@ -3,9 +3,10 @@ import { eventUrl, walkthrough } from "./booking";
 export const site = {
   name: "AegisZ",
   url: "https://aegisz.in",
-  tagline: "AI-driven cybersecurity platforms for enterprises and governments, from India, for the world.",
+  // The profile's footer line. The old "AI-driven cybersecurity platforms" line is retired.
+  tagline: "Cybersecurity technology, product engineering and enterprise security solutions. Built in India.",
   description:
-    "AegisZ is an Indian cybersecurity product company building AI-driven security platforms that protect enterprise and government infrastructure. First in market: IAAC, Intent-Aware Access Control.",
+    "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
   location: "Coimbatore, Tamil Nadu, India",
   email: "contact@aegisz.in",
   phone: "+91 90808 83442",
@@ -16,10 +17,16 @@ export const site = {
 
 export type NavItem = { label: string; href: string };
 
+/*
+ * The profile's sitemap. /services, /partnerships and /about are built in later
+ * stages, so they 404 on the branch preview until then. The logo is the link
+ * home, so "Home" is not a nav item.
+ */
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Design Services", href: "/design-services" },
+  { label: "Partnerships", href: "/partnerships" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -29,9 +36,11 @@ export const bookingUrl = eventUrl(walkthrough);
 export const demoCta: NavItem = { label: "Book a demo", href: bookingUrl };
 
 export const footerNav: NavItem[] = [
+  { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "IAAC", href: "/products/iaac" },
-  { label: "Design Services", href: "/design-services" },
+  { label: "Partnerships", href: "/partnerships" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

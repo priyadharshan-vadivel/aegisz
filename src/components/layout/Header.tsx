@@ -28,9 +28,15 @@ export function Header() {
 
   return (
     <header
+      /*
+       * Transparent only at the very top, where it sits on a dark hero. Once
+       * scrolled it goes fully opaque rather than bg-bg/70: pages now alternate
+       * black and white sections, and a 70% black bar over a white section read
+       * as muddy grey.
+       */
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-[var(--ae-dur-base)] ease-out-expo",
-        scrolled ? "border-border bg-bg/70 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-[var(--ae-dur-base)] ease-out-expo",
+        scrolled ? "border-border bg-bg" : "border-transparent bg-transparent",
       )}
     >
       <Container className="flex h-header items-center justify-between gap-4">
@@ -39,7 +45,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
