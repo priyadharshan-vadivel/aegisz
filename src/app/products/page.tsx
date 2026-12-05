@@ -47,7 +47,7 @@ export default function ProductsPage() {
       <section aria-labelledby="products-title" className="overflow-hidden">
         <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
           <h1 id="products-title" className="max-w-[20ch] text-display text-fg">
-            Two products, built in India.
+            Two products, built in India
           </h1>
           <p className="mt-8 max-w-[44ch] text-lead text-fg-muted">
             Proprietary cybersecurity technologies and hands-on practical platforms.
@@ -56,7 +56,9 @@ export default function ProductsPage() {
       </section>
 
       <section aria-label="AegisZ products" className="border-t border-border">
-        <Container className="pb-section">
+        {/* The last row already closes with a hairline, so the section stops there
+            rather than leaving a dead band above the CTA. */}
+        <Container className="pb-24 sm:pb-28">
           <ul>
             {products.map((p, i) => (
               <Reveal as="li" key={p.name} delay={i * 0.06}>
@@ -97,7 +99,7 @@ export default function ProductsPage() {
       <CTABand
         tone="light"
         id="products-cta"
-        title="Tell us what you need to protect."
+        title="Tell us what you need to protect"
         body="We'll show you how IAAC works in your environment, or get you into the Sandbox prototype."
         cta={{ href: demoCta.href, label: "Book a demo" }}
         secondary={{ href: "/contact", label: "Talk to us" }}

@@ -31,14 +31,14 @@ export function Scorecard({ className }: { className?: string }) {
         </div>
 
         <div className="space-y-6 p-5 sm:p-7">
-          <p className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-fg-subtle">
-            mission · linux runtime hardening
-          </p>
+          {/* Lower-case, untracked: this is the product’s own terminal voice, not an
+              eyebrow label. */}
+          <p className="font-mono text-[0.75rem] text-fg-subtle">mission: linux runtime hardening</p>
           <dl className="space-y-5">
             {sandbox.scorecard.map((measure, row) => (
               <div key={measure} className="grid gap-2.5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
                 <dt className="font-mono text-[0.8125rem] text-fg">{measure}</dt>
-                <dd className="flex gap-1.5">
+                <dd className="flex gap-2">
                   {Array.from({ length: SEGMENTS }, (_, i) => (
                     <span
                       key={i}

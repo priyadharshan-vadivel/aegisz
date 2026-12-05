@@ -40,7 +40,7 @@ export default function IaacPage() {
       <section aria-labelledby="iaac-hero" className="overflow-hidden">
         <Container className="pt-14 pb-section sm:pt-24">
           <h1 id="iaac-hero" className="max-w-[22ch] text-display text-fg">
-            Intent-aware access control for Linux.
+            Intent-aware access control for Linux
           </h1>
           <p className="mt-8 max-w-[52ch] text-lead text-fg-muted">{iaac.intro}</p>
           <div className="mt-10">
@@ -185,7 +185,7 @@ export default function IaacPage() {
                 Try it
               </Eyebrow>
               <h2 id="try-title" className="max-w-[18ch] text-h2 text-fg">
-                Type a command. See the verdict.
+                Type a command, see the verdict
               </h2>
               <p className="mt-7 max-w-measure text-lead text-fg-muted">
                 Pick one of ours or type your own, and see what IAAC would decide.
@@ -225,7 +225,7 @@ export default function IaacPage() {
       {/* ---------------- Closing band (dark) ---------------- */}
       <CTABand
         id="iaac-cta"
-        title="See it judge a command in your environment."
+        title="See it judge a command in your environment"
         body={iaac.closing}
         cta={{ href: demoCta.href, label: "Book an IAAC demo" }}
         secondary={{ href: "/contact", label: "Talk to us" }}

@@ -155,7 +155,8 @@ export default function CyberSandboxPage() {
             <ul className="mt-8 grid gap-x-16 gap-y-6 sm:grid-cols-2">
               {sandbox.designedFor.map((d) => (
                 <li key={d} className="flex items-baseline gap-3.5 text-h3 text-ink">
-                  <span aria-hidden className="text-[0.6em] leading-none text-accent">
+                  {/* accent-text, not accent: #FF5100 is 3.27:1 on white. */}
+                  <span aria-hidden className="text-[0.6em] leading-none text-accent-text">
                     ◆
                   </span>
                   {d}
