@@ -2,121 +2,146 @@
 
 ## Goal
 Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (tokens +
-base components) and the Home stage are done and pushed.** Next stage is
-**IAAC and the Products pages**.
+base components), Home, and the Products stage (IAAC, Cyber Sandbox, Products
+hub) are done and pushed.** Next stage is **Services**.
 
 ## Read these first, not the PDF
-- `CLAUDE.md` — brand, copy and workflow rules.
-- **`docs/copy.md` — the profile's approved copy, verbatim.** New this stage.
-  Pillars, the four offerings, IAAC, the Sandbox, the five principles,
-  leadership and contact. **Do not re-read `brand/*.pdf`.** If a claim is not in
-  `copy.md` or `CLAUDE.md`, it has no profile support: delete it, do not invent
-  a replacement.
-- `docs/website-upgrade-plan.md` — per-page SEO titles and descriptions. SEO
-  stage only.
+- `CLAUDE.md` — brand, copy and workflow rules. **New rule, Products stage: no
+  commercial information anywhere on the site, in code or in `public/`** — no
+  prices, plans, tiers, trials, discounts, limits, seat counts, retention
+  periods, minimum servers or "priced per server" wording. Commercial questions
+  go to "Contact us".
+- **`docs/copy.md` — the profile's approved copy, verbatim**, now including the
+  Stage 3 additions: the IAAC page copy, the qualitative IAAC addition, the
+  Cyber Sandbox copy and the products-hub brief. **Do not re-read
+  `brand/*.pdf`.** If a claim is not in `copy.md` or `CLAUDE.md`, it has no
+  support: delete it, do not invent a replacement.
+- `docs/website-upgrade-plan.md` — per-page SEO titles and descriptions. Read
+  only the rows for the pages you are building.
 
 ## Done
-- **Stage 1, A–G** (pushed earlier): the 2026 palette in `theme.css`, Plus
-  Jakarta Sans + JetBrains Mono via `next/font/google`, three.js removed, theme
-  toggle removed, grain/glow/shine stripped, base components in
+- **Stage 1, A–G**: the 2026 palette in `theme.css`, Plus Jakarta Sans +
+  JetBrains Mono, three.js removed, theme toggle removed, base components in
   `src/components/ui/`, and `/components-preview`.
-- **Home stage, this chat:**
-  - **Every unverified IAAC spec is gone from the repo.** Rule counts ("240+"),
-    MITRE ATT&CK mappings and tactic counts, on-box / customer-server AI
-    reasoning, and the sub-second timing claim. They were in six places:
-    `TerminalCard`'s disclaimer, `simulator.ts`'s header comment,
-    `iaac.summary`, `iaac.steps`, `architecture.enforcement`, three capability
-    tiles, the IAAC page's meta description and the step-2 visual. Deleted, not
-    reworded. `iaac.steps` is now the profile's "How IAAC works" verbatim, so
-    the homepage and the IAAC page share one approved wording.
-  - **Homepage rebuilt**: hero (dark) · overview + three pillars (white) · four
-    offerings as linked NumberedCards (dark) · IAAC terminal split + the 3-step
-    row (white) · Sandbox band (dark) · five principles (white) · leadership
-    (dark) · CTABand (white). No two sections share a shape.
-  - **Header**: nav is Services, Products, Partnerships, About, Contact plus the
-    demo button. Opaque once scrolled.
-  - **Footer**: the profile's line, contact@aegisz.in, +91 90808 83442, the new
-    sitemap, Trust / Privacy / Terms in the bottom bar.
-  - **The retired positioning line is gone from the whole repo**, including the
-    `<title>` default, the OG image and `company.overview`.
-- Build green: 13 prerendered pages, `/` 178 kB First Load JS. `npm test` 84/84.
-  Lint and typecheck clean.
+- **Home stage**: every unverified IAAC spec removed from the repo; the
+  homepage, Header and Footer rebuilt against the profile.
+- **Products stage, this chat:**
+  - **`/products/iaac` rebuilt.** Hero (the approved intro, one demo button),
+    the three-verdict terminal, the problem, "Permission isn't intent.", the
+    three profile steps as a vertical rail, the six approved "what IAAC does"
+    items, the guardrails, the try-a-command card, the deployment line pointing
+    at Contact us, and the closing line in the CTA band.
+    **Deleted with the deck:** the compliance framework marquee, the two-plane
+    architecture diagram, the deployment tiers and their per-server pricing
+    line, the roadmap, the PAM/EDR/SIEM comparison, the capability tiles, the
+    "stolen credentials" headline, and the gated overview PDF section.
+    `src/components/sections/iaac.tsx` and `VerdictTriptych.tsx` are gone.
+  - **`/products/cyber-sandbox` is new.** Hero, a status strip carrying
+    "Prototype available" and the status line, the intro beside the mission
+    list, the Practical Readiness Scorecard as a captioned illustration, the
+    four capabilities as numbered cards with "Designed for" beneath, and the
+    early-access form.
+  - **`/products` hub**: the two products as an index, the Sandbox row carrying
+    the prototype label, closing on a light CTA band.
+  - **Content**: `src/content/sandbox.ts` is new and the homepage band reads
+    from it; `src/content/iaac.ts` holds only approved copy; the three terminal
+    verdicts are the approved set and are shared with the homepage.
+  - **Forms**: `cyber-sandbox` is a new interest in `lib/forms.ts`
+    (tag "Sandbox early access").
+  - Build green: 16 prerendered pages, `/products/cyber-sandbox` 170 kB First
+    Load JS. `npm test` 85/85. Lint and typecheck clean.
 
 ## Left
-IAAC → Services → Sandbox + Products hub → About → Partnerships → Contact → SEO
-→ security hardening → full QA.
+Services → About → Partnerships → Contact → SEO → security hardening → full QA.
 
-## Decisions made in the Home stage
-- **Ghost numerals only where the heading row is empty.** `SectionHeading` used
-  to anchor the numeral and the text to the same `max-w-4xl` box, so a long
-  heading ran under it; the numeral now anchors to the full content width. It
-  also showed from `md`, but 768px has no room for both, so it shows from `lg`.
-  Two-column sections (Overview, IAAC) drop it rather than paint it over their
-  right-hand column.
-- **Four leaders, two placeholders.** `company.leadership` is the profile's
-  four in profile order. Satyajith Palliyil and Vadivel S show initials and no
-  LinkedIn link. `photo` and `linkedin` are both nullable now. **Do not invent
-  a LinkedIn URL for either.**
-- **One label voice.** `text-label` bakes in 0.2em tracking and weight 600, so
-  it is the Eyebrow's voice. Sub-headings use the body face in sentence case.
-  This closes the stage-1 `.label` item for the Header, Footer and homepage;
-  `.label` in `globals.css` still has call sites on the pages not yet rebuilt.
-- **The IAAC card moved out of `sections/home.tsx` into `/products`**, its only
-  call site, when `home.ts` stopped carrying its copy. `/products` is a
-  placeholder until the Products stage.
-- **Waived against hallmark, on brand grounds**: `VerdictPill`'s uppercase 11px
-  at 0.12em is the profile's ALLOW / BLOCK / REVIEW pill set. `Badge.tsx`
-  raises the same pattern and belongs to a later stage.
-- **`CTABand` is used for the homepage's closing band.** `ClosingCta` in
-  `sections/home.tsx` survives only for the pages not yet rebuilt — delete it
-  when none are left.
+## Decisions made in the Products stage
+- **The gated IAAC overview is off the site.** The PDF it emailed is the IAAC
+  deck minus the pricing slide, so it carries every claim the rebuild removed —
+  and pricing is now banned outright. `/api/lead`, `DownloadGate.tsx`,
+  `download-token.ts`, `/api/download` and `scripts/make-overview-pdf.mjs` stay
+  in the repo, unused, until there is a profile-aligned PDF. **Do not link the
+  download back in without a new PDF.**
+- **The approved addition widened two bans.** "Rules mapped to the MITRE ATT&CK
+  framework" and "AI reasoning runs on your own infrastructure" are now allowed
+  **qualitatively**. Counts (240+, 11+), timings, detection rates, "zero data
+  egress" and "validated on a live production server" stay banned, as do the
+  compliance framework names, the competitor comparison, the roadmap and the
+  "value by role" content. This is recorded in `docs/copy.md` under the Stage 3
+  additions.
+- **"Attackers log in. They don't break in." is on `/products/iaac` only.**
+- **The early-access form reuses the contact pipeline.** It posts to
+  `/api/contact` with the interest fixed to `cyber-sandbox` in a hidden field,
+  so `validateContact`, the honeypot, Turnstile, the rate limiter and the leads
+  table are shared and the server re-validates everything. No new route, no new
+  DB enum. Use the same trick for any future "request X" form.
+- **The scorecard is an illustration, not data.** No numbers, no percentages,
+  segmented pips only, `aria-hidden` with a visible caption that says so. If it
+  ever shows real telemetry it needs real data and a different component.
+- **`--ae-fg-subtle` changed.** It was zinc-500, which is 4.09:1 on black and
+  3.90:1 on the surface — under AA, on every page including Home. It is now
+  `#8a8a94` (5.74:1 and 5.46:1). zinc-500 still carries secondary text on light
+  sections, where it passes.
+- **Headings carry no trailing full stop** (the convention `home.ts` already
+  set). Only verbatim approved copy keeps its punctuation.
+- **Waived against hallmark, on brand grounds**: JetBrains Mono labels inside
+  the scorecard panel (gate 64 — CLAUDE.md gives mono to terminal and product-UI
+  visuals); `:focus-visible` / `:active` / `:disabled` missing from
+  `sections/sandbox.tsx` (gates 26a, 26b — the component has no interactive
+  element); the hover transform on `/products` without a `motion-reduce:`
+  variant (gate 27 — `globals.css` kills every transition under
+  `prefers-reduced-motion`, which sloplint cannot see at file scope).
 
-## What failed
-- **`pkill -f "next start"` does not kill the server on Windows.** A stale
-  `next start` survived it and kept serving HTML that pointed at a CSS hash the
-  new build had replaced, so the whole page rendered unstyled — the same trap
-  stage 1 hit. Kill it by port instead:
+## Commercial-information audit (run this stage)
+- **No PDF, PPTX, deck or catalogue is in the repo or anywhere in git history.**
+  `brand/AegisZ_Company_Profile_2026.pdf` is local-only and gitignored; the
+  `private/` folder was never committed.
+- Removed: "Priced per protected server. Pricing is shared on request."
+  (`/products/iaac`), the Basic/Medium/Enterprise/Sovereign tiers
+  (`content/iaac.ts`), `linesOfBusiness` and its "Per-server subscription or
+  annual sovereign licence" row (`content/services.ts`, no call sites), and the
+  "Commercial model" term on `/design-services`.
+- **Still in git history** (cannot be removed without rewriting the branch):
+  "per protected server" in `cf1565e` and "Per-server subscription" in
+  `dee060c`. The strings are gone from every live file. Say the word if you want
+  the history rewritten before `main`.
+- Left in place, reported not removed: `scripts/make-overview-pdf.mjs` names a
+  "Deployment & pricing" slide in a comment (dev-only, no figures), and the
+  privacy notice states a retention period (a legal disclosure, not commercial
+  information).
+
+## What failed / traps
+- **`pkill -f "next start"` does not kill the server on Windows.** Kill by port:
   `Get-NetTCPConnection -LocalPort 3100 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
-- The QA script now **asserts the stylesheet applied** (body background is
-  `rgb(10, 10, 11)` and the font family is Plus Jakarta Sans) before it
-  screenshots, and **fails loudly** otherwise. Keep that gate.
-- Full-page Playwright screenshots do not fire `whileInView`, so every
-  `Reveal`-wrapped block captured blank and looked like a bug. Scroll the page
-  through in steps before capturing.
+- **`npm test` fails if the dev server has clobbered `.next`.** `no-todo.test.ts`
+  reads the prerendered HTML, so run `npm run build` before `npm test`.
+- A QA script that lives outside the project cannot resolve `playwright`. Keep
+  it in the project root and delete it before committing.
+- Full-page Playwright screenshots stitch, so a fixed or late section can appear
+  ghosted at the top. Check with a viewport screenshot before chasing it.
+- `whileInView` never fires in a full-page capture: scroll the page through in
+  steps first.
 
-## QA the Home stage passed
-At 375 / 768 / 1440: stylesheet applied, no horizontal overflow, no ghost
-numeral touching a heading, one `h1`, headings in order, every `target="_blank"`
-carries `rel="noopener noreferrer"`, every image has `alt`, and no text fails
-WCAG AA contrast. Tabbing the whole page shows the orange focus ring on every
-focusable element.
+## QA the Products stage passed
+At 375 / 768 / 1440 on all three pages: stylesheet applied, no horizontal
+overflow, one `h1` and no skipped heading level, no ghost numeral touching a
+heading, every image with `alt`, every `target="_blank"` with
+`rel="noopener noreferrer"`, every link with an accessible name, no console
+errors, and **no text below WCAG AA contrast** (decorative `aria-hidden` text
+exempt).
 
-Reusable scripts (scratchpad, not committed): the sweep and the contrast audit.
-Worth re-writing per stage rather than restoring.
-
-## Known, inherited by the next stage
-- `/services`, `/partnerships`, `/about` and `/products/cyber-sandbox` are
-  linked from the Header, Footer and homepage and **404 on the preview** until
-  their stages land. `next/link` prefetches them, so the console shows 404s on
-  `/`. Expected.
-- **`/products/iaac` has not been rebuilt**, only de-claimed. Its
-  `architecture`, `capabilities`, `compliance`, `deployment` tiers and
-  `roadmap` still come from the IAAC deck, not the profile. `compliance` lists
-  PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP, which CLAUDE.md says to
-  remove because it reads as certifications we hold. **That is the next
-  stage's first job.**
-- `company.overview`, `company.vision` and `company.mission` have no call
-  sites. `vision` still carries the retired "top 10 by 2030" claim. The About
-  stage rebuilds them from `docs/copy.md`.
-- `ArrowLink` in `Button.tsx` still has no call sites.
-- `VerdictTriptych` still does a 3D `rotateX` flip-in — worth revisiting on the
-  IAAC stage.
-- `/design-services` still exists and still has the old copy. The sitemap wants
-  it 301'd to `/services/security-engineering`; the Services stage owns that.
+The early-access form at all three widths: every control labelled, an empty
+submit shows five field errors and focuses the first bad field without a network
+call, a free-mail address is refused client-side, and a valid submission POSTs
+to `/api/contact` and renders the error path (locally there are no Resend keys,
+so the route answers 503 before validating — server-side validation itself is
+covered by `scripts/forms.test.ts`, including the new interest).
 
 ## Next step
-**IAAC and Products.** Rebuild `/products/iaac` and `/products` against
-`docs/copy.md`, starting by deleting the compliance block and every remaining
-deck-sourced claim. The only approved description of IAAC is:
-"IAAC evaluates the intent of administrative commands in Linux environments
-before execution."
+**Services.** Build `/services` plus `/services/assessment-advisory`,
+`/services/enterprise-solutions` and `/services/security-engineering` from the
+four core offerings in `docs/copy.md`, and 301 `/design-services` →
+`/services/security-engineering` in `next.config.ts`. `/design-services` still
+has old copy and still uses `ClosingCta` from `sections/home.tsx`; deleting that
+page is what finally retires `ClosingCta` (its only other call sites are gone).
+`/partnerships` and `/about` still 404 on the preview, so the Header, Footer and
+homepage links to them fail until their stages land.
