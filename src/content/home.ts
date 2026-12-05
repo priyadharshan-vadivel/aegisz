@@ -125,7 +125,7 @@ export const home = {
   },
 
   closing: {
-    title: "See IAAC evaluate a command before it runs.",
+    title: "See IAAC evaluate a command before it runs",
     body: "Book a walkthrough, or tell us what you are trying to protect.",
   },
 };

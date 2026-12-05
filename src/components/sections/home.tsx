@@ -131,7 +131,7 @@ export function Overview() {
           </div>
 
           <div>
-            <h3 className="text-label uppercase text-zinc-500">{o.pillarsLabel}</h3>
+            <h3 className="text-sm font-medium text-zinc-500">{o.pillarsLabel}</h3>
             <ul className="mt-6">
               {o.pillars.map((p, i) => (
                 <Reveal as="li" key={p.number} delay={i * 0.06}>
@@ -141,7 +141,7 @@ export function Overview() {
                     </p>
                     <div>
                       <h4 className="text-h3 text-ink">{p.title}</h4>
-                      <p className="mt-2.5 max-w-measure text-body text-zinc-500">{p.body}</p>
+                      <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -167,7 +167,7 @@ export function Offerings() {
           <Reveal as="li" key={item.number} delay={i * 0.05} className="h-full">
             <Link
               href={item.href}
-              className="group block h-full rounded-sm transition-opacity hover:opacity-100 focus-visible:outline-offset-4"
+              className="group block h-full rounded-sm focus-visible:outline-offset-4"
             >
               <NumberedCard
                 number={item.number}
@@ -176,7 +176,7 @@ export function Offerings() {
                 body={
                   <>
                     {item.body}
-                    <span className="mt-4 flex items-center gap-1.5 font-medium text-accent">
+                    <span className="mt-4 flex items-center gap-1.5 font-medium text-fg">
                       Read more
                       <ArrowUpRight
                         aria-hidden
@@ -234,7 +234,7 @@ export function IaacSection() {
         </div>
 
         <div className="mt-20 border-t border-zinc-200 pt-14">
-          <h3 className="text-label uppercase text-zinc-500">{c.stepsLabel}</h3>
+          <h3 className="text-sm font-medium text-zinc-500">{c.stepsLabel}</h3>
           <ProcessSteps
             tone="light"
             className="mt-8"
@@ -317,7 +317,7 @@ export function Principles() {
                 </p>
                 <div>
                   <h3 className="text-h3 text-ink">{item.title}</h3>
-                  <p className="mt-2.5 max-w-measure text-body text-zinc-500">{item.body}</p>
+                  <p className="mt-3 max-w-measure text-body text-zinc-500">{item.body}</p>
                 </div>
               </div>
             </Reveal>
@@ -352,7 +352,7 @@ export function Leadership() {
                 )}
               </span>
               <h3 className="mt-6 text-h3 text-fg">{person.name}</h3>
-              <p className="mt-1.5 text-body text-fg-muted">{person.role}</p>
+              <p className="mt-2 text-body text-fg-muted">{person.role}</p>
               {person.linkedin && (
                 <a
                   href={person.linkedin}

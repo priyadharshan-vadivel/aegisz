@@ -19,7 +19,7 @@ export function Footer() {
         </div>
 
         <nav aria-labelledby="footer-nav-title">
-          <h2 id="footer-nav-title" className="text-label uppercase text-fg-subtle">
+          <h2 id="footer-nav-title" className="text-sm font-medium text-fg-subtle">
             Site
           </h2>
           <ul className="mt-2 grid grid-cols-2 gap-x-8 text-[0.9375rem] sm:grid-cols-1">
@@ -34,7 +34,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-label uppercase text-fg-subtle">Contact</h2>
+          <h2 className="text-sm font-medium text-fg-subtle">Contact</h2>
           <ul className="mt-2 text-[0.9375rem]">
             <li>
               <a href={`mailto:${site.email}`} className={linkCls}>
