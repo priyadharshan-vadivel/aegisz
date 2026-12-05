@@ -23,7 +23,6 @@
     font-family: var(--font-sans);
     font-size: var(--ae-text-body);
     line-height: 1.6;
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
