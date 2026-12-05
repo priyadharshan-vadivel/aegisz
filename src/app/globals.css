@@ -5,6 +5,9 @@
   html {
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    /* color-scheme already darkens this in most browsers; name it so the one
+       part of the page we do not draw still comes from the palette. */
+    scrollbar-color: var(--color-border-strong) var(--color-bg);
   }
 
   /* Keep anything scrolled to (anchor links, focused fields) clear of the sticky header. Set on

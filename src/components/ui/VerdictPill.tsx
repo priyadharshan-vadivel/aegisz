@@ -41,7 +41,7 @@ export function VerdictPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-pill border px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase",
+        "inline-flex items-center rounded-pill border px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase",
         "transition-[box-shadow] duration-[var(--ae-dur-slow)]",
         styles[verdict][tone],
         live && "ring-2 ring-accent/40",

@@ -66,7 +66,7 @@ function ComponentSet({ tone, idPrefix }: { tone: Tone; idPrefix: string }) {
         </div>
       </Specimen>
 
-      <Specimen name="SectionHeading — with ghost number" tone={tone}>
+      <Specimen name="SectionHeading, with ghost number" tone={tone}>
         <SectionHeading
           id={`${idPrefix}-heading`}
           surface={tone}
@@ -117,7 +117,7 @@ function ComponentSet({ tone, idPrefix }: { tone: Tone; idPrefix: string }) {
         </div>
       </Specimen>
 
-      <Specimen name="TerminalCard — always a dark panel" tone={tone}>
+      <Specimen name="TerminalCard, always a dark panel" tone={tone}>
         <TerminalCard mode="still" />
       </Specimen>
     </div>
@@ -130,8 +130,7 @@ export default function ComponentsPreview() {
       {/* ---------- page header ---------- */}
       <section aria-labelledby="preview-title" className="bg-bg">
         <Container className="py-section">
-          <Eyebrow>Internal</Eyebrow>
-          <h1 id="preview-title" className="mt-6 text-display text-fg">
+          <h1 id="preview-title" className="text-display text-fg">
             Components
           </h1>
           <p className="mt-6 max-w-measure text-lead text-fg-muted">
@@ -227,7 +226,7 @@ export default function ComponentsPreview() {
       <section aria-labelledby="interactive-title" className="border-t border-zinc-200 bg-white">
         <Container className="py-section">
           <h2 id="interactive-title" className="text-h2 text-ink">
-            TerminalCard — interactive
+            TerminalCard, interactive
           </h2>
           <div className="mt-12 max-w-3xl">
             <TerminalCard mode="interactive" tone="light" />
@@ -238,7 +237,7 @@ export default function ComponentsPreview() {
       {/* ---------- CTABand, both surfaces ---------- */}
       <CTABand
         id="preview-cta-dark"
-        eyebrow="CTABand — dark"
+        eyebrow="CTABand, dark"
         title="Talk to our engineers."
         body="Tell us what you are protecting and we will tell you what we would do."
         cta={{ label: "Contact us", href: "/contact" }}
@@ -247,7 +246,7 @@ export default function ComponentsPreview() {
       <CTABand
         id="preview-cta-light"
         tone="light"
-        eyebrow="CTABand — light"
+        eyebrow="CTABand, light"
         title="Talk to our engineers."
         body="Tell us what you are protecting and we will tell you what we would do."
         cta={{ label: "Contact us", href: "/contact" }}
