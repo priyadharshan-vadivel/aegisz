@@ -14,15 +14,3 @@ export const designServices = {
     { title: "Deploy and support", body: "We hand over with documentation, then provide licensing, updates and support." },
   ],
 };
-
-// "What we do" comparison from the profile. Commercial model is described, never priced.
-export const linesOfBusiness = {
-  columns: ["Standard products", "Security design services"] as const,
-  rows: [
-    { label: "What it is", values: ["Ready-to-deploy AI security platforms", "Custom security products built to a specific requirement"] },
-    { label: "Current offering", values: ["IAAC available now", "Requirement-led product engineering"] },
-    { label: "Best for", values: ["Enterprises that need proven protection fast", "Governments and enterprises with unique, regulated or sovereign needs"] },
-    { label: "Commercial model", values: ["Per-server subscription or annual sovereign licence", "Project-based design and build, then licence and support"] },
-    { label: "Ownership", values: ["AegisZ IP", "Built on AegisZ technology; terms agreed per engagement"] },
-  ],
-};

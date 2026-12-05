@@ -15,7 +15,6 @@ export const metadata = pageMetadata({
 
 const terms = [
   { k: "Best for", v: "Governments and enterprises with unique, regulated or sovereign needs" },
-  { k: "Commercial model", v: "Project-based design and build, then licence and support" },
   { k: "Ownership", v: "Built on AegisZ technology; terms agreed per engagement" },
 ];
 
@@ -30,7 +29,7 @@ export default function DesignServicesPage() {
           title="Security products engineered to your requirement"
           body={<p>{designServices.summary}</p>}
         />
-        <dl className="mt-16 grid gap-8 border-t border-border pt-10 sm:grid-cols-3">
+        <dl className="mt-16 grid gap-8 border-t border-border pt-10 sm:grid-cols-2">
           {terms.map((x) => (
             <div key={x.k}>
               <dt className="label">{x.k}</dt>
