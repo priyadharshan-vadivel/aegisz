@@ -4,6 +4,7 @@
  * that is not in that file or in CLAUDE.md.
  */
 import { iaac } from "./iaac";
+import { sandbox } from "./sandbox";
 
 export const home = {
   hero: {
@@ -78,13 +79,14 @@ export const home = {
     steps: iaac.steps,
   },
 
+  // One source for the Sandbox copy: src/content/sandbox.ts.
   sandbox: {
     eyebrow: "In development",
-    status: "Prototype available",
-    title: "AegisZ Practical Cyber Sandbox",
-    body: "A browser-based cybersecurity proving ground where learners and security teams run real defensive missions in isolated, containerised environments.",
-    link: "See the Cyber Sandbox",
-    href: "/products/cyber-sandbox",
+    status: sandbox.label,
+    title: sandbox.name,
+    body: sandbox.oneLiner,
+    link: `See the ${sandbox.shortName}`,
+    href: sandbox.href,
   },
 
   principles: {

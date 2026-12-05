@@ -7,6 +7,7 @@ export const interests = [
   { value: "iaac-questions", label: "Questions about IAAC", tag: "IAAC question" },
   { value: "sovereign", label: "Sovereign / air-gapped deployment", tag: "Sovereign deployment" },
   { value: "design-services", label: "Security design services", tag: "Design services" },
+  { value: "cyber-sandbox", label: "Practical Cyber Sandbox early access", tag: "Sandbox early access" },
   { value: "partnership", label: "Partnership", tag: "Partnership" },
   { value: "other", label: "Other", tag: "Enquiry" },
 ] as const;
