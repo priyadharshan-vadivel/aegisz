@@ -5,7 +5,6 @@ import { companyLinkedIn, site } from "@/content/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CardGlowTracker } from "@/components/motion/CardGlowTracker";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -65,7 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          <CardGlowTracker />
         </MotionProvider>
       </body>
     </html>

@@ -159,7 +159,7 @@ export function IaacCard({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }
     <Reveal>
       <Link
         href={iaac.href}
-        className="card-glow group grid gap-8 rounded-tile border border-border-strong bg-surface p-6 transition-[border-color,transform] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-fg-subtle sm:p-9 md:grid-cols-[1fr_auto] md:items-end"
+        className="group grid gap-8 rounded-tile border border-border-strong bg-surface p-6 transition-[border-color,transform] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-fg-subtle sm:p-9 md:grid-cols-[1fr_auto] md:items-end"
       >
         <div>
           <StatusBadge status={iaac.status} />
@@ -199,7 +199,7 @@ export function OurProducts() {
 export function PartnersCta() {
   return (
     <section aria-labelledby="cta-title" className="overflow-hidden border-t border-border">
-      <Container className="glow py-section">
+      <Container className="py-section">
         <div className="text-center">
           <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h1 text-fg">
             {home.closing.title}
@@ -243,7 +243,7 @@ export function PartnersCta() {
 export function ClosingCta({ title = home.closing.title, body }: { title?: string; body?: string }) {
   return (
     <section aria-labelledby="cta-title" className="overflow-hidden border-t border-border">
-      <Container className="glow py-section text-center">
+      <Container className="py-section text-center">
         <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h1 text-fg">
           {title}
         </h2>

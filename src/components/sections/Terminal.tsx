@@ -21,12 +21,10 @@ type TerminalProps = {
   className?: string;
   /** Still transcript, no animation (used inside bento tiles). */
   still?: boolean;
-  /** Wrap in the radial glow that pulses with each verdict. */
-  lit?: boolean;
 };
 
 /** Animated IAAC terminal. Screen readers get a static list; reduced motion shows the final state. */
-export function Terminal({ className, still, lit }: TerminalProps) {
+export function Terminal({ className, still }: TerminalProps) {
   const reduce = useReducedMotion();
   const animate = !still && !reduce;
   const [lines, setLines] = useState<Line[]>([]);
@@ -72,13 +70,9 @@ export function Terminal({ className, still, lit }: TerminalProps) {
   // Server render, no-JS, still and reduced motion all show the finished transcript.
   const shown = !animate || lines.length === 0 ? finished : lines;
 
-  const frame = (
+  return (
     <figure
-      className={cn(
-        "overflow-hidden rounded-lg border border-border-strong bg-surface text-left",
-        lit ? "shadow-lit" : "shadow-tile",
-        className,
-      )}
+      className={cn("overflow-hidden rounded-lg border border-border-strong bg-surface text-left shadow-tile", className)}
     >
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
@@ -134,12 +128,5 @@ export function Terminal({ className, still, lit }: TerminalProps) {
         })}
       </div>
     </figure>
-  );
-
-  if (!lit) return frame;
-  return (
-    <div className="glow" style={{ ["--glow-on" as string]: live !== null ? 1 : 0 }}>
-      {frame}
-    </div>
   );
 }

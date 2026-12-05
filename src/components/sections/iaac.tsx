@@ -17,8 +17,8 @@ const sample = terminalDemo[2]; // docker rm prod-db → review
 /** The pinned "product shot". Its state follows the active step. */
 function StoryVisual({ step }: { step: number }) {
   return (
-    <div className="glow h-full w-full" style={{ ["--glow-on" as string]: step === 2 ? 1 : 0 }}>
-      <div aria-hidden className="flex h-full flex-col overflow-hidden rounded-lg border border-border-strong bg-surface font-mono text-sm shadow-lit">
+    <div className="h-full w-full">
+      <div aria-hidden className="flex h-full flex-col overflow-hidden rounded-lg border border-border-strong bg-surface font-mono text-sm shadow-tile">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <span className="size-2.5 rounded-full bg-border-strong" />
           <span className="size-2.5 rounded-full bg-border-strong" />

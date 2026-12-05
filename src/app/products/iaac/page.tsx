@@ -46,7 +46,7 @@ export default function IaacPage() {
             <CtaPair secondary={{ href: "#how-it-works", label: "How it works" }} />
           </div>
           <Reveal y={48} className="mx-auto mt-16 max-w-4xl sm:mt-20">
-            <Terminal lit />
+            <Terminal />
           </Reveal>
         </Container>
       </section>
@@ -174,7 +174,7 @@ export default function IaacPage() {
           {iaac.deployment.map((d) => (
             <Reveal as="li" key={d.name} className={d.highlight ? span.full : span.third}>
               {d.highlight ? (
-                <div className="glow h-full">
+                <div className="h-full">
                   <Card className="grid h-full gap-8 border-accent bg-bg md:grid-cols-[1fr_auto] md:items-end">
                     <div>
                       <p className="label">{d.tagline}</p>
@@ -191,7 +191,7 @@ export default function IaacPage() {
                   </Card>
                 </div>
               ) : (
-                <Card className="card-glow flex h-full min-h-64 flex-col justify-between gap-8 bg-bg">
+                <Card className="flex h-full min-h-64 flex-col justify-between gap-8 bg-bg">
                   <div>
                     <p className="label">{d.tagline}</p>
                     <h3 className="mt-3 text-h2 text-fg">{d.name}</h3>

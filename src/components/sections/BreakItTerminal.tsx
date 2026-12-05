@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { VerdictBadge } from "@/components/ui/Badge";
 import { judge, suggestions, type Judgement } from "@/content/simulator";
 import { spring } from "@/styles/motion";
-import { cn } from "@/lib/cn";
 
 type Entry = Judgement & { id: number; cmd: string };
 
@@ -40,8 +39,8 @@ export function BreakItTerminal({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("glow", className)} style={{ ["--glow-on" as string]: live !== null ? 1 : 0 }}>
-      <div className="overflow-hidden rounded-lg border border-border-strong bg-surface text-left shadow-lit">
+    <div className={className}>
+      <div className="overflow-hidden rounded-lg border border-border-strong bg-surface text-left shadow-tile">
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
           <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />

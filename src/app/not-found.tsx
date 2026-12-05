@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section aria-labelledby="nf-title" className="flex min-h-[75vh] items-center overflow-hidden">
-      <Container className="glow py-section text-center">
+      <Container className="py-section text-center">
         <p className="flex items-center justify-center gap-3 font-mono text-sm text-fg-subtle">
           404 <VerdictBadge verdict="block" live />
         </p>
