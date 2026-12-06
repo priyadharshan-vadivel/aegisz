@@ -3,7 +3,7 @@ import { CTABand } from "@/components/ui/CTABand";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
-import { LineDraw, WordReveal } from "@/components/motion";
+import { WordReveal } from "@/components/motion";
 import { howWeWork, servicePage } from "@/content/services";
 import { JsonLd, breadcrumbLd, serviceLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -57,7 +57,6 @@ export default function AssessmentAdvisoryPage() {
           </Eyebrow>
           {/* Signature motion. The text is the offering's own sentence, verbatim. */}
           <WordReveal id="aa-what-title" text={page.offering.body} className="max-w-[34ch] text-statement" />
-          <LineDraw className="mt-16 border-border-strong" />
         </Container>
       </section>
 

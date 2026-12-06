@@ -3,7 +3,7 @@ import { CTABand } from "@/components/ui/CTABand";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
-import { LineDraw, Reveal, ScrollProgress } from "@/components/motion";
+import { Reveal, ScrollProgress } from "@/components/motion";
 import { howWeWork, servicePage } from "@/content/services";
 import { JsonLd, breadcrumbLd, serviceLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -58,7 +58,6 @@ export default function EnterpriseSolutionsPage() {
           <Reveal>
             <p className="max-w-[36ch] text-statement text-ink">{page.offering.body}</p>
           </Reveal>
-          <LineDraw className="mt-16 border-zinc-200" />
         </Container>
       </section>
 

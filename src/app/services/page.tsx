@@ -5,7 +5,7 @@ import { CTABand } from "@/components/ui/CTABand";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
 import { NumberedCard } from "@/components/ui/NumberedCard";
-import { LineDraw, Stagger, StaggerItem } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 import { servicesHub } from "@/content/services";
 import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -59,9 +59,7 @@ export default function ServicesPage() {
           <h2 id="offerings-title" className="max-w-[24ch] text-h2 text-ink">
             Four core offerings
           </h2>
-          <LineDraw className="mt-14 border-zinc-200" />
-
-          <Stagger className="mt-14 grid gap-x-12 gap-y-16 lg:grid-cols-12">
+          <Stagger className="mt-16 grid gap-x-12 gap-y-16 lg:grid-cols-12">
             {/* 01 — the wide one: the offering name at section size. */}
             <StaggerItem className="lg:col-span-7">
               <Link href={one.href} className="group block rounded-sm focus-visible:outline-offset-4">
@@ -95,8 +93,8 @@ export default function ServicesPage() {
               </Link>
             </StaggerItem>
 
-            {/* 03 — half width, back at the left margin. */}
-            <StaggerItem className="lg:col-span-5">
+            {/* 03 — half width, under 02, so the three read down and to the right. */}
+            <StaggerItem className="lg:col-span-5 lg:col-start-8">
               <Link href={three.href} className="group block rounded-sm focus-visible:outline-offset-4">
                 <NumberedCard
                   number={three.number}

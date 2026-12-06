@@ -5,7 +5,7 @@ import { Bento, span } from "@/components/ui/Bento";
 import { CTABand } from "@/components/ui/CTABand";
 import { LinkButton } from "@/components/ui/Button";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
-import { LineDraw, Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 import { designServices, servicePage } from "@/content/services";
 import { JsonLd, breadcrumbLd, serviceLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -60,10 +60,6 @@ export default function SecurityEngineeringPage() {
             title="Security products engineered to your requirement"
             body={<p>{designServices.summary}</p>}
           />
-          <LineDraw className="mt-16 border-zinc-200" />
-          <Reveal className="mt-10">
-            <p className="max-w-measure text-body text-zinc-500">{page.pillar.body}</p>
-          </Reveal>
         </Container>
       </section>
 
