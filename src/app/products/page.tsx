@@ -22,7 +22,6 @@ export const metadata = pageMetadata({
  */
 const products = [
   {
-    number: "01",
     name: iaac.name,
     full: iaac.fullName,
     body: iaac.oneLiner,
@@ -31,7 +30,6 @@ const products = [
     link: `Explore ${iaac.name}`,
   },
   {
-    number: "02",
     name: sandbox.shortName,
     full: sandbox.subtitle,
     body: sandbox.oneLiner,
@@ -66,22 +64,15 @@ export default function ProductsPage() {
               <StaggerItem as="li" key={p.name}>
                 <Link
                   href={p.href}
-                  className="group grid gap-8 border-b border-border py-14 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[8rem_1fr_auto] lg:items-start lg:gap-16"
+                  className="group grid gap-8 border-b border-border py-14 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[6fr_5fr] lg:items-end lg:gap-20"
                 >
-                  <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
-                    {p.number}
-                  </p>
                   <div>
-                    <h2 className="text-h1 text-fg">{p.name}</h2>
-                    <p className="mt-2 text-lead text-fg-muted">{p.full}</p>
-                    <p className="mt-7 max-w-measure text-body text-fg-muted">{p.body}</p>
+                    <h2 className="text-display text-fg">{p.name}</h2>
+                    <p className="mt-3 text-lead text-fg-muted">{p.full}</p>
                   </div>
-                  <div className="flex flex-col items-start gap-6 lg:items-end">
-                    {p.label && (
-                      <span className="inline-flex items-center rounded-pill border border-dashed border-accent px-4 py-1.5 font-mono text-label uppercase text-accent">
-                        {p.label}
-                      </span>
-                    )}
+                  <div className="flex flex-col items-start gap-6">
+                    {p.label && <p className="font-mono text-label uppercase text-accent">{p.label}</p>}
+                    <p className="max-w-measure text-body text-fg-muted">{p.body}</p>
                     <span className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent">
                       {p.link}
                       <ArrowUpRight

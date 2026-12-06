@@ -2,7 +2,6 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
-import { RuleCard } from "@/components/ui/RuleCard";
 import { Magnetic, Stagger, StaggerItem } from "@/components/motion";
 import { HairlineField } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
@@ -61,7 +60,7 @@ export default function CyberSandboxPage() {
       {/* ---------------- Status strip (dark) ---------------- */}
       <section aria-label="Availability" className="border-y border-border bg-surface">
         <Container className="flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-10">
-          <p className="inline-flex w-fit shrink-0 items-center rounded-pill border border-dashed border-accent px-4 py-1.5 font-mono text-label uppercase text-accent">
+          <p className="w-fit shrink-0 font-mono text-label uppercase text-accent">
             {sandbox.label}
           </p>
           <p className="max-w-measure text-body text-fg-muted">{sandbox.status}</p>
@@ -84,12 +83,9 @@ export default function CyberSandboxPage() {
             <div className="lg:pt-4">
               <h3 className="text-sm font-medium text-zinc-500">Missions</h3>
               <Stagger as="ul" className="mt-6">
-                {sandbox.missions.map((m, i) => (
+                {sandbox.missions.map((m) => (
                   <StaggerItem as="li" key={m}>
-                    <div className="flex items-baseline gap-5 border-t border-zinc-200 py-5">
-                      <span aria-hidden className="font-mono text-[0.8125rem] tabular-nums text-accent-text">
-                        0{i + 1}
-                      </span>
+                    <div className="border-t border-zinc-200 py-5">
                       <span className="text-h3 text-ink">{m}</span>
                     </div>
                   </StaggerItem>
@@ -115,15 +111,10 @@ export default function CyberSandboxPage() {
             </h2>
           </div>
           {/* The four measures the profile names, and nothing beyond them. */}
-          <Stagger as="ul" className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {sandbox.scorecard.map((measure, i) => (
+          <Stagger as="ul" className="mt-14 border-b border-border-strong">
+            {sandbox.scorecard.map((measure) => (
               <StaggerItem as="li" key={measure}>
-                <div className="border-t border-border-strong pt-5">
-                  <span aria-hidden className="font-mono text-[0.8125rem] tabular-nums text-accent">
-                    0{i + 1}
-                  </span>
-                  <p className="mt-3 text-h3 text-fg">{measure}</p>
-                </div>
+                <p className="border-t border-border-strong py-6 text-statement text-fg">{measure}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -134,23 +125,17 @@ export default function CyberSandboxPage() {
       <section id="capabilities" aria-labelledby="sandbox-cap-title" className="bg-white py-section">
         <Container className="relative">
           <div className="max-w-3xl">
-            <Eyebrow tone="light" className="mb-5">
-              Capabilities
-            </Eyebrow>
             <h2 id="sandbox-cap-title" className="text-h2 text-ink">
               What the platform gives you
             </h2>
           </div>
-          <Stagger as="ul" className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+          <Stagger as="ul" className="mt-16">
             {sandbox.capabilities.map((c) => (
               <StaggerItem as="li" key={c.number}>
-                <RuleCard
-                  title={c.title}
-                  body={c.body}
-                  tone="light"
-                  titleAs="h3"
-                  className="h-full"
-                />
+                <div className="border-t border-zinc-200 py-8 md:grid md:grid-cols-[2fr_3fr] md:gap-16">
+                  <h3 className="text-h3 text-ink">{c.title}</h3>
+                  <p className="mt-3 max-w-measure text-body text-zinc-500 md:mt-0">{c.body}</p>
+                </div>
               </StaggerItem>
             ))}
           </Stagger>

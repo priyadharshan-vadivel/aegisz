@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
-import { RuleCard } from "@/components/ui/RuleCard";
 import { CTABand } from "@/components/ui/CTABand";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
@@ -142,14 +141,21 @@ export default function IaacPage() {
 
       {/* ---------------- 04 What IAAC does (dark) ---------------- */}
       <Section id="capabilities" labelledBy="does-title">
-        <SectionHeading id="does-title" eyebrow="What IAAC does" title="Six things it brings to a privileged session" />
-        <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {iaac.does.map((item) => (
-            <StaggerItem as="li" key={item.number}>
-              <RuleCard title={item.title} body={item.body} titleAs="h3" className="h-full" />
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <h2 id="does-title" className="max-w-[14ch] text-h2 text-fg">
+            What IAAC does for a privileged session
+          </h2>
+          <Stagger as="ul">
+            {iaac.does.map((item) => (
+              <StaggerItem as="li" key={item.number}>
+                <div className="border-t border-border-strong py-7 sm:grid sm:grid-cols-[2fr_3fr] sm:gap-10">
+                  <h3 className="text-h3 text-fg">{item.title}</h3>
+                  <p className="mt-2 text-body text-fg-muted sm:mt-0">{item.body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
       </Section>
 
       {/* ---------------- 05 Guardrails (white) ---------------- */}
@@ -157,9 +163,6 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
             <div>
-              <Eyebrow tone="light" className="mb-5">
-                In practice
-              </Eyebrow>
               <h2 id="guardrails-title" className="max-w-[16ch] text-h2 text-ink">
                 Built so it never gets in the way
               </h2>
@@ -205,9 +208,6 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-20">
             <div>
-              <Eyebrow tone="light" className="mb-5">
-                Deployment
-              </Eyebrow>
               <h2 id="deploy-title" className="text-h2 text-ink">
                 Where it runs
               </h2>
