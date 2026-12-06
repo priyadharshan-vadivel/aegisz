@@ -10,7 +10,8 @@
 export type Leader = {
   name: string;
   title: string;
-  summary: string;
+  /** Optional: leave it out rather than invent one. The card renders without it. */
+  summary?: string;
   /** Path under public/, e.g. "/team/name.webp". Omit for a monogram plate. */
   photo?: string;
   /** Describes the portrait for screen readers. Required even without a photo. */
@@ -32,8 +33,8 @@ export const company = {
 
   /*
    * Leadership is data: Leadership.tsx renders whatever is in this array, for
-   * 2, 3 or 4 people. Entries today are Priyadharshan Vadivel and Jejo J only;
-   * add nobody without Priyadharshan's say-so, and never invent a bio, photo or
+   * 2, 3 or 4 people. Order: Priyadharshan Vadivel, Jejo J, Satyajith Palliyil, Vadivel S.
+   * Add nobody without Priyadharshan's say-so, and never invent a bio, photo or
    * URL. See "How to add a leader" in docs/HANDOFF.md.
    *
    * `summary` is his own wording, not the profile's: do not reword it. `photo`
@@ -43,20 +44,31 @@ export const company = {
   leadership: [
     {
       name: "Priyadharshan Vadivel",
-      title: "Founder & CEO",
+      title: "Founder & Chief Executive Officer",
       summary: "Leads AegisZ's strategy, growth, partnerships and investor relations.",
       photo: "/team/priyadharshan-vadivel.webp",
-      photoAlt: "Portrait of Priyadharshan Vadivel, Founder and CEO of AegisZ",
+      photoAlt: "Portrait of Priyadharshan Vadivel, Founder and Chief Executive Officer of AegisZ",
       linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/",
     },
     {
       name: "Jejo J",
-      title: "Co-founder & CTO",
+      title: "Co-Founder & Chief Technology Officer",
       summary:
         "Leads AegisZ's technology vision, product architecture and engineering across the platform.",
       photo: "/team/jejo-j.webp",
-      photoAlt: "Portrait of Jejo J, Co-founder and CTO of AegisZ",
+      photoAlt: "Portrait of Jejo J, Co-Founder and Chief Technology Officer of AegisZ",
       linkedin: "https://www.linkedin.com/in/jejo-j/",
+    },
+    {
+      name: "Satyajith Palliyil",
+      title: "Director",
+      // No summary and no photo yet: neither has been supplied. Do not invent either.
+      photoAlt: "Initials SP, a placeholder until a portrait of Satyajith Palliyil is supplied",
+    },
+    {
+      name: "Vadivel S",
+      title: "Director",
+      photoAlt: "Initials VS, a placeholder until a portrait of Vadivel S is supplied",
     },
   ] as Leader[],
 };

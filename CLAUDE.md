@@ -16,7 +16,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 - **Descriptor line (hero/cover):** Cybersecurity Technology / Product Engineering / Enterprise Security Solutions
 - **Footer line:** "Cybersecurity technology, product engineering and enterprise security solutions. Built in India."
 - Retire the old line "AI-driven cybersecurity platforms for enterprises and governments, from India, for the world." and the "top 10 by 2030" vision. IAAC is one product, not the whole company's positioning.
-- Mission, vision and the 5 core principles: use the profile text (section 02) verbatim or lightly edited for web.
+- Vision, mission and the 5 core principles (Vision always first): use the profile text (section 02) verbatim or lightly edited for web.
 - **Vision and Mission are verbatim from the profile; do not reword.** Both are recorded in `docs/copy.md`.
 
 ## Tech stack (decided)
@@ -82,7 +82,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 ## Copy rules (must follow)
 - Use the profile's wording for offerings, products, mission, vision and principles.
 - Refer to the founder as **Priyadharshan Vadivel** (never a nickname).
-- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`): today **Priyadharshan Vadivel (Founder & CEO)** and **Jejo J (Co-founder & CTO)** only. Add no one without Priyadharshan's say-so; Satyajith Palliyil and Vadivel S stay off. Never invent bios or photos.
+- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`), four people in this order: **Priyadharshan Vadivel (Founder & Chief Executive Officer)**, **Jejo J (Co-Founder & Chief Technology Officer)**, **Satyajith Palliyil (Director)**, **Vadivel S (Director)**. Directors have no summary and, until originals are supplied, a monogram plate. Add no one else without Priyadharshan's say-so. Never invent bios or photos.
 - **Location: Tamil Nadu, India only; never mention Coimbatore.**
 - Contact: contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in.
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.

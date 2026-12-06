@@ -4,6 +4,7 @@
  */
 
 export const interests = [
+  { value: "iaac-demo", label: "Book an IAAC demo", tag: "IAAC demo" },
   { value: "iaac-questions", label: "Questions about IAAC", tag: "IAAC question" },
   { value: "sovereign", label: "Sovereign / air-gapped deployment", tag: "Sovereign deployment" },
   { value: "assessment-advisory", label: "Cybersecurity Assessment & Advisory", tag: "Assessment & advisory" },

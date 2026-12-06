@@ -12,18 +12,20 @@ replacement.
 - Overview: AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.
 
 ## Vision and Mission
+Vision always comes first, then Mission, everywhere on the site.
+
 Profile page 5, "02 Vision & Mission", verbatim. Approved by Priyadharshan on
 the Stage 3.5 job. **Do not reword either line** — including "empowering" in the
 mission, which the profile's own wording keeps and which therefore overrides
 CLAUDE.md's buzzword rule.
 
-Our Mission:
-
-> To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.
-
 Our Vision:
 
 > A world where every organisation can protect its critical digital operations with security it can trust and control— backed by defenders with the practical mastery to safeguard them.
+
+Our Mission:
+
+> To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.
 
 ## Three pillars
 | # | Pillar | Description |
@@ -76,18 +78,20 @@ Status label: **Prototype available** (never "available", never a purchase or si
 | 05 | Responsible Technology | Building and delivering cybersecurity solutions with an emphasis on trust, reliability, and accountability. |
 
 ## Leadership
-**Two people, and only these two.** Narrowed by Priyadharshan on the Stage 3.5
-job: the profile's two directors, Satyajith Palliyil and Vadivel S, are off the
-site and out of `company.ts`. Do not reinstate them without his say-so.
+**Four people, in this order.** The two Directors were reinstated on the
+pre-launch fixes job (Priyadharshan's instruction). They carry no summary and no
+photo yet; do not invent either.
 
 | Name | Role | Summary | Photo |
 |---|---|---|---|
-| Priyadharshan Vadivel | Founder & CEO | Leads AegisZ's strategy, growth, partnerships and investor relations. | `/team/priyadharshan-vadivel.webp` |
-| Jejo J | Co-founder & CTO | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
+| Priyadharshan Vadivel | Founder & Chief Executive Officer | Leads AegisZ's strategy, growth, partnerships and investor relations. | `/team/priyadharshan-vadivel.webp` |
+| Jejo J | Co-Founder & Chief Technology Officer | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
+| Satyajith Palliyil | Director | (none) | (none: monogram) |
+| Vadivel S | Director | (none) | (none: monogram) |
 
 The two summaries are Priyadharshan's own wording, supplied on the Stage 3.5
 job; they are not in the profile. Never shorten "Priyadharshan Vadivel".
-LinkedIn URLs exist only for these two; do not add any others.
+LinkedIn URLs exist only for the two founders; do not add any others.
 
 Both portraits are the profile's own, lifted from page 13 at their native
 480×480 and saved as WebP. The source is 480px, so 480px is what ships:

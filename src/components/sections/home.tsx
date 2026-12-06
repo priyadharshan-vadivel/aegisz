@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { TerminalCard } from "@/components/ui/TerminalCard";
@@ -13,6 +12,7 @@ import { HeroGlobe } from "@/components/hero/HeroGlobe";
 import { LineDraw, Magnetic, Marquee, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { home } from "@/content/home";
 import { demoCta } from "@/content/site";
+import { ConnectDialog } from "./ConnectDialog";
 
 /*
  * The homepage. Every string comes from src/content/home.ts, which is the
@@ -64,9 +64,7 @@ export function Hero() {
         </div>
         <div className="rise block sm:mt-12" style={{ animationDelay: "520ms" }}>
           <Magnetic className="flex sm:inline-flex">
-            <LinkButton href={demoCta.href} size="lg" className="w-full sm:w-auto">
-              {home.hero.cta}
-            </LinkButton>
+            <ConnectDialog label={home.hero.cta} className="w-full sm:w-auto" />
           </Magnetic>
         </div>
       </Container>

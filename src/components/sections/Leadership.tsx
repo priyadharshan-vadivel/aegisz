@@ -79,7 +79,7 @@ export function Leadership({ people = company.leadership }: { people?: Leader[] 
               <div className="min-w-0">
                 <h3 className="text-h3 text-fg">{person.name}</h3>
                 <p className="mt-1.5 font-mono text-label uppercase text-accent">{person.title}</p>
-                <p className="mt-4 max-w-measure text-body text-fg-muted">{person.summary}</p>
+                {person.summary && <p className="mt-4 max-w-measure text-body text-fg-muted">{person.summary}</p>}
                 {person.linkedin && (
                   <a
                     href={person.linkedin}

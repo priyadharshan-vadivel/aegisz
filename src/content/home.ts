@@ -11,7 +11,7 @@ export const home = {
   hero: {
     title: "Defend What Matters.",
     line: "Cybersecurity technology, product engineering and enterprise security solutions.",
-    cta: "Book an IAAC demo",
+    cta: "Connect with us",
   },
 
   /*
@@ -22,8 +22,8 @@ export const home = {
   visionMission: {
     eyebrow: "Vision & mission",
     panels: [
-      { key: "mission", label: "Our mission", text: company.mission },
       { key: "vision", label: "Our vision", text: company.vision },
+      { key: "mission", label: "Our mission", text: company.mission },
     ],
   },
 

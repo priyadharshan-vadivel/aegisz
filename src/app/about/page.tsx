@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About AegisZ: Indian Cybersecurity Company",
   description:
-    "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure. Our mission, vision and principles.",
+    "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure. Our vision, mission and principles.",
   path: "/about",
 });
 
@@ -60,15 +60,15 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Airy, full-bleed: the mission as one scroll-lit statement, the vision under it */}
-      <section aria-labelledby="about-mission-title" className="border-y border-border bg-surface py-section">
+      {/* Airy, full-bleed: the vision as one scroll-lit statement, the mission under it */}
+      <section aria-labelledby="about-vision-title" className="border-y border-border bg-surface py-section">
         <Container>
-          <Eyebrow className="mb-8">Our mission</Eyebrow>
-          <WordReveal id="about-mission-title" text={company.mission} className="max-w-[30ch] text-statement" />
+          <Eyebrow className="mb-8">Our vision</Eyebrow>
+          <WordReveal id="about-vision-title" text={company.vision} className="max-w-[30ch] text-statement" />
           <div className="mt-24 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-20">
-            <p className="label text-fg-muted">Our vision</p>
+            <p className="label text-fg-muted">Our mission</p>
             <div>
-              <p className="max-w-[42ch] text-h3 text-fg">{company.vision}</p>
+              <p className="max-w-[42ch] text-h3 text-fg">{company.mission}</p>
               <ArrowLink href="/#vision-mission" className="mt-8">
                 See both on the home page
               </ArrowLink>

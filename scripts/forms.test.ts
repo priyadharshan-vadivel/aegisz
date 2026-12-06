@@ -225,6 +225,7 @@ test("services pages: each interest is on the allow-list, tagged and stored", as
     ["assessment-advisory", "Assessment & advisory"],
     ["enterprise-solutions", "Enterprise solutions"],
     ["design-services", "Design services"],
+    ["iaac-demo", "IAAC demo"],
   ] as const) {
     const { d, sent, saved } = deps();
     const r = await submitContact({ ...good, interest, sourcePage: "/services" }, meta, d);
@@ -378,4 +379,17 @@ test("dev: Turnstile error codes are shown", async () => {
   const r = await submitLead(goodLead, meta, deps({ verifyHuman: async () => "invalid-input-secret", debug: true }).d, link);
   assert.equal(r.status, 400);
   assert.equal(r.body.debug, "turnstile: invalid-input-secret");
+});
+test("hero Connect chooser: every option is an allow-listed interest and is accepted server-side", async () => {
+  const { interests } = await import("../src/lib/forms.ts");
+  const allowed = new Set<string>(interests.map((i) => i.value));
+  const { connectOptions } = await import("../src/content/connect.ts");
+  assert.equal(connectOptions.length, 7);
+  for (const o of connectOptions) {
+    assert.ok(allowed.has(o.interest), `${o.label}: ${o.interest} is not allow-listed`);
+    const { d, saved } = deps();
+    const r = await submitContact({ ...good, interest: o.interest, sourcePage: "/" }, meta, d);
+    assert.equal(r.status, 200, o.interest);
+    assert.equal(saved[0].interest, o.interest);
+  }
 });
