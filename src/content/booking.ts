@@ -28,7 +28,7 @@ export const bookingEvents: BookingEvent[] = [
   {
     id: "partnership",
     title: "Partnership Call",
-    body: "Explore reselling, integration or collaboration.",
+    body: "Explore integration or collaboration.",
     durations: [15, 30],
     // TODO: paste the exact Partnership Call event URL from cal.id/priyadharshan-aegisz.
     url: null,

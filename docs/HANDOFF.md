@@ -186,6 +186,36 @@ redirects take no path parameters.
   only console noise in the QA run.
 - Lighthouse is not a project dependency. Run it with `npx --yes lighthouse@13`.
 
+## Stage 6+7: SEO and security hardening
+**Done**
+- JSON-LD: Organization (`sameAs: []` until LinkedIn exists) and WebSite on every page; `scripts/seo.test.ts`
+  parses every ld+json block in the built HTML and checks title <60, description <155, one h1, canonical, og tags.
+  Home now has its own metadata (absolute title) and canonical.
+- `public/llms.txt`, `public/.well-known/security.txt`, robots (`/api/` disallowed), manifest, text-only OG image.
+- `www.aegisz.in` -> `aegisz.in` 308 in `next.config.ts`. `X-Robots-Tag: noindex, nofollow` on every response unless
+  `VERCEL_ENV === "production"` (a local build is therefore noindex; build with `VERCEL_ENV=production` for Lighthouse).
+- `/components-preview` is a 404 on production builds.
+- Headers and CSP live in `src/lib/headers.ts`, unit-tested. **CSP keeps `script-src 'unsafe-inline'`**: the prerendered
+  HTML carries inline `self.__next_f.push(...)` scripts, which a strict `'self'` policy blocks; a nonce would force every
+  page to render per request. Everything else is strict. `style-src 'unsafe-inline'` is for framer-motion style
+  attributes. `'unsafe-eval'` is dev-only. Expect Mozilla Observatory to mark the script-src down; do not claim an A.
+  Previews will also log CSP violations from the Vercel toolbar (vercel.live): ignore.
+- HSTS is `max-age=31536000; includeSubDomains` (the job's value). CLAUDE.md still says 63072000 + preload: reconcile when
+  the domain is ready for the preload list.
+- API: 16 KB streamed body cap (413), Turnstile **fails closed in Vercel Production** when the secret is unset, mail to a
+  typed address no longer repeats the visitor's name, single-line fields drop control characters.
+**Needs you**
+- Vercel Production must have `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` **before merge**, or every lead is rejected.
+- Domains: make `aegisz.in` the production domain; attach `www.aegisz.in` with no apex-to-www redirect (or set it to
+  "Redirect to aegisz.in, 308"). An apex-to-www redirect in the dashboard plus our rule is a loop.
+- `security.txt` says `contact@aegisz.in` (as asked) but `/trust` and `/contact` show `security@aegisz.in`. Pick one.
+  Its `Expires` (2027-12-05) must be renewed every year.
+- `npm audit --omit=dev`: `next` (moderate) and bundled `postcss` (high) only clear with Next 16 (major). Not exploitable
+  here: no edge routes, hosted on Vercel, PostCSS only sees our own CSS at build time. Plan a Next 16 upgrade.
+- Rate limiting is in-memory per serverless instance (best-effort). Move to a shared store if abuse appears.
+- Removed "reselling" from the Partnership Call card (not in the profile).
+- Gotchas: always `rm -rf .next` before `npm run build` (a stale `.next` made builds fail twice).
+
 ## Left
 About → Partnerships → SEO → security hardening → full QA.
 

@@ -130,7 +130,7 @@ In Vercel open **Project → Settings → Environment Variables** and add these 
 | `CONTACT_TO_EMAIL` | Yes | Where lead notifications arrive | e.g. `contact@aegisz.in` |
 | `CONTACT_FROM_EMAIL` | Yes | Sender address | `noreply@aegisz.in` (any address on the verified domain) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommended | Shows the bot check on forms | Turnstile site key (step 3) |
-| `TURNSTILE_SECRET_KEY` | Recommended | Verifies the bot check | Turnstile secret key (step 3). If empty, the check is skipped. |
+| `TURNSTILE_SECRET_KEY` | Recommended | Verifies the bot check | Turnstile secret key (step 3). **Required in Vercel Production**: if empty there, every submission is rejected. Elsewhere an empty value skips the check. |
 | `DOWNLOAD_SECRET` | Yes | Signs the 7-day IAAC overview links | Generate one (see below) |
 | `IP_HASH_SECRET` | Optional | Hashes visitor IPs before storage | Generate one. Falls back to `DOWNLOAD_SECRET`. |
 | `SITE_URL` | Optional | Base URL for links in emails | Defaults to `https://aegisz.in` in production and the preview URL on previews |
