@@ -2,139 +2,169 @@
 
 ## Goal
 Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (tokens +
-base components), Home, and the Products stage (IAAC, Cyber Sandbox, Products
-hub) are done and pushed.** Next stage is **Services**.
+base components), Home, the Products stage (IAAC, Cyber Sandbox, Products hub)
+and Stage 3.5 (home restructure, motion system, leadership, Sandbox trim) are
+done and pushed.** Next stage is **Services**.
 
 ## Read these first, not the PDF
-- `CLAUDE.md` — brand, copy and workflow rules. **New rule, Products stage: no
-  commercial information anywhere on the site, in code or in `public/`** — no
-  prices, plans, tiers, trials, discounts, limits, seat counts, retention
-  periods, minimum servers or "priced per server" wording. Commercial questions
-  go to "Contact us".
-- **`docs/copy.md` — the profile's approved copy, verbatim**, now including the
-  Stage 3 additions: the IAAC page copy, the qualitative IAAC addition, the
-  Cyber Sandbox copy and the products-hub brief. **Do not re-read
-  `brand/*.pdf`.** If a claim is not in `copy.md` or `CLAUDE.md`, it has no
-  support: delete it, do not invent a replacement.
+- `CLAUDE.md` — brand, copy and workflow rules. Two rules changed in Stage 3.5:
+  **Vision and Mission are verbatim from the profile; do not reword**, and
+  **leadership is two people only**.
+- **`docs/copy.md` — the profile's approved copy, verbatim**, now including
+  Vision and Mission (profile page 5) and the narrowed leadership table.
+  **Do not re-read `brand/*.pdf`.** If a claim is not in `copy.md` or
+  `CLAUDE.md`, it has no support: delete it, do not invent a replacement.
 - `docs/website-upgrade-plan.md` — per-page SEO titles and descriptions. Read
   only the rows for the pages you are building.
 
-## Done
-- **Stage 1, A–G**: the 2026 palette in `theme.css`, Plus Jakarta Sans +
-  JetBrains Mono, three.js removed, theme toggle removed, base components in
-  `src/components/ui/`, and `/components-preview`.
-- **Home stage**: every unverified IAAC spec removed from the repo; the
-  homepage, Header and Footer rebuilt against the profile.
-- **Products stage, this chat:**
-  - **`/products/iaac` rebuilt.** Hero (the approved intro, one demo button),
-    the three-verdict terminal, the problem, "Permission isn't intent.", the
-    three profile steps as a vertical rail, the six approved "what IAAC does"
-    items, the guardrails, the try-a-command card, the deployment line pointing
-    at Contact us, and the closing line in the CTA band.
-    **Deleted with the deck:** the compliance framework marquee, the two-plane
-    architecture diagram, the deployment tiers and their per-server pricing
-    line, the roadmap, the PAM/EDR/SIEM comparison, the capability tiles, the
-    "stolen credentials" headline, and the gated overview PDF section.
-    `src/components/sections/iaac.tsx` and `VerdictTriptych.tsx` are gone.
-  - **`/products/cyber-sandbox` is new.** Hero, a status strip carrying
-    "Prototype available" and the status line, the intro beside the mission
-    list, the Practical Readiness Scorecard as a captioned illustration, the
-    four capabilities as numbered cards with "Designed for" beneath, and the
-    early-access form.
-  - **`/products` hub**: the two products as an index, the Sandbox row carrying
-    the prototype label, closing on a light CTA band.
-  - **Content**: `src/content/sandbox.ts` is new and the homepage band reads
-    from it; `src/content/iaac.ts` holds only approved copy; the three terminal
-    verdicts are the approved set and are shared with the homepage.
-  - **Forms**: `cyber-sandbox` is a new interest in `lib/forms.ts`
-    (tag "Sandbox early access").
-  - Build green: 16 prerendered pages, `/products/cyber-sandbox` 170 kB First
-    Load JS. `npm test` 85/85. Lint and typecheck clean.
+## Done in Stage 3.5 (this chat)
+Six commits, one concern each.
 
-## Left
-Services → About → Partnerships → Contact → SEO → security hardening → full QA.
+1. **Hero background.** `src/components/hero/IntentPaths.tsx` replaces
+   `ShieldPoster`; `src/components/three/` is gone. A hairline grid and three
+   intent paths whose commands travel to ALLOW / BLOCK / REVIEW nodes, in the
+   profile's pill set. Transform and opacity only, aria-hidden and absolutely
+   positioned, an IntersectionObserver parks it off-screen, and the CSS kill
+   switch freezes it under reduced motion. Two framings from one source: a
+   phone crops the 16:10 drawing to a third of its width, which cut the verdict
+   column off, so the narrow variant recentres on that column and fades from
+   the top instead of the left.
+2. **Home order.** Hero → **Vision and Mission** → **Why AegisZ** + the three
+   pillars → the previous sections, unchanged. Every eyebrow and ghost numeral
+   below moved up one (Vision 01 … Leadership 06).
+3. **Motion kit** in `src/components/motion/`, with an `index.ts` that states
+   the house rules. Added `Stagger`/`StaggerItem`, `LineDraw`, `ParallaxLayer`
+   and `ScrollProgress` to the existing `Reveal`, `Magnetic`, `Marquee`,
+   `MotionProvider` and `WordReveal`.
+4. **Motion applied** to Home, `/products`, `/products/iaac`,
+   `/products/cyber-sandbox`, `/contact` and `/design-services`.
+5. **Leadership** cut to the two founders, with the profile's portraits.
+6. **Sandbox trimmed** to what the documents say.
 
-## Decisions made in the Products stage
-- **The gated IAAC overview is off the site.** The PDF it emailed is the IAAC
-  deck minus the pricing slide, so it carries every claim the rebuild removed —
-  and pricing is now banned outright. `/api/lead`, `DownloadGate.tsx`,
-  `download-token.ts`, `/api/download` and `scripts/make-overview-pdf.mjs` stay
-  in the repo, unused, until there is a profile-aligned PDF. **Do not link the
-  download back in without a new PDF.**
-- **The approved addition widened two bans.** "Rules mapped to the MITRE ATT&CK
-  framework" and "AI reasoning runs on your own infrastructure" are now allowed
-  **qualitatively**. Counts (240+, 11+), timings, detection rates, "zero data
-  egress" and "validated on a live production server" stay banned, as do the
-  compliance framework names, the competitor comparison, the roadmap and the
-  "value by role" content. This is recorded in `docs/copy.md` under the Stage 3
-  additions.
-- **"Attackers log in. They don't break in." is on `/products/iaac` only.**
-- **The early-access form reuses the contact pipeline.** It posts to
-  `/api/contact` with the interest fixed to `cyber-sandbox` in a hidden field,
-  so `validateContact`, the honeypot, Turnstile, the rate limiter and the leads
-  table are shared and the server re-validates everything. No new route, no new
-  DB enum. Use the same trick for any future "request X" form.
-- **The scorecard is an illustration, not data.** No numbers, no percentages,
-  segmented pips only, `aria-hidden` with a visible caption that says so. If it
-  ever shows real telemetry it needs real data and a different component.
-- **`--ae-fg-subtle` changed.** It was zinc-500, which is 4.09:1 on black and
-  3.90:1 on the surface — under AA, on every page including Home. It is now
-  `#8a8a94` (5.74:1 and 5.46:1). zinc-500 still carries secondary text on light
-  sections, where it passes.
-- **Headings carry no trailing full stop** (the convention `home.ts` already
-  set). Only verbatim approved copy keeps its punctuation.
-- **Waived against hallmark, on brand grounds**: JetBrains Mono labels inside
-  the scorecard panel (gate 64 — CLAUDE.md gives mono to terminal and product-UI
-  visuals); `:focus-visible` / `:active` / `:disabled` missing from
-  `sections/sandbox.tsx` (gates 26a, 26b — the component has no interactive
-  element); the hover transform on `/products` without a `motion-reduce:`
-  variant (gate 27 — `globals.css` kills every transition under
-  `prefers-reduced-motion`, which sloplint cannot see at file scope).
+## Decisions made in Stage 3.5
+- **Vision and Mission were missing from `docs/copy.md`.** They are in the
+  profile (page 5, "02 Vision & Mission") but had never been transcribed, so
+  the job stopped and Priyadharshan approved both verbatim. They now live in
+  `company.ts` and are recorded in `copy.md`. The mission keeps **"empowering"**
+  against CLAUDE.md's buzzword rule, because the profile's wording wins. The
+  retired "top 10 by 2030" vision and the five-item mission list are gone.
+- **The three pillars are `copy.md`'s trio** — Cybersecurity Solutions /
+  Product Engineering / Technology Ecosystem. The job named "Cybersecurity
+  technology / Product engineering / Enterprise security solutions", which is
+  the **descriptor line**, not the pillars. Confirmed before building.
+- **"Why AegisZ" is the former Overview section**, re-labelled. There is no
+  "why this company" statement in the source, so it uses the profile's overview
+  line and adds no claim.
+- **Leadership is two people, by Priyadharshan's decision**: Founder & CEO and
+  Co-founder & CTO. Satyajith Palliyil and Vadivel S are out of `company.ts`,
+  `copy.md` and `CLAUDE.md`, each of which records that it was deliberate. The
+  two `summary` lines are his own wording, not the profile's — do not reword
+  them either. No Person JSON-LD was added: there is no schema plan yet.
+- **Portraits ship at 480px, not the 800px the job asked for.** The profile's
+  embedded images are 480×480; anything larger is an upscale. WebP at 14 and
+  16 KB, from profile page 13 (**not** page 9 — the profile has 14 pages, and
+  leadership is the thirteenth).
+- **The hero keeps one CTA.** The job said to keep "the Book a demo CTA and the
+  secondary CTA" — the hero has only ever had one button, per CLAUDE.md's hero
+  rule. The approved pair is on the closing band, and both are untouched.
+- **The Sandbox scorecard illustration is deleted.** It drew an interface the
+  documents do not describe: a mission line, four segmented fill levels and a
+  "verified from environment telemetry" footer. The four measures it was built
+  around are the profile's and remain, as a row of words, over a hairline field
+  that depicts nothing. The paraphrased line "Each mission is assessed from what
+  actually changed in the environment" went with it. **Everything else on that
+  page is sourced and stays, "Designed for" included** — it is in `copy.md`.
+- **No CountUp in the motion kit, deliberately.** We publish no figures, so
+  there is nothing to count up to. Do not add one.
+- **The terminal card already typed and looped**, so it was not rebuilt. What it
+  gained is an IntersectionObserver: a transcript that loops for as long as the
+  tab is open should not run while nobody can see it.
 
-## Commercial-information audit (run this stage)
-- **No PDF, PPTX, deck or catalogue is in the repo or anywhere in git history.**
-  `brand/AegisZ_Company_Profile_2026.pdf` is local-only and gitignored; the
-  `private/` folder was never committed.
-- Removed: "Priced per protected server. Pricing is shared on request."
-  (`/products/iaac`), the Basic/Medium/Enterprise/Sovereign tiers
-  (`content/iaac.ts`), `linesOfBusiness` and its "Per-server subscription or
-  annual sovereign licence" row (`content/services.ts`, no call sites), and the
-  "Commercial model" term on `/design-services`.
-- **Still in git history** (cannot be removed without rewriting the branch):
-  "per protected server" in `cf1565e` and "Per-server subscription" in
-  `dee060c`. The strings are gone from every live file. Say the word if you want
-  the history rewritten before `main`.
-- Left in place, reported not removed: `scripts/make-overview-pdf.mjs` names a
-  "Deployment & pricing" slide in a comment (dev-only, no figures), and the
-  privacy notice states a retention period (a legal disclosure, not commercial
-  information).
+## Home before/after (the measured result)
+Production build, Lighthouse 12 desktop, median of three runs each, baseline
+built from `bdae52e` in a scratch worktree so the comparison is like-for-like.
+
+| | before | after |
+|---|---|---|
+| First Load JS | 175 kB | 182 kB |
+| Total bytes | 314 KiB | 328 KiB |
+| Performance | 100 | **99** |
+| Accessibility | 96 | 96 |
+| Best practices | 96 | 96 |
+| SEO | 100 | 100 |
+| LCP | 0.7 s | 0.7 s |
+| CLS | 0.001 | 0.001 |
+| TBT | 20 ms | 10 ms |
+
+**Performance lost one point**, and it is real rather than noise (before ran
+100/99/100, after ran 99/99/99). The only metric that moved is Speed Index,
+0.9 s → 1.0 s: scroll reveals delay the point at which the page looks settled.
+LCP, CLS and TBT are unchanged or better, and the target is 90+.
+
+Other pages gained weight where they gained motion: `/contact` 123 → 175 kB is
+the biggest jump, because it had no framer-motion at all before. If that page
+ever needs to be lean, its three staggered panels are the first thing to drop.
+
+## QA this stage passed
+At 375 / 768 / 1440 on `/`, `/products`, `/products/iaac`,
+`/products/cyber-sandbox`, `/contact`, `/design-services`, `/trust`, `/privacy`
+and `/terms`: no horizontal overflow, exactly one `h1`, no skipped heading
+level, every image with `alt`, every `target="_blank"` with
+`rel="noopener noreferrer"`, every link with an accessible name, no console
+error, and **no text below WCAG AA contrast**.
+
+Motion specifically: the hero background moves, sets `data-idle` and freezes
+when scrolled away, and does not move at all under `prefers-reduced-motion`;
+every reveal on every page still arrives under reduced motion once scrolled to;
+no overlay intercepts a CTA (`ParallaxLayer` is `pointer-events-none`).
+
+The Sandbox early-access form at all three widths: seven real controls, all
+labelled (the eighth is the honeypot, `tabindex="-1"` and `aria-hidden`), an
+empty submit shows errors and focuses the first bad field with no network call.
+
+`npm run build` green, `npm test` 85/85, lint and typecheck clean.
+
+## Waived against hallmark, on brand grounds
+Carried forward from earlier stages and re-confirmed: **gate 67** (uppercase
+tracked labels) and **gate 64** (mono labels) are CLAUDE.md's own eyebrow and
+terminal specs; **gate 7b** (pure `#fff`) is the brand palette's `--az-white`;
+**gate 20** (no Hallmark stamp) does not apply — CLAUDE.md says keep the AegisZ
+brand and never adopt a hallmark theme; **gate 41** "accent-ink vs accent 1.00:1"
+is a false positive, since accent-ink *is* the accent used as text on dark
+(6.06:1, documented in `theme.css`). **Gate 48** on `Marquee.tsx` (`#000` inside
+a `mask-image`) predates this stage and is an alpha stencil, not a colour.
+`hairline` was not run: it generates isometric figures and none were added —
+it is not a linter.
 
 ## What failed / traps
-- **`pkill -f "next start"` does not kill the server on Windows.** Kill by port:
+- **The brand PDF vanished from `brand/` mid-job.** It was there when the job
+  started and gone an hour later; nothing in this job deletes it, and the
+  folder is inside OneDrive. The portraits were taken from the byte-identical
+  copy at `C:\Users\<user>\Downloads\AegisZ_Company_Profile_2026.pdf`. **Put a
+  copy back in `brand/` (still gitignored) before the next stage.**
+- `docs/AegisZ_Company_Profile_2026.md`, a markdown conversion of the whole
+  profile, sits **untracked** in `docs/`. It is not committed and no stage has
+  decided whether it should be. It confirmed the Vision and Mission wording.
+- `pkill -f "next start"` does not kill the server on Windows. Kill by port:
   `Get-NetTCPConnection -LocalPort 3100 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
-- **`npm test` fails if the dev server has clobbered `.next`.** `no-todo.test.ts`
-  reads the prerendered HTML, so run `npm run build` before `npm test`.
-- A QA script that lives outside the project cannot resolve `playwright`. Keep
-  it in the project root and delete it before committing.
-- Full-page Playwright screenshots stitch, so a fixed or late section can appear
-  ghosted at the top. Check with a viewport screenshot before chasing it.
-- `whileInView` never fires in a full-page capture: scroll the page through in
-  steps first.
+- **A server left running from before a rebuild serves stale chunk names** and
+  every asset 404s, which silently invalidates a Lighthouse run — the first
+  baseline in this job had to be thrown away and re-measured from a worktree.
+  Always restart the server after `npm run build`.
+- Git Bash rewrites a bare `/` argument into a Windows path. Prefix a script
+  that takes URL paths with `MSYS_NO_PATHCONV=1`.
+- `git add a b c` where one pathspec does not match **stages nothing and still
+  lets the commit run**, which produced one incomplete commit that had to be
+  amended. Stage, then check `git status` before committing.
+- `npm test` fails if the dev server has clobbered `.next`: run `npm run build`
+  first.
+- `/services`, `/about` and `/partnerships` still 404, so Next's prefetches of
+  them log 404s in the console on every page. Expected until their stages land.
+- An SVG `<mask>` reads **luminance**: a gradient of black at varying opacity
+  hides everything. Ramp white from black instead.
 
-## QA the Products stage passed
-At 375 / 768 / 1440 on all three pages: stylesheet applied, no horizontal
-overflow, one `h1` and no skipped heading level, no ghost numeral touching a
-heading, every image with `alt`, every `target="_blank"` with
-`rel="noopener noreferrer"`, every link with an accessible name, no console
-errors, and **no text below WCAG AA contrast** (decorative `aria-hidden` text
-exempt).
-
-The early-access form at all three widths: every control labelled, an empty
-submit shows five field errors and focuses the first bad field without a network
-call, a free-mail address is refused client-side, and a valid submission POSTs
-to `/api/contact` and renders the error path (locally there are no Resend keys,
-so the route answers 503 before validating — server-side validation itself is
-covered by `scripts/forms.test.ts`, including the new interest).
+## Left
+Services → About → Partnerships → SEO → security hardening → full QA.
 
 ## Next step
 **Services.** Build `/services` plus `/services/assessment-advisory`,
@@ -142,6 +172,11 @@ covered by `scripts/forms.test.ts`, including the new interest).
 four core offerings in `docs/copy.md`, and 301 `/design-services` →
 `/services/security-engineering` in `next.config.ts`. `/design-services` still
 has old copy and still uses `ClosingCta` from `sections/home.tsx`; deleting that
-page is what finally retires `ClosingCta` (its only other call sites are gone).
-`/partnerships` and `/about` still 404 on the preview, so the Header, Footer and
-homepage links to them fail until their stages land.
+page is what finally retires `ClosingCta`. Apply the motion kit to the new pages
+as the existing ones use it: `Stagger` for lists, `LineDraw` for section rules,
+`ScrollProgress` for any numbered sequence, and the `interactive` prop on
+`NumberedCard` wherever a card is a link.
+
+Also outstanding, not this stage's scope: Lighthouse flags **`target-size`** on
+the header and footer nav links at 96 accessibility on every page. It predates
+this stage; fix it when the header and footer are next opened.
