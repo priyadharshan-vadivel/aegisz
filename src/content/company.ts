@@ -19,37 +19,30 @@ export const company = {
     "To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.",
 
   /*
-   * The profile's four leaders, in profile order. `photo` is a path under
-   * /public (square WebP in public/team/) or null, which falls back to the
-   * initials. `linkedin` is null where we have no URL — never invent one.
-   * No phone numbers on the site.
+   * Two leaders, and only these two: narrowed by Priyadharshan on the Stage 3.5
+   * job, which took the profile's two directors off the site. Do not reinstate
+   * them without his say-so.
+   *
+   * `summary` is his own wording, supplied on that job — it is not in the
+   * profile, so do not reword it either. `photo` is the profile's own portrait
+   * from page 13, WebP in public/team/ at its native 480px. `linkedin` is null
+   * where we have no URL — never invent one. No phone numbers on the site.
    */
   leadership: [
-    {
-      name: "Satyajith Palliyil",
-      initials: "SP",
-      role: "Director",
-      linkedin: null as string | null,
-      photo: null as string | null,
-    },
     {
       name: "Priyadharshan Vadivel",
       initials: "PV",
       role: "Founder & CEO",
+      summary: "Leads AegisZ's strategy, growth, partnerships and investor relations.",
       linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/" as string | null,
       photo: "/team/priyadharshan-vadivel.webp" as string | null,
     },
     {
-      name: "Vadivel S",
-      initials: "VS",
-      role: "Director",
-      linkedin: null as string | null,
-      photo: null as string | null,
-    },
-    {
       name: "Jejo J",
       initials: "JJ",
-      role: "Co-Founder & CTO",
+      role: "Co-founder & CTO",
+      summary:
+        "Leads AegisZ's technology vision, product architecture and engineering across the platform.",
       linkedin: "https://www.linkedin.com/in/jejo-j/" as string | null,
       photo: "/team/jejo-j.webp" as string | null,
     },

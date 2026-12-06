@@ -76,15 +76,22 @@ Status label: **Prototype available** (never "available", never a purchase or si
 | 05 | Responsible Technology | Building and delivering cybersecurity solutions with an emphasis on trust, reliability, and accountability. |
 
 ## Leadership
-| Name | Role | Photo |
-|---|---|---|
-| Satyajith Palliyil | Director | none yet — initials placeholder |
-| Priyadharshan Vadivel | Founder & CEO | `/team/priyadharshan-vadivel.webp` |
-| Vadivel S | Director | none yet — initials placeholder |
-| Jejo J | Co-Founder & CTO | `/team/jejo-j.webp` |
+**Two people, and only these two.** Narrowed by Priyadharshan on the Stage 3.5
+job: the profile's two directors, Satyajith Palliyil and Vadivel S, are off the
+site and out of `company.ts`. Do not reinstate them without his say-so.
 
-Never shorten "Priyadharshan Vadivel". LinkedIn URLs exist only for Priyadharshan
-Vadivel and Jejo J; do not invent the other two.
+| Name | Role | Summary | Photo |
+|---|---|---|---|
+| Priyadharshan Vadivel | Founder & CEO | Leads AegisZ's strategy, growth, partnerships and investor relations. | `/team/priyadharshan-vadivel.webp` |
+| Jejo J | Co-founder & CTO | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
+
+The two summaries are Priyadharshan's own wording, supplied on the Stage 3.5
+job; they are not in the profile. Never shorten "Priyadharshan Vadivel".
+LinkedIn URLs exist only for these two; do not add any others.
+
+Both portraits are the profile's own, lifted from page 13 at their native
+480×480 and saved as WebP. The source is 480px, so 480px is what ships:
+anything larger would be an upscale.
 
 ## Contact
 contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in · Coimbatore, Tamil Nadu, India

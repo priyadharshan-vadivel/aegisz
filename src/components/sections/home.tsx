@@ -422,39 +422,55 @@ export function Principles() {
 /* ---------------- 08 Leadership (dark) ---------------- */
 
 /**
- * A portrait row, separated by hairlines rather than boxed — the offerings above
- * already own the bordered-tile treatment. Leaders with no photo show initials,
- * and leaders with no LinkedIn URL show no link; neither is invented.
+ * Two leaders, so two wide rows rather than a four-up strip — at this count a
+ * four-column grid left two empty cells and read like a gap in the team.
+ *
+ * The portrait keeps the profile's treatment: a rounded frame with an orange
+ * hairline on the dark surface. The images are the profile's own, 480px square,
+ * which is the size the source holds; `sizes` stops Next serving more than the
+ * frame can use. Alt text names the person and says it is a portrait, because
+ * the name beside it is a heading, not a caption.
  */
 export function Leadership() {
   const l = home.leadership;
   return (
     <Section id="leadership" labelledBy="leadership-title">
       <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="06" title={l.title} />
-      <Stagger as="ul" className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <Stagger as="ul" className="mt-16 grid gap-x-16 gap-y-14 md:grid-cols-2">
         {company.leadership.map((person) => (
           <StaggerItem as="li" key={person.name}>
-            <div className="border-t border-border-strong pt-7">
-              <span className="relative grid size-20 place-items-center overflow-hidden rounded-full border border-border-strong bg-surface-2 font-mono text-lead text-fg-muted">
+            <div className="flex flex-col gap-7 border-t border-border-strong pt-8 sm:flex-row sm:gap-8">
+              <span className="relative size-28 shrink-0 overflow-hidden rounded-lg border border-accent bg-surface-2 sm:size-32">
                 {person.photo ? (
-                  <Image src={person.photo} alt="" fill sizes="80px" className="object-cover" />
+                  <Image
+                    src={person.photo}
+                    alt={`${person.name}, ${person.role} of AegisZ`}
+                    fill
+                    sizes="(min-width: 640px) 128px, 112px"
+                    className="object-cover"
+                  />
                 ) : (
-                  <span aria-hidden>{person.initials}</span>
+                  <span aria-hidden className="grid size-full place-items-center font-mono text-lead text-fg-muted">
+                    {person.initials}
+                  </span>
                 )}
               </span>
-              <h3 className="mt-6 text-h3 text-fg">{person.name}</h3>
-              <p className="mt-2 text-body text-fg-muted">{person.role}</p>
-              {person.linkedin && (
-                <a
-                  href={person.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 grid size-11 place-items-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
-                >
-                  <LinkedInIcon />
-                  <span className="sr-only">{person.name} on LinkedIn (opens in a new tab)</span>
-                </a>
-              )}
+              <div className="min-w-0">
+                <h3 className="text-h3 text-fg">{person.name}</h3>
+                <p className="mt-1.5 font-mono text-label uppercase text-accent">{person.role}</p>
+                <p className="mt-4 max-w-measure text-body text-fg-muted">{person.summary}</p>
+                {person.linkedin && (
+                  <a
+                    href={person.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 grid size-11 place-items-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-accent hover:text-fg"
+                  >
+                    <LinkedInIcon />
+                    <span className="sr-only">{person.name} on LinkedIn (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
             </div>
           </StaggerItem>
         ))}

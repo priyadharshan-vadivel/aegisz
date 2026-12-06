@@ -81,7 +81,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 ## Copy rules (must follow)
 - Use the profile's wording for offerings, products, mission, vision and principles.
 - Refer to the founder as **Priyadharshan Vadivel** (never a nickname).
-- Leadership: Satyajith Palliyil (Director), Priyadharshan Vadivel (Founder & CEO), Vadivel S (Director), Jejo J (Co-Founder & CTO).
+- Leadership: **two people only** — Priyadharshan Vadivel (Founder & CEO) and Jejo J (Co-founder & CTO). Satyajith Palliyil and Vadivel S are off the site by Priyadharshan's decision; do not reinstate them.
 - Contact: contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in.
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.
 - "Attackers log in. They don't break in." belongs on the IAAC page only, not as company positioning.
