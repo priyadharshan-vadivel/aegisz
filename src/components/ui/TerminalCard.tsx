@@ -53,9 +53,18 @@ function Chrome({ caption }: { caption: string }) {
   );
 }
 
-function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
+function Panel({
+  children,
+  className,
+  ref,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
   return (
     <div
+      ref={ref}
       className={cn(
         "overflow-hidden rounded-lg border border-border-strong bg-surface text-left shadow-tile",
         className,
@@ -112,9 +121,22 @@ function Line({
 
 function Transcript({ still, caption, className }: { still: boolean; caption: string; className?: string }) {
   const reduce = useReducedMotion();
-  const animate = !still && !reduce;
+  const panelRef = useRef<HTMLDivElement>(null);
+  // The transcript loops for as long as the page is open, so it only runs while
+  // it is actually on screen. Starts true so the server and the first client
+  // render agree.
+  const [onScreen, setOnScreen] = useState(true);
+  const animate = !still && !reduce && onScreen;
   const [lines, setLines] = useState<DemoLine[]>([]);
   const [live, setLive] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = panelRef.current;
+    if (still || !el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: "120px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [still]);
 
   useEffect(() => {
     if (!animate) return;
@@ -157,7 +179,7 @@ function Transcript({ still, caption, className }: { still: boolean; caption: st
   const shown = !animate || lines.length === 0 ? finished : lines;
 
   return (
-    <Panel className={className}>
+    <Panel ref={panelRef} className={className}>
       <Chrome caption={caption} />
 
       {/* Screen readers get the transcript as plain text; the animated copy is decorative. */}

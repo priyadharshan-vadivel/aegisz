@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CTABand } from "@/components/ui/CTABand";
-import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion";
 import { iaac } from "@/content/iaac";
 import { sandbox } from "@/content/sandbox";
 import { demoCta } from "@/content/site";
@@ -59,12 +59,14 @@ export default function ProductsPage() {
         {/* The last row already closes with a hairline, so the section stops there
             rather than leaving a dead band above the CTA. */}
         <Container className="pb-24 sm:pb-28">
-          <ul>
-            {products.map((p, i) => (
-              <Reveal as="li" key={p.name} delay={i * 0.06}>
+          {/* Signature motion: the two rows walk in as one sequence, and the
+              row lifts under the pointer with an orange edge. */}
+          <Stagger as="ul">
+            {products.map((p) => (
+              <StaggerItem as="li" key={p.name}>
                 <Link
                   href={p.href}
-                  className="group grid gap-8 border-b border-border py-14 transition-colors duration-[var(--ae-dur-base)] hover:border-fg-subtle lg:grid-cols-[8rem_1fr_auto] lg:items-start lg:gap-16"
+                  className="group grid gap-8 border-b border-border py-14 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[8rem_1fr_auto] lg:items-start lg:gap-16"
                 >
                   <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
                     {p.number}
@@ -90,9 +92,9 @@ export default function ProductsPage() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         </Container>
       </section>
 

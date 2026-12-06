@@ -12,8 +12,16 @@ import { SectionNumber } from "@/components/ui/SectionNumber";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { CTABand } from "@/components/ui/CTABand";
 import { IntentPaths } from "@/components/hero/IntentPaths";
-import { Reveal } from "@/components/motion/Reveal";
-import { Magnetic } from "@/components/motion/Magnetic";
+import {
+  LineDraw,
+  Magnetic,
+  Marquee,
+  ParallaxLayer,
+  Reveal,
+  ScrollProgress,
+  Stagger,
+  StaggerItem,
+} from "@/components/motion";
 import { LinkedInIcon } from "@/components/brand/LinkedInIcon";
 import { home } from "@/content/home";
 import { company } from "@/content/company";
@@ -68,7 +76,12 @@ export function Hero() {
       {/* Drawn in code, not an image: the box is absolute and aria-hidden, so it
           is never the LCP element and cannot shift layout. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <IntentPaths />
+        {/* Pointer parallax, desktop only; ParallaxLayer is inert on a phone
+            and under reduced motion. The layer is oversized so the shift can
+            never uncover an edge. */}
+        <ParallaxLayer depth={16} className="absolute -inset-8">
+          <IntentPaths />
+        </ParallaxLayer>
       </div>
       <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
         <div className="max-w-5xl">
@@ -130,13 +143,12 @@ export function VisionMission() {
           Vision and mission
         </h2>
 
-        <div className="mt-8 border-t border-border-strong" />
+        <LineDraw className="mt-8 border-border-strong" />
 
-        <div className="grid lg:grid-cols-2">
+        <Stagger className="grid lg:grid-cols-2" delay={0.1}>
           {v.panels.map((panel, i) => (
-            <Reveal
+            <StaggerItem
               key={panel.key}
-              delay={i * 0.08}
               className={
                 // One hairline between the panels: a left rule on the second
                 // from lg, a top rule on the stacked phone layout.
@@ -155,9 +167,9 @@ export function VisionMission() {
               <p className="mt-6 max-w-[34ch] text-h3 font-semibold tracking-[-0.01em] text-fg">
                 {panel.text}
               </p>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
@@ -193,9 +205,9 @@ export function Overview() {
 
           <div>
             <h3 className="text-sm font-medium text-zinc-500">{o.pillarsLabel}</h3>
-            <ul className="mt-6">
-              {o.pillars.map((p, i) => (
-                <Reveal as="li" key={p.number} delay={i * 0.06}>
+            <Stagger as="ul" className="mt-6">
+              {o.pillars.map((p) => (
+                <StaggerItem as="li" key={p.number}>
                   <div className="grid gap-x-6 gap-y-2 border-t border-zinc-200 py-7 sm:grid-cols-[auto_1fr]">
                     <p aria-hidden className="font-mono text-[1.75rem] leading-none font-bold tabular-nums text-accent">
                       {p.number}
@@ -205,9 +217,9 @@ export function Overview() {
                       <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
                     </div>
                   </div>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </div>
         </div>
       </Container>
@@ -223,9 +235,9 @@ export function Offerings() {
   return (
     <Section id="offerings" labelledBy="offerings-title">
       <SectionHeading id="offerings-title" eyebrow={o.eyebrow} number="03" title={o.title} />
-      <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
-        {o.items.map((item, i) => (
-          <Reveal as="li" key={item.number} delay={i * 0.05} className="h-full">
+      <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
+        {o.items.map((item) => (
+          <StaggerItem as="li" key={item.number} className="h-full">
             <Link
               href={item.href}
               className="group block h-full rounded-sm focus-visible:outline-offset-4"
@@ -247,12 +259,13 @@ export function Offerings() {
                     </span>
                   </>
                 }
-                className="h-full border-border-strong transition-colors duration-[var(--ae-dur-base)] group-hover:border-fg-subtle"
+                interactive
+                className="h-full border-border-strong"
               />
             </Link>
-          </Reveal>
+          </StaggerItem>
         ))}
-      </ul>
+      </Stagger>
     </Section>
   );
 }
@@ -317,6 +330,11 @@ export function IaacSection() {
  * A full-bleed band, not a card: the Sandbox is one thing, mentioned once. The
  * status label is "Prototype available" and the link only shows the page —
  * there is nothing to buy or sign up for.
+ *
+ * The band's signature motion is the keyword run beneath it: the profile's
+ * mission list, text only, moving slowly. Every word is approved copy, the
+ * marquee pauses on hover and focus, and reduced motion swaps the loop for the
+ * same list as a static wrap.
  */
 export function SandboxTeaser() {
   const s = home.sandbox;
@@ -345,6 +363,13 @@ export function SandboxTeaser() {
           </div>
         </div>
       </Container>
+
+      <Marquee
+        items={s.missions}
+        label={s.missionsLabel}
+        variant="text"
+        className="mt-14 border-t border-border pt-7"
+      />
     </section>
   );
 }
@@ -369,9 +394,13 @@ export function Principles() {
             {p.title}
           </h2>
         </div>
-        <ol className="mt-16 grid gap-x-16 gap-y-10 md:grid-cols-2">
-          {p.items.map((item, i) => (
-            <Reveal as="li" key={item.number} delay={i * 0.05}>
+        {/* The rail fills as the five principles pass: one progress cue for the
+            sequence, so no number has to be animated. Decorative, md and up —
+            the single-column phone layout has no margin to hang it in. */}
+        <ScrollProgress className="mt-16 md:pl-10" railClassName="hidden md:block">
+          <Stagger as="ol" className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {p.items.map((item) => (
+            <StaggerItem as="li" key={item.number}>
               <div className="flex gap-5 border-t border-zinc-200 pt-6">
                 <p aria-hidden className="font-mono text-[1.5rem] leading-none font-bold tabular-nums text-accent">
                   {item.number}
@@ -381,9 +410,10 @@ export function Principles() {
                   <p className="mt-3 max-w-measure text-body text-zinc-500">{item.body}</p>
                 </div>
               </div>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </ol>
+          </Stagger>
+        </ScrollProgress>
       </Container>
     </section>
   );
@@ -401,9 +431,9 @@ export function Leadership() {
   return (
     <Section id="leadership" labelledBy="leadership-title">
       <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="06" title={l.title} />
-      <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {company.leadership.map((person, i) => (
-          <Reveal as="li" key={person.name} delay={i * 0.05}>
+      <Stagger as="ul" className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {company.leadership.map((person) => (
+          <StaggerItem as="li" key={person.name}>
             <div className="border-t border-border-strong pt-7">
               <span className="relative grid size-20 place-items-center overflow-hidden rounded-full border border-border-strong bg-surface-2 font-mono text-lead text-fg-muted">
                 {person.photo ? (
@@ -426,9 +456,9 @@ export function Leadership() {
                 </a>
               )}
             </div>
-          </Reveal>
+          </StaggerItem>
         ))}
-      </ul>
+      </Stagger>
     </Section>
   );
 }

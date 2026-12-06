@@ -1,7 +1,7 @@
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Bento, span } from "@/components/ui/Bento";
-import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion";
 import { ClosingCta } from "@/components/sections/home";
 import { designServices } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
@@ -41,28 +41,30 @@ export default function DesignServicesPage() {
 
       <Section labelledBy="eng-title" tone="surface">
         <SectionHeading id="eng-title" eyebrow="Typical engagements" title="Where a custom build fits" />
-        <Bento as="ul" className="mt-16">
+        <Stagger className="mt-16">
+          <Bento as="ul">
           {designServices.engagements.map((e, i) => (
-            <Reveal as="li" key={e} delay={(i % 2) * 0.08} className={i === 0 || i === 3 ? span.twoThirds : span.third}>
+            <StaggerItem as="li" key={e} className={i === 0 || i === 3 ? span.twoThirds : span.third}>
               <Card className="flex h-full min-h-48 items-end bg-bg">
                 <p className={i === 0 || i === 3 ? "text-h3 text-fg" : "text-lead text-fg"}>{e}</p>
               </Card>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </Bento>
+          </Bento>
+        </Stagger>
       </Section>
 
       <Section labelledBy="process-title">
         <SectionHeading id="process-title" eyebrow="How an engagement runs" title="Four steps, from requirement to support" />
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-tile border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+        <Stagger as="ol" className="mt-16 grid gap-px overflow-hidden rounded-tile border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
           {designServices.process.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.08} className="bg-bg p-8">
+            <StaggerItem as="li" key={s.title} className="bg-bg p-8">
               <p className="font-mono text-sm text-accent-ink">0{i + 1}</p>
               <h3 className="mt-6 text-h3 text-fg">{s.title}</h3>
               <p className="mt-3 text-fg-muted">{s.body}</p>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </Section>
 
       <ClosingCta

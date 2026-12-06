@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { BookingCards } from "@/components/sections/BookingCards";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { site } from "@/content/site";
@@ -27,9 +28,9 @@ export default function ContactPage() {
           title="Book a call"
           body={<p>Pick a call and a length. Scheduling opens in a new tab.</p>}
         />
-        <div className="mt-12">
+        <Reveal className="mt-12">
           <BookingCards />
-        </div>
+        </Reveal>
       </Section>
 
       {/* 2. Or send us a message */}
@@ -42,13 +43,14 @@ export default function ContactPage() {
               title="Or send us a message"
               body={<p>Questions about IAAC, a sovereign deployment, design services or partnership.</p>}
             />
-            <div className="mt-12">
+            <Reveal className="mt-12">
               <ContactForm />
-            </div>
+            </Reveal>
           </div>
 
-          <aside aria-labelledby="direct-title" className="space-y-3 lg:pt-48">
-            <div className="rounded-tile border border-border bg-bg p-7 sm:p-8">
+          <Stagger as="div" className="lg:pt-48">
+            <aside aria-labelledby="direct-title" className="space-y-3">
+            <StaggerItem className="rounded-tile border border-border bg-bg p-7 sm:p-8">
               <h2 id="direct-title" className="label">
                 Contact us directly
               </h2>
@@ -70,8 +72,8 @@ export default function ContactPage() {
                   <span>{site.location}</span>
                 </li>
               </ul>
-            </div>
-            <div className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
+            </StaggerItem>
+            <StaggerItem className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
               <h2 className="text-h3 text-fg">Outside India?</h2>
               <p className="mt-3">
                 We work with international enquiries directly. AegisZ also maintains a cross-border
@@ -82,8 +84,8 @@ export default function ContactPage() {
                 </a>
                 , supporting international business engagements.
               </p>
-            </div>
-            <div className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
+            </StaggerItem>
+            <StaggerItem className="rounded-tile border border-border p-7 text-fg-muted sm:p-8">
               <h2 className="text-h3 text-fg">Reporting a vulnerability?</h2>
               <p className="mt-3">
                 Email{" "}
@@ -96,8 +98,9 @@ export default function ContactPage() {
                 </Link>
                 .
               </p>
-            </div>
-          </aside>
+            </StaggerItem>
+            </aside>
+          </Stagger>
         </div>
       </Section>
     </>

@@ -7,8 +7,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { NumberedCard } from "@/components/ui/NumberedCard";
 import { CTABand } from "@/components/ui/CTABand";
 import { TerminalCard } from "@/components/ui/TerminalCard";
-import { Reveal } from "@/components/motion/Reveal";
-import { Magnetic } from "@/components/motion/Magnetic";
+import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
 import { iaac } from "@/content/iaac";
 import { demoCta } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -119,10 +118,12 @@ export default function IaacPage() {
               Three steps, every time
             </h2>
           </div>
-          {/* A vertical rail, not the homepage's horizontal step row. */}
-          <ol className="mt-16">
+          {/* A vertical rail, not the homepage's horizontal step row. This page's
+              signature motion: the rail fills as the three steps pass. */}
+          <ScrollProgress className="mt-16 sm:pl-10" railClassName="hidden sm:block">
+            <Stagger as="ol">
             {iaac.steps.map((step, i) => (
-              <Reveal as="li" key={step.key} delay={i * 0.06}>
+              <StaggerItem as="li" key={step.key}>
                 <div className="grid gap-4 border-t border-zinc-200 py-10 sm:grid-cols-[6rem_1fr] sm:gap-10 lg:grid-cols-[10rem_1fr]">
                   <p aria-hidden className="font-mono text-[2.5rem] leading-none font-bold tabular-nums text-accent">
                     0{i + 1}
@@ -132,22 +133,23 @@ export default function IaacPage() {
                     <p className="mt-3 max-w-measure text-body text-zinc-500">{step.body}</p>
                   </div>
                 </div>
-              </Reveal>
+              </StaggerItem>
             ))}
-          </ol>
+            </Stagger>
+          </ScrollProgress>
         </Container>
       </section>
 
       {/* ---------------- 04 What IAAC does (dark) ---------------- */}
       <Section id="capabilities" labelledBy="does-title">
         <SectionHeading id="does-title" eyebrow="What IAAC does" number="04" title="Six things it brings to a privileged session" />
-        <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {iaac.does.map((item, i) => (
-            <Reveal as="li" key={item.number} delay={(i % 3) * 0.05}>
+        <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {iaac.does.map((item) => (
+            <StaggerItem as="li" key={item.number}>
               <NumberedCard number={item.number} title={item.title} body={item.body} titleAs="h3" className="h-full" />
-            </Reveal>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </Section>
 
       {/* ---------------- 05 Guardrails (white) ---------------- */}
@@ -162,16 +164,18 @@ export default function IaacPage() {
                 Built so it never gets in the way
               </h2>
             </div>
-            <dl>
-              {iaac.guardrails.map((g, i) => (
-                <Reveal key={g.title} delay={i * 0.06}>
+            <Stagger as="div">
+              <dl>
+              {iaac.guardrails.map((g) => (
+                <StaggerItem key={g.title}>
                   <div className="border-t border-zinc-200 py-8">
                     <dt className="text-h3 text-ink">{g.title}</dt>
                     <dd className="mt-2 max-w-measure text-body text-zinc-500">{g.body}</dd>
                   </div>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </dl>
+              </dl>
+            </Stagger>
           </div>
         </Container>
       </section>

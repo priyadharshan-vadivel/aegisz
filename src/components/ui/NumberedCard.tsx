@@ -10,6 +10,12 @@ type NumberedCardProps = {
   as?: "div" | "li" | "article";
   /** Pick the level that keeps the page's heading order intact. */
   titleAs?: "h2" | "h3" | "h4" | "p";
+  /**
+   * For a card that is itself a link or a button: the top rule turns orange and
+   * the card lifts 2px while the pointer is over its group. Transform and
+   * colour only, and `motion-reduce` drops the lift for anyone who asks.
+   */
+  interactive?: boolean;
   className?: string;
 };
 
@@ -27,10 +33,23 @@ export function NumberedCard({
   tone = "dark",
   as: Tag = "div",
   titleAs: Title = "h3",
+  interactive = false,
   className,
 }: NumberedCardProps) {
   return (
-    <Tag className={cn("border-t pt-6", tone === "dark" ? "border-border-strong" : "border-zinc-200", className)}>
+    <Tag
+      className={cn(
+        "border-t pt-6",
+        tone === "dark" ? "border-border-strong" : "border-zinc-200",
+        interactive && [
+          "transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo",
+          "group-hover:-translate-y-0.5 group-hover:border-accent",
+          "group-focus-visible:-translate-y-0.5 group-focus-visible:border-accent",
+          "motion-reduce:group-hover:translate-y-0 motion-reduce:group-focus-visible:translate-y-0",
+        ],
+        className,
+      )}
+    >
       <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
         {number}
       </p>

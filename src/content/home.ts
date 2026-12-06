@@ -101,6 +101,10 @@ export const home = {
     body: sandbox.oneLiner,
     link: `See the ${sandbox.shortName}`,
     href: sandbox.href,
+    // The profile's mission list, run as a keyword band. Approved copy, and the
+    // only keywords on this page that are not already a heading.
+    missionsLabel: "Missions in the Sandbox",
+    missions: sandbox.missions,
   },
 
   principles: {

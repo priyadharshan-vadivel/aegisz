@@ -164,6 +164,19 @@
   100%    { opacity: 0;    transform: scale(1.6); }
 }
 
+/* Ghost section numerals: a few pixels of drift over 18s, transform only. */
+@layer components {
+  .ghost-drift {
+    animation: ghost-drift 18s var(--ae-ease-out-expo) infinite alternate;
+    will-change: transform;
+  }
+}
+@keyframes ghost-drift {
+  to {
+    transform: translate3d(-6px, 10px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* WordReveal ties each word's colour to scroll position. Settle it at full
      contrast instead of branching in JS, which would change the rendered tree

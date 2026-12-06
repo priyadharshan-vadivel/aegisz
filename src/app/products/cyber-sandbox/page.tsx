@@ -3,8 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
 import { NumberedCard } from "@/components/ui/NumberedCard";
-import { Reveal } from "@/components/motion/Reveal";
-import { Magnetic } from "@/components/motion/Magnetic";
+import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Scorecard } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
 import { sandbox } from "@/content/sandbox";
@@ -77,18 +76,18 @@ export default function CyberSandboxPage() {
             </div>
             <div className="lg:pt-4">
               <h3 className="text-sm font-medium text-zinc-500">Missions</h3>
-              <ul className="mt-6">
+              <Stagger as="ul" className="mt-6">
                 {sandbox.missions.map((m, i) => (
-                  <Reveal as="li" key={m} delay={i * 0.04}>
+                  <StaggerItem as="li" key={m}>
                     <div className="flex items-baseline gap-5 border-t border-zinc-200 py-5">
                       <span aria-hidden className="font-mono text-[0.8125rem] tabular-nums text-accent-text">
                         0{i + 1}
                       </span>
                       <span className="text-h3 text-ink">{m}</span>
                     </div>
-                  </Reveal>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </div>
           </div>
         </Container>
@@ -135,9 +134,9 @@ export default function CyberSandboxPage() {
               What the platform gives you
             </h2>
           </div>
-          <ul className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
-            {sandbox.capabilities.map((c, i) => (
-              <Reveal as="li" key={c.number} delay={(i % 2) * 0.06}>
+          <Stagger as="ul" className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {sandbox.capabilities.map((c) => (
+              <StaggerItem as="li" key={c.number}>
                 <NumberedCard
                   number={c.number}
                   title={c.title}
@@ -146,9 +145,9 @@ export default function CyberSandboxPage() {
                   titleAs="h3"
                   className="h-full"
                 />
-              </Reveal>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
 
           <div className="mt-24 border-t border-zinc-200 pt-14">
             <h3 className="text-sm font-medium text-zinc-500">Designed for</h3>
