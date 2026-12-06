@@ -40,7 +40,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[28%] bottom-[-8%] w-[118vw] opacity-35 sm:-right-[12%] sm:bottom-auto sm:top-1/2 sm:w-[min(62vw,820px)] sm:-translate-y-1/2 sm:opacity-100 lg:-right-[4%]">
+        <div className="absolute -right-[28%] bottom-[-8%] w-[118vw] opacity-35 sm:-right-[10%] sm:bottom-auto sm:top-1/2 sm:w-[min(62vw,560px)] sm:-translate-y-1/2 sm:opacity-100 lg:right-[1%] lg:w-[min(50vw,700px)]">
           <HeroGlobe className="w-full" />
         </div>
       </div>
