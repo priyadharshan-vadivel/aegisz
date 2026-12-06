@@ -10,24 +10,33 @@ export type ProcessStep = { number: string; label: string; body?: string };
  * An ordered list, so the sequence survives without the arrows; the arrows are
  * aria-hidden decoration. Side by side from `md` up, stacked below it, where the
  * arrows would read as clutter on a 375px screen.
+ *
+ * `layout="stack"` keeps it vertical at every width, for a section that reads
+ * down the page rather than across — the same steps, a different shape, so two
+ * pages that both show a process do not look like the same page. The arrows go
+ * with the row: stacked, the order is already carried by the stack.
  */
 export function ProcessSteps({
   steps,
   tone = "dark",
+  layout = "row",
   className,
 }: {
   steps: readonly ProcessStep[];
   tone?: Tone;
+  layout?: "row" | "stack";
   className?: string;
 }) {
   const dark = tone === "dark";
+  const row = layout === "row";
   return (
-    <ol className={cn("grid gap-8 md:flex md:items-start md:gap-0", className)}>
+    <ol className={cn("grid gap-8", row && "md:flex md:items-start md:gap-0", !row && "gap-10", className)}>
       {steps.map((step, i) => (
         <li
           key={step.number}
           className={cn(
-            "border-t pt-5 md:flex-1 md:pr-6",
+            "border-t pt-5",
+            row && "md:flex-1 md:pr-6",
             dark ? "border-border-strong" : "border-zinc-200",
           )}
         >
@@ -35,7 +44,7 @@ export function ProcessSteps({
             <span aria-hidden className="font-mono text-[1.75rem] leading-none font-bold tabular-nums text-accent">
               {step.number}
             </span>
-            {i < steps.length - 1 && (
+            {row && i < steps.length - 1 && (
               <span aria-hidden className={cn("ml-auto hidden md:inline", dark ? "text-fg-subtle" : "text-zinc-500")}>
                 →
               </span>
