@@ -1,5 +1,13 @@
 # HANDOFF — AegisZ website rebuild
 
+## Which build am I seeing?
+
+- The footer of every non-production build ends with **"Preview build <short SHA>"** (Vercel previews and local builds; never production). Compare it with `git log -1 --format=%h` on `redesign-2026`.
+- **Real preview:** Vercel builds every push; check `https://api.github.com/repos/priyadharshan-vadivel/aegisz/commits/<sha>/status`. Latest checked: success.
+- **LAN copy:** `http://192.168.31.184:3100` is served from `C:egisz-work` with `cd C:egisz-work && npm run build && npm run serve:lan`. Restart after every pull or commit: it serves the last build only. The old OneDrive folder is stale and must not be served.
+- **Vision/Mission video:** set in `src/content/video.ts` (`vimeo` id, `youtube` id, or `src` MP4 under `public/media/`). Vimeo `1252908156` is wired; it loads only after a click. Unlisted Vimeo videos may need a privacy hash; if it won't play, make the video embeddable.
+- **Directors' portraits:** Satyajith Palliyil and Vadivel S are in `public/team/*.webp`. Which photo is whose was confirmed for Satyajith from his own profile document; Vadivel S is the other one. Check both captions.
+
 ## Pre-launch fixes (read this first; it overrides older notes below)
 
 **NEEDS LEGAL REVIEW before launch:** `/privacy`, `/terms`, `/cookies`, `/security` and `/accessibility` are drafts written from what the code does. Have a lawyer read all five before the site goes live.
@@ -17,7 +25,7 @@
 - **Nav bug.** Not reproducible: the production build (and the pushed commit 7f6cd71) opened Services and Products with no console or CSP errors at 375 and 1440, with touch, and with JS off. Note the preview was still serving 7f6cd71, which has no CSP at all, so CSP was not the cause there. Hardened anyway: top-level nav and mobile menu are plain `<a>` full page loads (no client-router/RSC dependency), the mobile menu has a `<noscript>` link list, and previews allow the Vercel toolbar host in the CSP only (`VERCEL_ENV=preview`). `scripts/links.test.ts` fails if any header/footer link is not a direct 200, or if a policy page is missing from the sitemap/footer. If the CEO still sees it, get the browser, device and exact URL.
 - Hero CTA is "Connect with us" (`ConnectDialog.tsx`, native `<dialog>`, falls back to `/contact` without JS). Options live in `src/content/connect.ts`; the one new allow-listed interest is `iaac-demo` (`src/lib/forms.ts`).
 - Vision now comes before Mission on Home, About and `docs/copy.md`.
-- Leadership is four people (`company.leadership`). **The Directors' photos do not exist** on `main`, `old-static-site` or the live site, so Satyajith Palliyil and Vadivel S show monogram plates (SP, VS). Supply originals, drop them in `public/team/` as WebP and set `photo` in `company.ts`.
+- Leadership is four people (`company.leadership`). **The Directors' photos do not exist** on `main`, `old-static-site` or the live site, portraits were supplied later and are now in `public/team/`; there is no monogram fallback any more.
 - `/trust` became `/security` (301 from the old path); `security.txt` and `securityEmail` now use contact@aegisz.in.
 
 **Trap:** this folder is on OneDrive, which locks `node_modules`. Work was done in a clone at `C:egisz-work` and pushed to `redesign-2026`; run `git pull` in the OneDrive folder to catch up. Do not `git worktree remove` a tree whose `node_modules` is a junction: it deletes the target's contents.
