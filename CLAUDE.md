@@ -17,6 +17,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 - **Footer line:** "Cybersecurity technology, product engineering and enterprise security solutions. Built in India."
 - Retire the old line "AI-driven cybersecurity platforms for enterprises and governments, from India, for the world." and the "top 10 by 2030" vision. IAAC is one product, not the whole company's positioning.
 - Mission, vision and the 5 core principles: use the profile text (section 02) verbatim or lightly edited for web.
+- **Vision and Mission are verbatim from the profile; do not reword.** Both are recorded in `docs/copy.md`.
 
 ## Tech stack (decided)
 - Keep the existing stack: **Next.js 15 + React 19 + Tailwind CSS 4 + framer-motion**. Do not migrate frameworks and do not adopt Astryx as the UI library.

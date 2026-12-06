@@ -3,6 +3,7 @@
  * recorded verbatim in docs/copy.md. Do not reword it, and do not add a claim
  * that is not in that file or in CLAUDE.md.
  */
+import { company } from "./company";
 import { iaac } from "./iaac";
 import { sandbox } from "./sandbox";
 
@@ -13,8 +14,21 @@ export const home = {
     cta: "Book an IAAC demo",
   },
 
+  /*
+   * The profile's own Vision and Mission, read from company.ts so the About
+   * stage reuses one copy. Verbatim: do not reword either, "empowering"
+   * included.
+   */
+  visionMission: {
+    eyebrow: "Vision & mission",
+    panels: [
+      { key: "mission", label: "Our mission", numeral: "01", text: company.mission },
+      { key: "vision", label: "Our vision", numeral: "02", text: company.vision },
+    ],
+  },
+
   overview: {
-    eyebrow: "Company overview",
+    eyebrow: "Why AegisZ",
     title: "An Indian cybersecurity technology and solutions company",
     body: "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
     pillarsLabel: "How we work",

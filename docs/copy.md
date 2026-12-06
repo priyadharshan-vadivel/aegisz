@@ -11,6 +11,20 @@ replacement.
 - Footer line: Cybersecurity technology, product engineering and enterprise security solutions. Built in India.
 - Overview: AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.
 
+## Vision and Mission
+Profile page 5, "02 Vision & Mission", verbatim. Approved by Priyadharshan on
+the Stage 3.5 job. **Do not reword either line** — including "empowering" in the
+mission, which the profile's own wording keeps and which therefore overrides
+CLAUDE.md's buzzword rule.
+
+Our Mission:
+
+> To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.
+
+Our Vision:
+
+> A world where every organisation can protect its critical digital operations with security it can trust and control— backed by defenders with the practical mastery to safeguard them.
+
 ## Three pillars
 | # | Pillar | Description |
 |---|---|---|

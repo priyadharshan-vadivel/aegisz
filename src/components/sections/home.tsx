@@ -24,9 +24,9 @@ import { demoCta } from "@/content/site";
  * comes from src/content/home.ts, which is the profile's own wording.
  *
  * Sections alternate black and white, as the profile's pages do, and no two use
- * the same shape: hero, asymmetric split, 2x2 numbered cards, terminal split
- * plus a process row, a full-bleed band, a two-column numbered list, a portrait
- * row, then the closing band.
+ * the same shape: hero, a two-panel statement, an asymmetric split, 2x2
+ * numbered cards, a terminal split plus a process row, a full-bleed band, a
+ * two-column numbered list, a portrait row, then the closing band.
  */
 
 type Cta = { href: string; label: string };
@@ -104,12 +104,72 @@ export function Hero() {
   );
 }
 
-/* ---------------- 02 Overview + three pillars (white) ---------------- */
+/* ---------------- 02 Vision and Mission (dark, raised) ---------------- */
 
 /**
- * Asymmetric split: the overview holds the left column, the three pillars run
- * down the right as a hairline-ruled list. Deliberately not a three-card grid —
- * the offerings below are the page's only card grid.
+ * One statement in two panels, not two cards: a single hairline divides them
+ * and each panel carries its own ghost numeral and ◆ label. It sits on the
+ * raised surface so it reads as a continuation of the hero rather than a new
+ * page, and the white Why AegisZ section below restarts the alternation.
+ *
+ * Both texts are the profile's, verbatim. Never reword them here.
+ */
+export function VisionMission() {
+  const v = home.visionMission;
+  return (
+    <section
+      id="vision-mission"
+      aria-labelledby="vision-mission-title"
+      className="border-y border-border bg-surface py-section"
+    >
+      <Container>
+        <Eyebrow number="01" className="mb-5">
+          {v.eyebrow}
+        </Eyebrow>
+        <h2 id="vision-mission-title" className="sr-only">
+          Vision and mission
+        </h2>
+
+        <div className="mt-8 border-t border-border-strong" />
+
+        <div className="grid lg:grid-cols-2">
+          {v.panels.map((panel, i) => (
+            <Reveal
+              key={panel.key}
+              delay={i * 0.08}
+              className={
+                // One hairline between the panels: a left rule on the second
+                // from lg, a top rule on the stacked phone layout.
+                i === 0
+                  ? "relative pt-10 pb-12 lg:pr-16 lg:pb-0"
+                  : "relative border-t border-border-strong pt-10 pb-0 lg:border-t-0 lg:border-l lg:pt-10 lg:pl-16"
+              }
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-2 right-0 hidden font-extrabold leading-none tracking-[-0.04em] text-surface-2 select-none lg:block lg:text-[clamp(4rem,8vw,7rem)]"
+              >
+                {panel.numeral}
+              </span>
+              <p className="label text-accent">{panel.label}</p>
+              <p className="mt-6 max-w-[34ch] text-h3 font-semibold tracking-[-0.01em] text-fg">
+                {panel.text}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- 03 Why AegisZ + three pillars (white) ---------------- */
+
+/**
+ * Why AegisZ. Asymmetric split: the profile's overview line holds the left
+ * column and leads straight into the three pillars, which run down the right as
+ * a hairline-ruled list. Deliberately not a three-card grid — the offerings
+ * below are the page's only card grid.
  */
 export function Overview() {
   const o = home.overview;
@@ -122,7 +182,7 @@ export function Overview() {
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-24">
           <div>
-            <Eyebrow number="01" tone="light" className="mb-5">
+            <Eyebrow number="02" tone="light" className="mb-5">
               {o.eyebrow}
             </Eyebrow>
             <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
@@ -155,14 +215,14 @@ export function Overview() {
   );
 }
 
-/* ---------------- 03 Four core offerings (dark) ---------------- */
+/* ---------------- 04 Four core offerings (dark) ---------------- */
 
 /** The whole card is the link, so the target is the full tile, not just the title. */
 export function Offerings() {
   const o = home.offerings;
   return (
     <Section id="offerings" labelledBy="offerings-title">
-      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} number="02" title={o.title} />
+      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} number="03" title={o.title} />
       <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
         {o.items.map((item, i) => (
           <Reveal as="li" key={item.number} delay={i * 0.05} className="h-full">
@@ -197,7 +257,7 @@ export function Offerings() {
   );
 }
 
-/* ---------------- 04 IAAC (white) ---------------- */
+/* ---------------- 05 IAAC (white) ---------------- */
 
 /**
  * Split: the terminal card on the left, the heading and link on the right, then
@@ -214,7 +274,7 @@ export function IaacSection() {
             the section on an unexplained terminal. Desktop order is unchanged. */}
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
           <div>
-            <Eyebrow number="03" tone="light" className="mb-5">
+            <Eyebrow number="04" tone="light" className="mb-5">
               {c.eyebrow}
             </Eyebrow>
             <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-ink">
@@ -251,7 +311,7 @@ export function IaacSection() {
   );
 }
 
-/* ---------------- 05 Cyber Sandbox teaser (dark) ---------------- */
+/* ---------------- 06 Cyber Sandbox teaser (dark) ---------------- */
 
 /**
  * A full-bleed band, not a card: the Sandbox is one thing, mentioned once. The
@@ -289,7 +349,7 @@ export function SandboxTeaser() {
   );
 }
 
-/* ---------------- 06 Five core principles (white) ---------------- */
+/* ---------------- 07 Five core principles (white) ---------------- */
 
 /**
  * A numbered list that flows into two columns from md up, so 01–05 read as one
@@ -300,9 +360,9 @@ export function Principles() {
   return (
     <section id="principles" aria-labelledby="principles-title" className="bg-white py-section">
       <Container className="relative">
-        <SectionNumber tone="light">04</SectionNumber>
+        <SectionNumber tone="light">05</SectionNumber>
         <div className="relative max-w-4xl">
-          <Eyebrow number="04" tone="light" className="mb-5">
+          <Eyebrow number="05" tone="light" className="mb-5">
             {p.eyebrow}
           </Eyebrow>
           <h2 id="principles-title" className="text-h2 text-ink">
@@ -329,7 +389,7 @@ export function Principles() {
   );
 }
 
-/* ---------------- 07 Leadership (dark) ---------------- */
+/* ---------------- 08 Leadership (dark) ---------------- */
 
 /**
  * A portrait row, separated by hairlines rather than boxed — the offerings above
@@ -340,7 +400,7 @@ export function Leadership() {
   const l = home.leadership;
   return (
     <Section id="leadership" labelledBy="leadership-title">
-      <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="05" title={l.title} />
+      <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="06" title={l.title} />
       <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {company.leadership.map((person, i) => (
           <Reveal as="li" key={person.name} delay={i * 0.05}>
@@ -373,7 +433,7 @@ export function Leadership() {
   );
 }
 
-/* ---------------- 08 Closing band (white) ---------------- */
+/* ---------------- 09 Closing band (white) ---------------- */
 
 export function HomeCta() {
   return (
