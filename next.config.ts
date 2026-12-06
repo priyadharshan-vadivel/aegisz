@@ -14,8 +14,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/api/download": ["./private/**/*"] },
   async redirects() {
     return [
-      { source: "/industries", destination: "/#who-we-serve", permanent: true },
+      // The "Who we serve" tiles were removed on the Home stage, so this used to
+      // land on a dead anchor. It goes to the homepage instead.
+      { source: "/industries", destination: "/", permanent: true },
       { source: "/company", destination: "/#about", permanent: true },
+      // /design-services became offering 03's page on the Services stage.
+      { source: "/design-services", destination: "/services/security-engineering", permanent: true },
     ];
   },
   async headers() {
