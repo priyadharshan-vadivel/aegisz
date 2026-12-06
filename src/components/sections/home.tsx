@@ -37,31 +37,6 @@ import { demoCta } from "@/content/site";
  * two-column numbered list, a portrait row, then the closing band.
  */
 
-type Cta = { href: string; label: string };
-
-export function CtaPair({
-  primary = { href: demoCta.href, label: "Book an IAAC demo" },
-  secondary,
-}: {
-  primary?: Cta;
-  secondary: Cta;
-}) {
-  return (
-    <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-      <Magnetic className="flex">
-        <LinkButton href={primary.href} size="lg" className="w-full sm:w-auto">
-          {primary.label}
-        </LinkButton>
-      </Magnetic>
-      <Magnetic className="flex">
-        <LinkButton href={secondary.href} variant="secondary" size="lg" className="w-full sm:w-auto">
-          {secondary.label}
-        </LinkButton>
-      </Magnetic>
-    </div>
-  );
-}
-
 /* ---------------- 01 Hero (dark) ---------------- */
 
 /**
@@ -493,21 +468,3 @@ export function HomeCta() {
   );
 }
 
-/* ---------------- Shared with other pages ---------------- */
-
-/** Closing CTA for pages that have not been rebuilt yet. Remove when none are left. */
-export function ClosingCta({ title = home.closing.title, body }: { title?: string; body?: string }) {
-  return (
-    <section aria-labelledby="cta-title" className="overflow-hidden border-t border-border">
-      <Container className="py-section text-center">
-        <h2 id="cta-title" className="mx-auto max-w-[16ch] text-h1 text-fg">
-          {title}
-        </h2>
-        {body && <p className="mx-auto mt-6 max-w-measure text-lead text-fg-muted">{body}</p>}
-        <div className="mt-10 flex justify-center">
-          <CtaPair secondary={{ href: "/contact", label: "Talk to us" }} />
-        </div>
-      </Container>
-    </section>
-  );
-}
