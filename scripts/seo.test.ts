@@ -81,3 +81,30 @@ test("X-Robots-Tag: noindex everywhere except production", () => {
   assert.deepEqual(robotsHeaders(undefined), noindex);
   assert.deepEqual(robotsHeaders("production"), []);
 });
+
+import { contentSecurityPolicy, securityHeaders } from "../src/lib/headers.ts";
+
+test("CSP is strict outside script-src and style-src", () => {
+  const csp = contentSecurityPolicy(false);
+  const dir = (name: string) => csp.split("; ").find((d) => d.startsWith(name + " "));
+  assert.equal(dir("default-src"), "default-src 'self'");
+  assert.equal(dir("object-src"), "object-src 'none'");
+  assert.equal(dir("base-uri"), "base-uri 'self'");
+  assert.equal(dir("form-action"), "form-action 'self'");
+  assert.equal(dir("frame-ancestors"), "frame-ancestors 'none'");
+  assert.equal(dir("frame-src"), "frame-src https://challenges.cloudflare.com");
+  assert.ok(dir("script-src")?.includes("https://challenges.cloudflare.com"));
+  assert.ok(!csp.includes("unsafe-eval"), "no unsafe-eval in production");
+  assert.ok(contentSecurityPolicy(true).includes("'unsafe-eval'"), "dev needs unsafe-eval");
+  assert.ok(!/\*/.test(csp), "no wildcard sources");
+});
+
+test("the other security headers are present", () => {
+  const h = Object.fromEntries(securityHeaders(false).map((x) => [x.key, x.value]));
+  assert.equal(h["Strict-Transport-Security"], "max-age=31536000; includeSubDomains");
+  assert.equal(h["X-Content-Type-Options"], "nosniff");
+  assert.equal(h["X-Frame-Options"], "DENY");
+  assert.equal(h["Referrer-Policy"], "strict-origin-when-cross-origin");
+  assert.equal(h["Cross-Origin-Opener-Policy"], "same-origin");
+  for (const f of ["camera", "microphone", "geolocation", "payment"]) assert.ok(h["Permissions-Policy"].includes(`${f}=()`), f);
+});

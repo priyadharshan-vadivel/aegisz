@@ -1,13 +1,5 @@
 import type { NextConfig } from "next";
-import { robotsHeaders } from "./src/lib/headers.ts";
-
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-];
+import { robotsHeaders, securityHeaders } from "./src/lib/headers.ts";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -29,7 +21,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [...securityHeaders, ...robotsHeaders(process.env.VERCEL_ENV)] }];
+    return [{ source: "/(.*)", headers: [...securityHeaders(process.env.NODE_ENV === "development"), ...robotsHeaders(process.env.VERCEL_ENV)] }];
   },
 };
 
