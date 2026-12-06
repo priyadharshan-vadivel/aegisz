@@ -2,181 +2,203 @@
 
 ## Goal
 Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (tokens +
-base components), Home, the Products stage (IAAC, Cyber Sandbox, Products hub)
-and Stage 3.5 (home restructure, motion system, leadership, Sandbox trim) are
-done and pushed.** Next stage is **Services**.
+base components), Home, the Products stage (IAAC, Cyber Sandbox, Products hub),
+Stage 3.5 (home restructure, motion system, leadership, Sandbox trim) and
+Stage 4 (Services) are done and pushed.** Next stage is **About + Partnerships**.
 
 ## Read these first, not the PDF
-- `CLAUDE.md` — brand, copy and workflow rules. Two rules changed in Stage 3.5:
-  **Vision and Mission are verbatim from the profile; do not reword**, and
-  **leadership is two people only**.
-- **`docs/copy.md` — the profile's approved copy, verbatim**, now including
-  Vision and Mission (profile page 5) and the narrowed leadership table.
-  **Do not re-read `brand/*.pdf`.** If a claim is not in `copy.md` or
-  `CLAUDE.md`, it has no support: delete it, do not invent a replacement.
+- `CLAUDE.md` — brand, copy and workflow rules.
+- **`docs/copy.md` — the profile's approved copy, verbatim.** **Do not re-read
+  `brand/*.pdf`.** If a claim is not in `copy.md` or `CLAUDE.md`, it has no
+  support: delete it, do not invent a replacement.
 - `docs/website-upgrade-plan.md` — per-page SEO titles and descriptions. Read
-  only the rows for the pages you are building.
+  only the rows for the pages you are building, **and read them critically**:
+  see the decision below.
 
-## Done in Stage 3.5 (this chat)
-Six commits, one concern each.
+## Done in Stage 4 (this chat)
+Eleven commits, one concern each.
 
-1. **Hero background.** `src/components/hero/IntentPaths.tsx` replaces
-   `ShieldPoster`; `src/components/three/` is gone. A hairline grid and three
-   intent paths whose commands travel to ALLOW / BLOCK / REVIEW nodes, in the
-   profile's pill set. Transform and opacity only, aria-hidden and absolutely
-   positioned, an IntersectionObserver parks it off-screen, and the CSS kill
-   switch freezes it under reduced motion. Two framings from one source: a
-   phone crops the 16:10 drawing to a third of its width, which cut the verdict
-   column off, so the narrow variant recentres on that column and fades from
-   the top instead of the left.
-2. **Home order.** Hero → **Vision and Mission** → **Why AegisZ** + the three
-   pillars → the previous sections, unchanged. Every eyebrow and ghost numeral
-   below moved up one (Vision 01 … Leadership 06).
-3. **Motion kit** in `src/components/motion/`, with an `index.ts` that states
-   the house rules. Added `Stagger`/`StaggerItem`, `LineDraw`, `ParallaxLayer`
-   and `ScrollProgress` to the existing `Reveal`, `Magnetic`, `Marquee`,
-   `MotionProvider` and `WordReveal`.
-4. **Motion applied** to Home, `/products`, `/products/iaac`,
-   `/products/cyber-sandbox`, `/contact` and `/design-services`.
-5. **Leadership** cut to the two founders, with the profile's portraits.
-6. **Sandbox trimmed** to what the documents say.
+1. **Housekeeping.** `docs/AegisZ_Company_Profile_2026.md` is gitignored.
+   `/brand/*.pdf` was already on line 30. Neither has ever been committed:
+   `git log --all --diff-filter=A` finds no PDF and no profile markdown in
+   history, so **no history rewrite was needed**.
+2. **One source for the pillars and the offerings.** Both move to
+   `company.ts`, verbatim from `copy.md`; `home.ts` imports them, and its
+   rendered output is unchanged. `services.ts` holds the hub copy, the three
+   service pages and the moved design-services copy.
+3. **`/services`** — one overview statement, then the four offerings at four
+   different sizes (01 editorial block, 02 narrow and dropped down the page,
+   03 under it in the right column, 04 a full-width row out to `/products`).
+4. **`/services/assessment-advisory`** and **`/services/enterprise-solutions`**
+   — the two thin pages (see the decision below).
+5. **`/services/security-engineering`** — `/design-services`, moved. The old
+   page is deleted, which retired `ClosingCta` and `CtaPair` with it.
+6. **Redirects.** `/design-services` → `/services/security-engineering`, a real
+   301. `/industries` now goes to `/`.
+7. **Wiring.** Four routes in `sitemap.ts` (and `/design-services` out of it),
+   the three service pages in `footerNav`, two new `?interest=` values,
+   `src/lib/ld.tsx` for BreadcrumbList and Service JSON-LD.
 
-## Decisions made in Stage 3.5
-- **Vision and Mission were missing from `docs/copy.md`.** They are in the
-  profile (page 5, "02 Vision & Mission") but had never been transcribed, so
-  the job stopped and Priyadharshan approved both verbatim. They now live in
-  `company.ts` and are recorded in `copy.md`. The mission keeps **"empowering"**
-  against CLAUDE.md's buzzword rule, because the profile's wording wins. The
-  retired "top 10 by 2030" vision and the five-item mission list are gone.
-- **The three pillars are `copy.md`'s trio** — Cybersecurity Solutions /
-  Product Engineering / Technology Ecosystem. The job named "Cybersecurity
-  technology / Product engineering / Enterprise security solutions", which is
-  the **descriptor line**, not the pillars. Confirmed before building.
-- **"Why AegisZ" is the former Overview section**, re-labelled. There is no
-  "why this company" statement in the source, so it uses the profile's overview
-  line and adds no claim.
-- **Leadership is two people, by Priyadharshan's decision**: Founder & CEO and
-  Co-founder & CTO. Satyajith Palliyil and Vadivel S are out of `company.ts`,
-  `copy.md` and `CLAUDE.md`, each of which records that it was deliberate. The
-  two `summary` lines are his own wording, not the profile's — do not reword
-  them either. No Person JSON-LD was added: there is no schema plan yet.
-- **Portraits ship at 480px, not the 800px the job asked for.** The profile's
-  embedded images are 480×480; anything larger is an upscale. WebP at 14 and
-  16 KB, from profile page 13 (**not** page 9 — the profile has 14 pages, and
-  leadership is the thirteenth).
-- **The hero keeps one CTA.** The job said to keep "the Book a demo CTA and the
-  secondary CTA" — the hero has only ever had one button, per CLAUDE.md's hero
-  rule. The approved pair is on the closing band, and both are untouched.
-- **The Sandbox scorecard illustration is deleted.** It drew an interface the
-  documents do not describe: a mission line, four segmented fill levels and a
-  "verified from environment telemetry" footer. The four measures it was built
-  around are the profile's and remain, as a row of words, over a hairline field
-  that depicts nothing. The paraphrased line "Each mission is assessed from what
-  actually changed in the environment" went with it. **Everything else on that
-  page is sourced and stays, "Designed for" included** — it is in `copy.md`.
-- **No CountUp in the motion kit, deliberately.** We publish no figures, so
-  there is nothing to count up to. Do not add one.
-- **The terminal card already typed and looped**, so it was not rebuilt. What it
-  gained is an IntersectionObserver: a transcript that loops for as long as the
-  tab is open should not run while nobody can see it.
-
-## Home before/after (the measured result)
-Production build, Lighthouse 12 desktop, median of three runs each, baseline
-built from `bdae52e` in a scratch worktree so the comparison is like-for-like.
-
-| | before | after |
-|---|---|---|
-| First Load JS | 175 kB | 182 kB |
-| Total bytes | 314 KiB | 328 KiB |
-| Performance | 100 | **99** |
-| Accessibility | 96 | 96 |
-| Best practices | 96 | 96 |
-| SEO | 100 | 100 |
-| LCP | 0.7 s | 0.7 s |
-| CLS | 0.001 | 0.001 |
-| TBT | 20 ms | 10 ms |
-
-**Performance lost one point**, and it is real rather than noise (before ran
-100/99/100, after ran 99/99/99). The only metric that moved is Speed Index,
-0.9 s → 1.0 s: scroll reveals delay the point at which the page looks settled.
-LCP, CLS and TBT are unchanged or better, and the target is 90+.
-
-Other pages gained weight where they gained motion: `/contact` 123 → 175 kB is
-the biggest jump, because it had no framer-motion at all before. If that page
-ever needs to be lean, its three staggered panels are the first thing to drop.
+## Decisions made in Stage 4
+- **Four offerings, three service pages — by design.** `copy.md` has four
+  offerings; the CLAUDE.md sitemap has three service pages. 01, 02 and 03 map
+  one-to-one. **Offering 04, "Cybersecurity Products & Practical Platforms", is
+  the products area**: it appears on the hub with its verbatim description and
+  links to `/products`. No fourth service page was invented. Approved by
+  Priyadharshan before the build.
+- **The SEO plan's service rows claim things the profile does not.**
+  `website-upgrade-plan.md` describes these pages with **VAPT, penetration
+  testing, network and server security assessments, XDR, PAM, email, cloud and
+  OT security, and automation and integration engineering**. None of that is in
+  `copy.md`. A meta description is a published claim, so **the descriptions are
+  built from `copy.md`'s offering wording instead**, and the plan's
+  "VAPT & Security Assessment Services in India" title is not used either —
+  that page is titled "Cybersecurity Assessment & Advisory in India". The
+  plan's other three titles are verbatim. **Treat the plan the same way on the
+  About and Partnerships rows: check every row against `copy.md` first.**
+- **Offerings 01 and 02 have no audience section and no engagement path**, and
+  the two pages are deliberately thin: a hero, the offering's one sentence, the
+  four-step process from CLAUDE.md and the band. The profile gives those
+  offerings one sentence and a pillar line each and nothing else.
+  **Priyadharshan is supplying more copy for both later** — that copy is the
+  first thing to add when it arrives.
+- **Each page's hero line is the pillar it sits under**, verbatim from
+  `copy.md`: pillar 01 on assessment-advisory, pillar 03 on
+  enterprise-solutions (it is the one about bringing enterprise security
+  technologies to the Indian market), pillar 02 on security-engineering.
+- **Commercial content dropped in the move**: the "Ownership · Built on AegisZ
+  technology; terms agreed per engagement" pair, the "Best for" line, and the
+  word **licensing** in the last process step ("then provide licensing, updates
+  and support" → "then provide updates and support"). Licensing names a
+  commercial arrangement, and the no-commercial-information rule outranks
+  keeping prior wording intact.
+- **The CTA bands carry no body line** except on security-engineering, which
+  keeps the old page's closing copy. There is no closing copy for services in
+  `copy.md` and none was written; the heading is the approved `/products` one.
+- **`?interest=` already existed** — the prefill, the allow-list and the
+  server-side check in `validateContact`. This stage added two values,
+  `assessment-advisory` and `enterprise-solutions`, and reused the existing
+  `design-services` value for offering 03 rather than renaming it, so leads
+  already recorded against it stay comparable. Its dropdown label still reads
+  "Security design services"; renaming it to match the page was not approved.
+- **`ProcessSteps` gained `layout="stack"`.** Same steps, different shape, so
+  two pages that both show a process do not read as one template. `"row"` is
+  the default and renders exactly as before.
+- **`WordReveal` only works on a dark surface.** Its colour blend runs from
+  `--color-fg` to `--color-fg-subtle`, and the reduced-motion rule pins it to
+  `--color-fg`, which is white. On a white section it would be invisible. This
+  stage is its first use anywhere.
 
 ## QA this stage passed
-At 375 / 768 / 1440 on `/`, `/products`, `/products/iaac`,
-`/products/cyber-sandbox`, `/contact`, `/design-services`, `/trust`, `/privacy`
-and `/terms`: no horizontal overflow, exactly one `h1`, no skipped heading
-level, every image with `alt`, every `target="_blank"` with
-`rel="noopener noreferrer"`, every link with an accessible name, no console
-error, and **no text below WCAG AA contrast**.
+At **375 / 768 / 1440** on `/services` and all three service pages, plus `/`
+and `/contact`: no horizontal overflow, exactly one `h1`, no skipped heading
+level, every `aria-labelledby` resolving to a real heading, every image with
+`alt`, every `target="_blank"` with `rel="noopener noreferrer"`, every link
+with an accessible name, and **no text below WCAG AA contrast** (every text
+run measured against its own computed background).
 
-Motion specifically: the hero background moves, sets `data-idle` and freezes
-when scrolled away, and does not move at all under `prefers-reduced-motion`;
-every reveal on every page still arrives under reduced motion once scrolled to;
-no overlay intercepts a CTA (`ParallaxLayer` is `pointer-events-none`).
+- **The 301 works**: `/design-services` → `/services/security-engineering`,
+  status 301. `/industries` → `/`, 308.
+- **Forms**, at all three widths: `?interest=` prefills the select for all
+  three values; an empty submit shows five errors, focuses `name` and makes no
+  network call. The API answers **503 before validating** when the form is not
+  configured, so the allow-list cannot be exercised over HTTP locally — two
+  tests in `scripts/forms.test.ts` cover it instead.
+- `npm run build` green, `npm test` **87/87**, lint and typecheck clean.
 
-The Sandbox early-access form at all three widths: seven real controls, all
-labelled (the eighth is the honeypot, `tabindex="-1"` and `aria-hidden`), an
-empty submit shows errors and focuses the first bad field with no network call.
+## Lighthouse (desktop, local production server)
+| | perf | a11y | best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/services` (median of 3) | **100** | **100** | 96 | 100 | 0.3 s | 0 | 20 ms |
+| `/` (median of 3, warm) | **99** | 96 | 96 | 100 | 0.8 s | 0.001 | 30 ms |
 
-`npm run build` green, `npm test` 85/85, lint and typecheck clean.
+Home's First Load JS is **182 kB, unchanged** by this stage — nothing here
+touches what Home ships. Its first two runs after a cold server start read 93
+and 97 on TBT alone; three warm runs read 99, 99, 100. **Always warm the server
+before trusting a Home number.**
+
+`/services` scores **100 on accessibility** where the rest of the site scores
+96: the `target-size` finding on the header and footer nav links did not fire
+on these pages. The finding itself is still open — see Left.
 
 ## Waived against hallmark, on brand grounds
-Carried forward from earlier stages and re-confirmed: **gate 67** (uppercase
-tracked labels) and **gate 64** (mono labels) are CLAUDE.md's own eyebrow and
-terminal specs; **gate 7b** (pure `#fff`) is the brand palette's `--az-white`;
-**gate 20** (no Hallmark stamp) does not apply — CLAUDE.md says keep the AegisZ
-brand and never adopt a hallmark theme; **gate 41** "accent-ink vs accent 1.00:1"
-is a false positive, since accent-ink *is* the accent used as text on dark
-(6.06:1, documented in `theme.css`). **Gate 48** on `Marquee.tsx` (`#000` inside
-a `mask-image`) predates this stage and is an alpha stencil, not a colour.
-`hairline` was not run: it generates isometric figures and none were added —
-it is not a linter.
+Carried forward and re-confirmed: **gate 20** (no Hallmark stamp) — CLAUDE.md
+says keep the AegisZ brand; **gate 67** (uppercase tracked labels) and
+**gate 64** (mono labels) are CLAUDE.md's own eyebrow and terminal specs;
+**gate 7b** (pure `#fff`) is `--az-white`; **gate 41** "accent-ink vs accent
+1.00:1" is a false positive documented in `theme.css`.
+
+New this stage, all dismissed with evidence: **gate 26b** "no `:active`
+anywhere" — `Button.tsx` has `active:scale-[0.97]` and was not in the file list;
+**gate 54** × 3 "section labelled by X with no heading element" — `SectionHeading`
+and `WordReveal` each render a real `h2`, confirmed in the rendered DOM.
+`hairline` was not run: it generates isometric figures, none were added, and it
+is not a linter.
+
+## /security-review found one real bug, now fixed
+`src/lib/ld.tsx` had `"<"` with **one** backslash in the tag-break guard,
+which TypeScript reads as the character `<` itself — so the replace swapped `<`
+for `<` and escaped nothing. `layout.tsx` has had `"\\u003c"` right all along.
+Not exploitable today (every field is a module constant and none contains a
+`<`), but the guard exists for the day a field is not. **If you add a JSON-LD
+block, use `JsonLd` from `src/lib/ld.tsx` rather than writing the script tag
+again.** Nothing else was found: the two new interest values change no
+validation logic, the `?interest=` links are module constants, and the
+redirects take no path parameters.
 
 ## What failed / traps
-- **The brand PDF vanished from `brand/` mid-job.** It was there when the job
-  started and gone an hour later; nothing in this job deletes it, and the
-  folder is inside OneDrive. The portraits were taken from the byte-identical
-  copy at `C:\Users\<user>\Downloads\AegisZ_Company_Profile_2026.pdf`. **Put a
-  copy back in `brand/` (still gitignored) before the next stage.**
-- `docs/AegisZ_Company_Profile_2026.md`, a markdown conversion of the whole
-  profile, sits **untracked** in `docs/`. It is not committed and no stage has
-  decided whether it should be. It confirmed the Vision and Mission wording.
-- `pkill -f "next start"` does not kill the server on Windows. Kill by port:
-  `Get-NetTCPConnection -LocalPort 3100 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
-- **A server left running from before a rebuild serves stale chunk names** and
-  every asset 404s, which silently invalidates a Lighthouse run — the first
-  baseline in this job had to be thrown away and re-measured from a worktree.
-  Always restart the server after `npm run build`.
-- Git Bash rewrites a bare `/` argument into a Windows path. Prefix a script
-  that takes URL paths with `MSYS_NO_PATHCONV=1`.
+- **The brand PDF is still missing from `brand/`.** It vanished mid-Stage 3.5
+  and has not been put back. `brand/` holds only the two logo PNGs. You should
+  not need it — `copy.md` is the source — but put a copy back (still gitignored)
+  if a stage genuinely needs the deck.
 - `git add a b c` where one pathspec does not match **stages nothing and still
-  lets the commit run**, which produced one incomplete commit that had to be
-  amended. Stage, then check `git status` before committing.
-- `npm test` fails if the dev server has clobbered `.next`: run `npm run build`
-  first.
-- `/services`, `/about` and `/partnerships` still 404, so Next's prefetches of
-  them log 404s in the console on every page. Expected until their stages land.
-- An SVG `<mask>` reads **luminance**: a gradient of black at varying opacity
-  hides everything. Ramp white from black instead.
+  lets the commit run**. It bit again this stage, loudly, because `git rm` had
+  already staged the deletion. Stage, then check `git status`.
+- `pkill -f "next start"` does not work on Windows. Kill by port:
+  `Get-NetTCPConnection -LocalPort 3100 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }`
+- **Always restart the server after `npm run build`**, or it serves stale chunk
+  names and every asset 404s.
+- `npm test` fails if the dev server has clobbered `.next`: build first.
+- **`permanent: true` in a Next redirect emits 308, not 301.** Use
+  `statusCode: 301` where a 301 is asked for; the two cannot be combined.
+- **Playwright's `fullPage` screenshots stitch**, and on these pages the footer
+  paints faintly into the hero band in the stitched image. It is an artifact:
+  a viewport screenshot and a DOM query both show a clean hero. Do not chase it.
+- Git Bash mangles backslashes through heredocs and `-e` strings. To write an
+  escape sequence into a file, build it in Python with `chr(92)` and verify with
+  `repr()`, not by eye.
+- `/about` and `/partnerships` still 404, so Next's prefetches of them log two
+  404s in the console on **every** page. Expected until Stage 5 lands; it is the
+  only console noise in the QA run.
+- Lighthouse is not a project dependency. Run it with `npx --yes lighthouse@13`.
 
 ## Left
-Services → About → Partnerships → SEO → security hardening → full QA.
+About → Partnerships → SEO → security hardening → full QA.
 
 ## Next step
-**Services.** Build `/services` plus `/services/assessment-advisory`,
-`/services/enterprise-solutions` and `/services/security-engineering` from the
-four core offerings in `docs/copy.md`, and 301 `/design-services` →
-`/services/security-engineering` in `next.config.ts`. `/design-services` still
-has old copy and still uses `ClosingCta` from `sections/home.tsx`; deleting that
-page is what finally retires `ClosingCta`. Apply the motion kit to the new pages
-as the existing ones use it: `Stagger` for lists, `LineDraw` for section rules,
-`ScrollProgress` for any numbered sequence, and the `interactive` prop on
-`NumberedCard` wherever a card is a link.
+**About + Partnerships.**
+- `/about` from `copy.md`: the overview, Vision and Mission (**verbatim, do not
+  reword, "empowering" included**), the five core principles, and the two
+  leaders — **Priyadharshan Vadivel and Jejo J only**; Satyajith Palliyil and
+  Vadivel S stay off the site. `company.ts` already holds all of it, and Home
+  already renders the vision, mission, principles and leadership: **reuse those
+  sections' copy, do not restate it differently.** No Person JSON-LD exists yet
+  and there is no schema plan for one.
+- `/partnerships` for Metier Genesis (cross-border consulting relationship) and
+  Dedcell Security (technical research and offensive security collaboration),
+  both in `company.ts` under `partners`. **Neither is a channel partner or a
+  distributor**, and the page **must** carry: "Product availability and
+  commercial arrangements are subject to individual vendor and partner
+  agreements."
+- Both pages: unique title and description checked against `copy.md` (see the
+  decision above), one `h1`, canonical, breadcrumb JSON-LD via `src/lib/ld.tsx`,
+  an entry in `sitemap.ts`, and a distinct layout and signature motion — the
+  four services pages now use Stagger walks, `WordReveal`, `ScrollProgress` with
+  a stacked `ProcessSteps`, and the bento, so pick something else.
+- Both are already in `mainNav` and `footerNav`; building them also clears the
+  404 prefetch noise.
 
-Also outstanding, not this stage's scope: Lighthouse flags **`target-size`** on
-the header and footer nav links at 96 accessibility on every page. It predates
-this stage; fix it when the header and footer are next opened.
+Also outstanding, not that stage's scope: Lighthouse flags **`target-size`** on
+the header and footer nav links, which is why every page but the services ones
+scores 96 on accessibility. Fix it when the header and footer are next opened —
+the footer grew three links this stage, so it is overdue.
