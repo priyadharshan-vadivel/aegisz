@@ -1,4 +1,3 @@
-import { ShieldPoster } from "@/components/three/ShieldPoster";
 import {
   Hero,
   HomeCta,
@@ -14,7 +13,7 @@ import {
 export default function HomePage() {
   return (
     <>
-      <Hero visual={<ShieldPoster className="h-full w-full" />} />
+      <Hero />
       <Overview />
       <Offerings />
       <IaacSection />

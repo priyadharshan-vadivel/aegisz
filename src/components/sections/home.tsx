@@ -11,6 +11,7 @@ import { ProcessSteps } from "@/components/ui/ProcessSteps";
 import { SectionNumber } from "@/components/ui/SectionNumber";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { CTABand } from "@/components/ui/CTABand";
+import { IntentPaths } from "@/components/hero/IntentPaths";
 import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { LinkedInIcon } from "@/components/brand/LinkedInIcon";
@@ -57,17 +58,17 @@ export function CtaPair({
 
 /**
  * One headline, one line, one button — no badges or micro-labels. The word rise
- * is CSS, not framer-motion, so the LCP headline paints before hydration.
+ * is CSS, not framer-motion, so the LCP headline paints before hydration. The
+ * background is <IntentPaths>, drawn in code; there is no hero image.
  */
-export function Hero({ visual }: { visual: React.ReactNode }) {
+export function Hero() {
   const words = home.hero.title.split(" ");
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 -z-10 sm:inset-y-0 sm:top-0 sm:left-[38%]"
-      >
-        {visual}
+      {/* Drawn in code, not an image: the box is absolute and aria-hidden, so it
+          is never the LCP element and cannot shift layout. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <IntentPaths />
       </div>
       <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
         <div className="max-w-5xl">
