@@ -33,7 +33,15 @@ const organizationLd = {
   logo: `${site.url}/icon.png`,
   email: site.email,
   address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  ...(companyLinkedIn && { sameAs: [companyLinkedIn] }),
+  // Empty until the company LinkedIn page exists (see companyLinkedIn in content/site.ts).
+  sameAs: companyLinkedIn ? [companyLinkedIn] : [],
+};
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
 };
 
 export const viewport: Viewport = {
@@ -56,6 +64,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           // Static object built from site constants, never user input. Escape "<" so it can't close the tag.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd).replace(/</g, "\\u003c") }}
         />
         <MotionProvider>
           <a

@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Book a call",
   description:
-    "Book an IAAC walkthrough or a partnership call, or send AegisZ a message about a sovereign deployment, custom security design & engineering or partnership.",
+    "Book an IAAC walkthrough or a partnership call, or message AegisZ about a sovereign deployment, custom security design & engineering or partnership.",
   path: "/contact",
 });
 
