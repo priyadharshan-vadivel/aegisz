@@ -6,9 +6,9 @@
 export const interests = [
   { value: "iaac-questions", label: "Questions about IAAC", tag: "IAAC question" },
   { value: "sovereign", label: "Sovereign / air-gapped deployment", tag: "Sovereign deployment" },
-  { value: "assessment-advisory", label: "Cybersecurity assessment & advisory", tag: "Assessment & advisory" },
-  { value: "enterprise-solutions", label: "Enterprise cybersecurity solutions", tag: "Enterprise solutions" },
-  { value: "design-services", label: "Security design services", tag: "Design services" },
+  { value: "assessment-advisory", label: "Cybersecurity Assessment & Advisory", tag: "Assessment & advisory" },
+  { value: "enterprise-solutions", label: "Enterprise Cybersecurity Solutions", tag: "Enterprise solutions" },
+  { value: "design-services", label: "Custom Security Design & Engineering", tag: "Design services" },
   { value: "cyber-sandbox", label: "Practical Cyber Sandbox early access", tag: "Sandbox early access" },
   { value: "partnership", label: "Partnership", tag: "Partnership" },
   { value: "other", label: "Other", tag: "Enquiry" },

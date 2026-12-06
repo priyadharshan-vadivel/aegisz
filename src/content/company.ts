@@ -21,9 +21,10 @@ export type Leader = {
 export const company = {
   overview: [
     "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
-    "Modern attackers rarely break in. They log in with stolen credentials, act as insiders, or use trusted system tools that look like normal admin work. Our products are built for that reality: they judge what an action is trying to do, not just whether the user is allowed to do it.",
-    "All intellectual property is built and owned in-house.",
+    "We address the evolving security requirements of businesses, enterprises, and institutions through practical technologies and hands-on capabilities that strengthen security posture and safeguard critical digital operations.",
+    "Through these capabilities, AegisZ makes practical, trustworthy cybersecurity accessible to organisations of varying sizes and operational requirements.",
   ],
+
   vision: "A world where every organisation can protect its critical digital operations with security it can trust and control— backed by defenders with the practical mastery to safeguard them.",
 
   mission:
@@ -114,27 +115,34 @@ export const offerings = [
   },
 ] as const;
 
+/*
+ * Strategic relationships, verbatim from the profile's partner page. The name
+ * is shown without the legal suffix. Neither is a channel partner, a
+ * distributor or a reseller; do not add programme or commercial wording.
+ */
 export const partners = [
   {
     name: "Metier Genesis",
     href: "https://metiergenesis.com/",
     domain: "metiergenesis.com",
-    logo: "/partners/metier-genesis.png",
-    role: "Cross-border consulting relationship",
-    roleDetail: "Consulting and digital transformation",
-    about:
-      "UAE-based (Ajman Free Zone) digital transformation consultancy, founded 2016, active across the UAE, India, Africa and Canada.",
-    why: "A cross-border consulting and digital transformation relationship supporting our international business engagements.",
+    logo: "/partners/metier-genesis.webp",
+    logoSize: { width: 600, height: 358 },
+    description:
+      "Cross-border consulting and digital transformation relationship supporting international business engagements.",
   },
   {
     name: "Dedcell Security",
     href: "https://dedcellsecurity.in/",
     domain: "dedcellsecurity.in",
-    logo: "/partners/dedcell.png",
-    role: "Technical research collaboration",
-    roleDetail: "Security assessment and technical validation",
-    about:
-      "India-based, expert-led penetration testing firm for startups: web, API, cloud and mobile testing, code review and remediation support.",
-    why: "A technical research and offensive security collaboration supporting security assessment and technical validation of our products against real-world techniques.",
+    logo: "/partners/dedcell.webp",
+    logoSize: { width: 300, height: 300 },
+    description:
+      "Technical research and offensive security collaboration supporting security assessment and technical validation.",
   },
-];
+] as const;
+
+export const partnersClosing =
+  "These relationships extend AegisZ's wider technology, research, and delivery ecosystem.";
+
+export const partnersDisclaimer =
+  "Product availability and commercial arrangements are subject to individual vendor and partner agreements.";
