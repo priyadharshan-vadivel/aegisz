@@ -218,6 +218,31 @@ test("validation mirrors the client: free-mail and missing fields rejected", asy
   assert.equal(sent.length + saved.length, 0);
 });
 
+test("services pages: each interest is on the allow-list, tagged and stored", async () => {
+  // The CTAs on /services/* send ?interest=<value>; the server must accept each
+  // one, tag the email with it and record it against the lead.
+  for (const [interest, tag] of [
+    ["assessment-advisory", "Assessment & advisory"],
+    ["enterprise-solutions", "Enterprise solutions"],
+    ["design-services", "Design services"],
+  ] as const) {
+    const { d, sent, saved } = deps();
+    const r = await submitContact({ ...good, interest, sourcePage: "/services" }, meta, d);
+    assert.equal(r.status, 200, interest);
+    assert.equal(saved[0].interest, interest);
+    assert.ok(sent[0].subject.startsWith(`[${tag}]`), sent[0].subject);
+  }
+});
+
+test("interest: anything off the allow-list is refused server-side", async () => {
+  const { d, sent, saved } = deps();
+  // Looks like one of ours, is not on the list.
+  const r = await submitContact({ ...good, interest: "assessment-advisory-x" }, meta, d);
+  assert.equal(r.status, 422);
+  assert.ok((r.body.errors as Record<string, string>).interest);
+  assert.equal(sent.length + saved.length, 0);
+});
+
 test("source page: site paths only", () => {
   assert.equal(sourcePageOf("/products/iaac", "/x"), "/products/iaac");
   assert.equal(sourcePageOf("https://evil.example/", "/x"), "/x");
