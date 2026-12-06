@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { robotsHeaders } from "./src/lib/headers.ts";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -14,6 +15,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/api/download": ["./private/**/*"] },
   async redirects() {
     return [
+      // Apex is canonical. `permanent: true` emits 308, which keeps the method on the hop.
+      // Needs www.aegisz.in attached to this Vercel project (see HANDOFF).
+      { source: "/:path*", has: [{ type: "host", value: "www.aegisz.in" }], destination: "https://aegisz.in/:path*", permanent: true },
       // The "Who we serve" tiles were removed on the Home stage, so this used to
       // land on a dead anchor. It goes to the homepage instead.
       { source: "/industries", destination: "/", permanent: true },
@@ -25,7 +29,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [{ source: "/(.*)", headers: [...securityHeaders, ...robotsHeaders(process.env.VERCEL_ENV)] }];
   },
 };
 

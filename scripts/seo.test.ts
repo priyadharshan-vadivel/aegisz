@@ -71,3 +71,13 @@ test("every route has a unique title <60, description <155, one h1 and a canonic
     assert.ok(attr(html, /<meta property="og:description" content="([^"]*)"/), `${route}: og:description`);
   }
 });
+
+import { robotsHeaders } from "../src/lib/headers.ts";
+
+test("X-Robots-Tag: noindex everywhere except production", () => {
+  const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+  assert.deepEqual(robotsHeaders("preview"), noindex);
+  assert.deepEqual(robotsHeaders("development"), noindex);
+  assert.deepEqual(robotsHeaders(undefined), noindex);
+  assert.deepEqual(robotsHeaders("production"), []);
+});
