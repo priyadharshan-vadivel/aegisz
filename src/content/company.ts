@@ -12,9 +12,9 @@ export type Leader = {
   title: string;
   /** Optional: leave it out rather than invent one. The card renders without it. */
   summary?: string;
-  /** Path under public/, e.g. "/team/name.webp". Omit for a monogram plate. */
-  photo?: string;
-  /** Describes the portrait for screen readers. Required even without a photo. */
+  /** Path under public/, e.g. "/team/name.webp". Required: no monogram fallback. */
+  photo: string;
+  /** Describes the portrait for screen readers. */
   photoAlt: string;
   linkedin?: string;
 };
@@ -38,7 +38,7 @@ export const company = {
    * URL. See "How to add a leader" in docs/HANDOFF.md.
    *
    * `summary` is his own wording, not the profile's: do not reword it. `photo`
-   * is optional (no photo -> a monogram plate). `linkedin` is optional, and only
+   * is required. `linkedin` is optional, and only
    * ever a real URL.
    */
   leadership: [
@@ -62,13 +62,15 @@ export const company = {
     {
       name: "Satyajith Palliyil",
       title: "Director",
-      // No summary and no photo yet: neither has been supplied. Do not invent either.
-      photoAlt: "Initials SP, a placeholder until a portrait of Satyajith Palliyil is supplied",
+      // No summary: none has been supplied. Do not invent one.
+      photo: "/team/satyajith-palliyil.webp",
+      photoAlt: "Portrait of Satyajith Palliyil, Director of AegisZ",
     },
     {
       name: "Vadivel S",
       title: "Director",
-      photoAlt: "Initials VS, a placeholder until a portrait of Vadivel S is supplied",
+      photo: "/team/vadivel-s.webp",
+      photoAlt: "Portrait of Vadivel S, Director of AegisZ",
     },
   ] as Leader[],
 };

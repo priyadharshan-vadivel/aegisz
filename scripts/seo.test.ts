@@ -92,7 +92,7 @@ test("CSP is strict outside script-src and style-src", () => {
   assert.equal(dir("base-uri"), "base-uri 'self'");
   assert.equal(dir("form-action"), "form-action 'self'");
   assert.equal(dir("frame-ancestors"), "frame-ancestors 'none'");
-  assert.equal(dir("frame-src"), "frame-src https://challenges.cloudflare.com");
+  assert.equal(dir("frame-src"), "frame-src https://challenges.cloudflare.com https://player.vimeo.com https://www.youtube-nocookie.com");
   assert.ok(dir("script-src")?.includes("https://challenges.cloudflare.com"));
   assert.ok(!csp.includes("unsafe-eval"), "no unsafe-eval in production");
   assert.ok(contentSecurityPolicy(true).includes("'unsafe-eval'"), "dev needs unsafe-eval");

@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
  * Leadership, fully data-driven from company.leadership: { name, title, summary,
  * photo?, photoAlt, linkedin? }. The grid adapts to the count: 2 people sit in
  * two wide columns, 3 in three columns from lg, 4 as a 2x2 on tablet and four
- * across from xl. Anyone with no photo gets a monogram plate in brand style.
+ * across from xl. Every person has a portrait.
  */
 
 const GRID: Record<number, string> = {
@@ -20,14 +20,6 @@ const GRID: Record<number, string> = {
   4: "md:grid-cols-2 xl:grid-cols-4",
 };
 
-const monogram = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
-
 function Plate({ person, stacked }: { person: Leader; stacked: boolean }) {
   return (
     <span
@@ -36,23 +28,13 @@ function Plate({ person, stacked }: { person: Leader; stacked: boolean }) {
         stacked ? "aspect-square w-full max-w-48" : "size-28 sm:size-32",
       )}
     >
-      {person.photo ? (
-        <Image
-          src={person.photo}
-          alt={person.photoAlt}
-          fill
-          sizes={stacked ? "192px" : "(min-width: 640px) 128px, 112px"}
-          className="object-cover"
-        />
-      ) : (
-        <span
-          role="img"
-          aria-label={person.photoAlt}
-          className="grid size-full place-items-center font-mono text-h3 text-fg-muted"
-        >
-          <span aria-hidden>{monogram(person.name)}</span>
-        </span>
-      )}
+      <Image
+        src={person.photo}
+        alt={person.photoAlt}
+        fill
+        sizes={stacked ? "192px" : "(min-width: 640px) 128px, 112px"}
+        className="object-cover"
+      />
     </span>
   );
 }

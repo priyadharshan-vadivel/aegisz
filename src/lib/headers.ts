@@ -33,7 +33,7 @@ export function contentSecurityPolicy(isDev: boolean, isPreview = false): string
     `img-src 'self' data:${isPreview ? " https://vercel.live https://vercel.com blob:" : ""}`,
     `font-src 'self'${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
     `connect-src 'self' ${TURNSTILE}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
-    `frame-src ${TURNSTILE}${live}`,
+    `frame-src ${TURNSTILE} https://player.vimeo.com https://www.youtube-nocookie.com${live}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

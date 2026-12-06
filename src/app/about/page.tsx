@@ -2,6 +2,8 @@ import { ArrowLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CTABand } from "@/components/ui/CTABand";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { VideoSlot } from "@/components/sections/VideoSlot";
+import { visionVideo } from "@/content/video";
 import { Leadership } from "@/components/sections/Leadership";
 import { LineDraw, Reveal, WordReveal } from "@/components/motion";
 import { company } from "@/content/company";
@@ -74,6 +76,11 @@ export default function AboutPage() {
               </ArrowLink>
             </div>
           </div>
+          {visionVideo && (
+            <div className="mt-16">
+              <VideoSlot />
+            </div>
+          )}
         </Container>
       </section>
 

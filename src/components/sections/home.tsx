@@ -12,7 +12,9 @@ import { HeroGlobe } from "@/components/hero/HeroGlobe";
 import { LineDraw, Magnetic, Marquee, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { home } from "@/content/home";
 import { demoCta } from "@/content/site";
+import { visionVideo } from "@/content/video";
 import { ConnectDialog } from "./ConnectDialog";
+import { VideoSlot } from "./VideoSlot";
 
 /*
  * The homepage. Every string comes from src/content/home.ts, which is the
@@ -97,13 +99,18 @@ export function VisionMission() {
           {v.panels.map((panel) => (
             <StaggerItem
               key={panel.key}
-              className="grid gap-5 border-b border-border-strong py-12 last:border-b-0 lg:grid-cols-[14rem_1fr] lg:gap-16 lg:py-16"
+              className="grid gap-5 border-b border-border-strong py-12 lg:grid-cols-[14rem_1fr] lg:gap-16 lg:py-16"
             >
               <p className="label text-fg-subtle">{panel.label}</p>
               <p className="max-w-[40ch] text-h2 font-semibold tracking-[-0.02em] text-fg">{panel.text}</p>
             </StaggerItem>
           ))}
         </Stagger>
+        {visionVideo && (
+          <div className="mt-12 lg:mt-16">
+            <VideoSlot />
+          </div>
+        )}
       </Container>
     </section>
   );
