@@ -1,65 +1,54 @@
-import { sandbox } from "@/content/sandbox";
 import { cn } from "@/lib/cn";
 
 /*
- * Practical Readiness Scorecard — a drawing of the interface, not a report.
+ * A decorative hairline field for the Sandbox's skill-verification band.
  *
- * It carries no numbers, percentages or grades on purpose: segmented pips show
- * the shape of the UI without implying a measurement, and the whole panel is
- * aria-hidden behind a visible caption that says it is an illustration. If this
- * ever shows real telemetry, it needs real data and a different component.
+ * It replaces the Practical Readiness Scorecard illustration, which drew a
+ * product interface the documents do not describe: a mission line, segmented
+ * fill levels and a "verified from environment telemetry" footer, none of which
+ * is in docs/copy.md. The Sandbox is still in development, so the page shows
+ * only what the source says and draws nothing that could be read as a feature.
+ *
+ * This depicts nothing. It is a grid of brand hairlines with a few orange
+ * ticks, aria-hidden, there to give the band a surface rather than to stand in
+ * for a screenshot.
  */
-
-const SEGMENTS = 10;
-/** Fill per row. Decorative only — these are not readings. */
-const fill = [7, 5, 8, 6];
-
-export function Scorecard({ className }: { className?: string }) {
+export function HairlineField({ className }: { className?: string }) {
   return (
-    <figure className={cn("m-0", className)}>
-      <div
-        aria-hidden
-        className="overflow-hidden rounded-lg border border-border-strong bg-surface shadow-tile"
+    <div aria-hidden className={cn("pointer-events-none select-none", className)}>
+      <svg
+        viewBox="0 0 480 220"
+        preserveAspectRatio="xMidYMid slice"
+        focusable="false"
+        className="h-full w-full"
       >
-        <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <span className="size-2.5 rounded-full bg-border-strong" />
-          <span className="size-2.5 rounded-full bg-border-strong" />
-          <span className="size-2.5 rounded-full bg-border-strong" />
-          <span className="ml-2 truncate font-mono text-[0.75rem] text-fg-muted">
-            practical readiness scorecard
-          </span>
-        </div>
-
-        <div className="space-y-6 p-5 sm:p-7">
-          {/* Lower-case, untracked: this is the product’s own terminal voice, not an
-              eyebrow label. */}
-          <p className="font-mono text-[0.75rem] text-fg-subtle">mission: linux runtime hardening</p>
-          <dl className="space-y-5">
-            {sandbox.scorecard.map((measure, row) => (
-              <div key={measure} className="grid gap-2.5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
-                <dt className="font-mono text-[0.8125rem] text-fg">{measure}</dt>
-                <dd className="flex gap-2">
-                  {Array.from({ length: SEGMENTS }, (_, i) => (
-                    <span
-                      key={i}
-                      className={cn(
-                        "h-2.5 w-3 rounded-[2px] sm:w-4",
-                        i < fill[row] ? (row === 3 ? "bg-accent" : "bg-fg-muted") : "bg-border-strong",
-                      )}
-                    />
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="border-t border-border pt-5 font-mono text-[0.75rem] text-fg-subtle">
-            verified from environment telemetry
-          </p>
-        </div>
-      </div>
-      <figcaption className="mt-4 text-sm text-fg-subtle">
-        An illustration of the Practical Readiness Scorecard interface. Not real data.
-      </figcaption>
-    </figure>
+        <defs>
+          <pattern id="sb-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="var(--ae-zinc-400)" strokeOpacity="0.18" strokeWidth="1" />
+          </pattern>
+          <linearGradient id="sb-fade" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#fff" />
+            <stop offset="70%" stopColor="#8a8a8a" />
+            <stop offset="100%" stopColor="#000" />
+          </linearGradient>
+          <mask id="sb-mask">
+            <rect width="480" height="220" fill="url(#sb-fade)" />
+          </mask>
+        </defs>
+        <g mask="url(#sb-mask)">
+          <rect width="480" height="220" fill="url(#sb-grid)" />
+          {/* Three ticks at irregular spacing, deliberately not four: at four they
+              lined up one per measure above and started to read as a status
+              light beside each one. This marks nothing. */}
+          {[
+            [73, 58],
+            [206, 141],
+            [367, 99],
+          ].map(([x, y]) => (
+            <rect key={x} x={x - 3} y={y - 3} width="6" height="6" fill="var(--ae-accent)" fillOpacity="0.75" />
+          ))}
+        </g>
+      </svg>
+    </div>
   );
 }

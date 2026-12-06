@@ -3,8 +3,8 @@ import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
 import { NumberedCard } from "@/components/ui/NumberedCard";
-import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { Scorecard } from "@/components/sections/sandbox";
+import { Magnetic, Stagger, StaggerItem } from "@/components/motion";
+import { HairlineField } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
 import { sandbox } from "@/content/sandbox";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,9 +27,16 @@ export const metadata = pageMetadata({
  * in the strip directly beneath it.
  *
  * Shapes differ from the homepage and the IAAC page: a status strip, a lead
- * paragraph beside a mission list, the scorecard illustration in a split, a 2x2
- * numbered grid with the "designed for" list sharing its section, and the form
- * in an asymmetric split.
+ * paragraph beside a mission list, a full-width row of the four scorecard
+ * measures, a 2x2 numbered grid with the "designed for" list sharing its
+ * section, and the form in an asymmetric split.
+ *
+ * Trimmed on the Stage 3.5 job, because the platform is still in development:
+ * the Practical Readiness Scorecard illustration is gone. It drew a mission
+ * line, segmented fill levels and a "verified from environment telemetry"
+ * footer, none of which the source describes, and a drawing of an interface
+ * reads as a feature list however it is captioned. The four measures it was
+ * built around are the profile's and stay, as words.
  */
 export default function CyberSandboxPage() {
   return (
@@ -93,33 +100,33 @@ export default function CyberSandboxPage() {
         </Container>
       </section>
 
-      {/* ---------------- 02 Scorecard (dark) ---------------- */}
-      <section id="scorecard" aria-labelledby="scorecard-title" className="py-section">
+      {/* ---------------- 02 Skill verification (dark) ---------------- */}
+      <section id="scorecard" aria-labelledby="scorecard-title" className="relative overflow-hidden py-section">
+        {/* Decorative only. The scorecard illustration that used to sit here
+            drew an interface the documents do not describe. */}
+        <HairlineField className="absolute inset-x-0 bottom-0 -z-10 h-56" />
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
-            <div>
-              <Eyebrow number="02" className="mb-5">
-                Skill verification
-              </Eyebrow>
-              <h2 id="scorecard-title" className="max-w-[18ch] text-h2 text-fg">
-                Practical Readiness Scorecard
-              </h2>
-              <p className="mt-7 max-w-measure text-lead text-fg-muted">
-                Each mission is assessed from what actually changed in the environment.
-              </p>
-              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
-                {sandbox.scorecard.map((s) => (
-                  <li key={s} className="flex items-center gap-2.5 text-body text-fg-muted">
-                    <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Reveal>
-              <Scorecard />
-            </Reveal>
+          <div className="max-w-3xl">
+            <Eyebrow number="02" className="mb-5">
+              Skill verification
+            </Eyebrow>
+            <h2 id="scorecard-title" className="text-h2 text-fg">
+              Practical Readiness Scorecard
+            </h2>
           </div>
+          {/* The four measures the profile names, and nothing beyond them. */}
+          <Stagger as="ul" className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {sandbox.scorecard.map((measure, i) => (
+              <StaggerItem as="li" key={measure}>
+                <div className="border-t border-border-strong pt-5">
+                  <span aria-hidden className="font-mono text-[0.8125rem] tabular-nums text-accent">
+                    0{i + 1}
+                  </span>
+                  <p className="mt-3 text-h3 text-fg">{measure}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </Container>
       </section>
 
