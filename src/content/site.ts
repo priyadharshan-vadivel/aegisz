@@ -18,9 +18,9 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 /*
- * The profile's sitemap. /services, /partnerships and /about are built in later
- * stages, so they 404 on the branch preview until then. The logo is the link
- * home, so "Home" is not a nav item.
+ * The profile's sitemap. /partnerships and /about are built in later stages, so
+ * they 404 on the branch preview until then. The logo is the link home, so
+ * "Home" is not a nav item.
  */
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/services" },
@@ -35,8 +35,12 @@ export const bookingUrl = eventUrl(walkthrough);
 
 export const demoCta: NavItem = { label: "Book a demo", href: bookingUrl };
 
+/* The footer carries the three service pages; the header keeps one Services link. */
 export const footerNav: NavItem[] = [
   { label: "Services", href: "/services" },
+  { label: "Assessment & advisory", href: "/services/assessment-advisory" },
+  { label: "Enterprise solutions", href: "/services/enterprise-solutions" },
+  { label: "Security engineering", href: "/services/security-engineering" },
   { label: "Products", href: "/products" },
   { label: "IAAC", href: "/products/iaac" },
   { label: "Cyber Sandbox", href: "/products/cyber-sandbox" },
