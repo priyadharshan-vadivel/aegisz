@@ -1,4 +1,4 @@
-﻿import { Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -7,14 +7,14 @@ export const metadata = pageMetadata({
   title: "Responsible disclosure",
   description:
     "How to report a security vulnerability in AegisZ products or websites: scope, rules, our response times, coordinated disclosure and safe harbor.",
-  path: "/trust",
+  path: "/security",
 });
 
 // Draft, pending legal review.
 // Bump POLICY_VERSION and LAST_UPDATED whenever the text changes, and keep
 // public/.well-known/security.txt in step (Expires must stay under a year away).
 const POLICY_VERSION = "1.0";
-const LAST_UPDATED = "29 October 2026";
+const LAST_UPDATED = "6 December 2026";
 
 /** Researchers credited for reports. Add { name, href?, note } entries as reports are resolved. */
 const acknowledgements: { name: string; href?: string; note?: string }[] = [];
@@ -140,18 +140,23 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
   },
 ];
 
-export default function TrustPage() {
+export default function SecurityPage() {
   return (
-    <Section labelledBy="trust-title" className="pt-14 sm:pt-20">
+    <Section labelledBy="security-title" className="pt-14 sm:pt-20">
       <SectionHeading
-        id="trust-title"
+        id="security-title"
         as="h1"
-        eyebrow="Trust"
+        eyebrow="Security"
         title="Responsible disclosure"
         body={
           <p>
             We build security products, and we welcome good-faith reports about our own security. If you think you&apos;ve
-            found a vulnerability in an AegisZ product or website, please tell us.
+            found a vulnerability in an AegisZ product or website, please tell us at {site.securityEmail}. The same contact is
+            published in machine-readable form at{" "}
+            <a href="/.well-known/security.txt" className="text-fg underline underline-offset-4">
+              /.well-known/security.txt
+            </a>
+            .
           </p>
         }
       />
@@ -169,8 +174,8 @@ export default function TrustPage() {
 
       <div className="mt-16 max-w-measure space-y-12">
         {sections.map((s, i) => (
-          <section key={s.id} id={s.id} aria-labelledby={`trust-${s.id}`}>
-            <h2 id={`trust-${s.id}`} className="flex gap-3 text-h3 text-fg">
+          <section key={s.id} id={s.id} aria-labelledby={`security-${s.id}`}>
+            <h2 id={`security-${s.id}`} className="flex gap-3 text-h3 text-fg">
               <span aria-hidden className="font-mono text-fg-subtle tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -180,8 +185,8 @@ export default function TrustPage() {
           </section>
         ))}
 
-        <section id="acknowledgements" aria-labelledby="trust-acknowledgements">
-          <h2 id="trust-acknowledgements" className="flex gap-3 text-h3 text-fg">
+        <section id="acknowledgements" aria-labelledby="security-acknowledgements">
+          <h2 id="security-acknowledgements" className="flex gap-3 text-h3 text-fg">
             <span aria-hidden className="font-mono text-fg-subtle tabular-nums">
               {String(sections.length + 1).padStart(2, "0")}
             </span>
@@ -212,7 +217,7 @@ export default function TrustPage() {
         </section>
 
         <p className="text-sm text-fg-subtle">
-          Policy version {POLICY_VERSION} · Last updated {LAST_UPDATED} · Machine-readable contact:{" "}
+          Policy version {POLICY_VERSION} · Effective and last updated {LAST_UPDATED} · Machine-readable contact:{" "}
           <a href="/.well-known/security.txt" className="underline underline-offset-4">
             security.txt
           </a>

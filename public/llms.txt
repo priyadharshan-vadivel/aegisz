@@ -29,4 +29,4 @@ AegisZ is an Indian cybersecurity technology and solutions company focused on pr
 - [Partnerships](https://aegisz.in/partnerships)
 - [About](https://aegisz.in/about)
 - [Contact](https://aegisz.in/contact)
-- [Trust](https://aegisz.in/trust)
+- [Responsible disclosure](https://aegisz.in/security)

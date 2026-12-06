@@ -87,7 +87,7 @@ export default function ContactPage() {
                     {site.securityEmail}
                   </a>{" "}
                   instead of using this form, and see our{" "}
-                  <Link href="/trust" className="text-fg underline underline-offset-4">
+                  <Link href="/security" className="text-fg underline underline-offset-4">
                     responsible disclosure policy
                   </Link>
                   .

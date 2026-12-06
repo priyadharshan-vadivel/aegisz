@@ -13,9 +13,11 @@ const routes: { path: string; priority: number }[] = [
   { path: "/partnerships", priority: 0.7 },
   { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
-  { path: "/trust", priority: 0.4 },
+  { path: "/security", priority: 0.4 },
   { path: "/privacy", priority: 0.2 },
   { path: "/terms", priority: 0.2 },
+  { path: "/cookies", priority: 0.2 },
+  { path: "/accessibility", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

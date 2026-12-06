@@ -76,7 +76,7 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 8. Tagline: **"Defend What Matters."** (with "Defend What Matters." in orange on dark).
 
 ## Sitemap
-`/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/about` · `/contact` · keep `/trust`, `/privacy`, `/terms`.
+`/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/about` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
 301 redirect `/design-services` → `/services/security-engineering` (in `next.config.ts` redirects, or `vercel.json`). `/insights` is out of scope for this phase.
 
 ## Copy rules (must follow)

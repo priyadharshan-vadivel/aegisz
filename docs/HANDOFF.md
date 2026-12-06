@@ -1,5 +1,28 @@
 # HANDOFF — AegisZ website rebuild
 
+## Pre-launch fixes (read this first; it overrides older notes below)
+
+**NEEDS LEGAL REVIEW before launch:** `/privacy`, `/terms`, `/cookies`, `/security` and `/accessibility` are drafts written from what the code does. Have a lawyer read all five before the site goes live.
+
+**Facts the owner must supply** (none are invented; the pages avoid or soften each):
+- Registered entity name and registered address (pages say only "AegisZ").
+- Grievance officer / data contact name and contact details, if the DPDP Rules require one published (pages give contact@aegisz.in only).
+- Data retention period (Privacy says "as long as we need it, then delete; sooner on request", no number).
+- Where the Neon database and Vercel project are hosted (Privacy says providers "may" process outside India).
+- Court jurisdiction for the Terms (Terms say "laws of India" only).
+- Whether an accessibility audit has been done (the statement claims none).
+- The `/security` page keeps its existing commitments (3 business days, 90 days, safe harbor); legal should confirm them.
+
+**Done this job**
+- **Nav bug.** Not reproducible: the production build (and the pushed commit 7f6cd71) opened Services and Products with no console or CSP errors at 375 and 1440, with touch, and with JS off. Note the preview was still serving 7f6cd71, which has no CSP at all, so CSP was not the cause there. Hardened anyway: top-level nav and mobile menu are plain `<a>` full page loads (no client-router/RSC dependency), the mobile menu has a `<noscript>` link list, and previews allow the Vercel toolbar host in the CSP only (`VERCEL_ENV=preview`). `scripts/links.test.ts` fails if any header/footer link is not a direct 200, or if a policy page is missing from the sitemap/footer. If the CEO still sees it, get the browser, device and exact URL.
+- Hero CTA is "Connect with us" (`ConnectDialog.tsx`, native `<dialog>`, falls back to `/contact` without JS). Options live in `src/content/connect.ts`; the one new allow-listed interest is `iaac-demo` (`src/lib/forms.ts`).
+- Vision now comes before Mission on Home, About and `docs/copy.md`.
+- Leadership is four people (`company.leadership`). **The Directors' photos do not exist** on `main`, `old-static-site` or the live site, so Satyajith Palliyil and Vadivel S show monogram plates (SP, VS). Supply originals, drop them in `public/team/` as WebP and set `photo` in `company.ts`.
+- `/trust` became `/security` (301 from the old path); `security.txt` and `securityEmail` now use contact@aegisz.in.
+
+**Trap:** this folder is on OneDrive, which locks `node_modules`. Work was done in a clone at `C:egisz-work` and pushed to `redesign-2026`; run `git pull` in the OneDrive folder to catch up. Do not `git worktree remove` a tree whose `node_modules` is a junction: it deletes the target's contents.
+
+
 ## Stage 5c (done, pushed) — read first
 - **/about and /partnerships are built** (profile-verbatim; partner logos WebP; sitemap entries added; nav/footer already had them). `company.overview` now holds only the profile's three sentences; the two unsupported lines were removed. Contact dropdown labels are the exact offering names (email tags unchanged).
 - **AI-look rework** (ruled rows, no numerals/pills/icons/bordered cards): /products, /products/iaac, /products/cyber-sandbox, /contact. /services and its 3 sub-pages were already editorial from Stage 4, so left as is. Real step numbers (IAAC how-it-works) kept.

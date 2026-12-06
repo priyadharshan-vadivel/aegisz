@@ -11,8 +11,8 @@ export const site = {
   email: "contact@aegisz.in",
   phone: "+91 90808 83442",
   phoneHref: "tel:+919080883442",
-  // Vulnerability reports (/trust and public/.well-known/security.txt). Keep both in step.
-  securityEmail: "security@aegisz.in",
+  // Vulnerability reports (/security and public/.well-known/security.txt). Keep both in step.
+  securityEmail: "contact@aegisz.in",
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -50,9 +50,11 @@ export const footerNav: NavItem[] = [
 ];
 
 export const legalNav: NavItem[] = [
-  { label: "Trust", href: "/trust" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
+  { label: "Cookie Notice", href: "/cookies" },
+  { label: "Responsible Disclosure", href: "/security" },
+  { label: "Accessibility", href: "/accessibility" },
 ];
 
 // Company LinkedIn page. Footer shows the link only once this is set.

@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       // The "Who we serve" tiles were removed on the Home stage, so this used to
       // land on a dead anchor. It goes to the homepage instead.
       { source: "/industries", destination: "/", permanent: true },
+      { source: "/trust", destination: "/security", statusCode: 301 },
       { source: "/company", destination: "/#about", permanent: true },
       // /design-services became offering 03's page on the Services stage.
       // statusCode, not permanent: `permanent: true` emits 308, and CLAUDE.md's
