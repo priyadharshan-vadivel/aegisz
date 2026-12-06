@@ -6,67 +6,52 @@ import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { NumberedCard } from "@/components/ui/NumberedCard";
 import { ProcessSteps } from "@/components/ui/ProcessSteps";
-import { SectionNumber } from "@/components/ui/SectionNumber";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { CTABand } from "@/components/ui/CTABand";
 import { IntentPaths } from "@/components/hero/IntentPaths";
-import {
-  LineDraw,
-  Magnetic,
-  Marquee,
-  ParallaxLayer,
-  Reveal,
-  ScrollProgress,
-  Stagger,
-  StaggerItem,
-} from "@/components/motion";
+import { HeroGlobe } from "@/components/hero/HeroGlobe";
+import { LineDraw, Magnetic, Marquee, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { LinkedInIcon } from "@/components/brand/LinkedInIcon";
 import { home } from "@/content/home";
 import { company } from "@/content/company";
 import { demoCta } from "@/content/site";
 
 /*
- * The homepage, rebuilt against the AegisZ Company Profile 2026. Every string
- * comes from src/content/home.ts, which is the profile's own wording.
+ * The homepage. Every string comes from src/content/home.ts, which is the
+ * profile's own wording. No decorative numerals anywhere: numbers appear only
+ * where order is real (the IAAC steps).
  *
- * Sections alternate black and white, as the profile's pages do, and no two use
- * the same shape: hero, a two-panel statement, an asymmetric split, 2x2
- * numbered cards, a terminal split plus a process row, a full-bleed band, a
- * two-column numbered list, a portrait row, then the closing band.
+ * Surfaces: two white sections only (Why AegisZ, Principles), flat, with black
+ * text. Everything else is matte black or the raised ink surface. No two
+ * sections share a shape: hero with globe, a statement, an asymmetric split,
+ * ruled spec-sheet rows, a terminal split, a full-bleed band, two-column rows,
+ * a portrait row, then the closing band.
  */
 
-/* ---------------- 01 Hero (dark) ---------------- */
+/* ---------------- Hero (dark) ---------------- */
 
 /**
- * One headline, one line, one button — no badges or micro-labels. The word rise
- * is CSS, not framer-motion, so the LCP headline paints before hydration. The
- * background is <IntentPaths>, drawn in code; there is no hero image.
+ * One headline, one line, one button. The word rise is CSS, not framer-motion,
+ * so the LCP headline paints before hydration. The globe is a canvas in an
+ * absolutely positioned, fixed-aspect box: it is never the LCP element and
+ * cannot shift layout. It sits right on desktop and behind the text, dimmed, on
+ * a phone.
  */
 export function Hero() {
   const words = home.hero.title.split(" ");
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Drawn in code, not an image: the box is absolute and aria-hidden, so it
-          is never the LCP element and cannot shift layout. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        {/* Pointer parallax, desktop only; ParallaxLayer is inert on a phone
-            and under reduced motion. The layer is oversized so the shift can
-            never uncover an edge. */}
-        <ParallaxLayer depth={16} className="absolute -inset-8">
-          <IntentPaths />
-        </ParallaxLayer>
+        <div className="absolute -right-[28%] bottom-[-8%] w-[118vw] opacity-35 sm:-right-[12%] sm:bottom-auto sm:top-1/2 sm:w-[min(62vw,820px)] sm:-translate-y-1/2 sm:opacity-100 lg:-right-[4%]">
+          <HeroGlobe className="w-full" />
+        </div>
       </div>
       <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
-        <div className="max-w-5xl">
+        <div className="max-w-3xl">
           <h1 id="hero-title" aria-label={home.hero.title} className="text-display text-fg">
-            {/*
-              The space goes BETWEEN the spans, not inside them. Each word is an
-              inline-block, so a non-breaking space inside it left the headline
-              with no wrap opportunity at all and the last word ran past the
-              viewport — which overflow-x: clip then cut off.
-            */}
+            {/* The space goes BETWEEN the spans: an inline-block word with a
+                non-breaking space inside left no wrap opportunity at all. */}
             {words.map((w, i) => (
               <Fragment key={i}>
                 {i > 0 && " "}
@@ -92,15 +77,12 @@ export function Hero() {
   );
 }
 
-/* ---------------- 02 Vision and Mission (dark, raised) ---------------- */
+/* ---------------- Vision and Mission (dark, raised) ---------------- */
 
 /**
- * One statement in two panels, not two cards: a single hairline divides them
- * and each panel carries its own ghost numeral and ◆ label. It sits on the
- * raised surface so it reads as a continuation of the hero rather than a new
- * page, and the white Why AegisZ section below restarts the alternation.
- *
- * Both texts are the profile's, verbatim. Never reword them here.
+ * Large type, two rows divided by hairlines, the label in a narrow left column.
+ * A statement, not two cards. Both texts are the profile's, verbatim: never
+ * reword them here.
  */
 export function VisionMission() {
   const v = home.visionMission;
@@ -111,37 +93,19 @@ export function VisionMission() {
       className="border-y border-border bg-surface py-section"
     >
       <Container>
-        <Eyebrow number="01" className="mb-5">
-          {v.eyebrow}
-        </Eyebrow>
+        <Eyebrow className="mb-5">{v.eyebrow}</Eyebrow>
         <h2 id="vision-mission-title" className="sr-only">
           Vision and mission
         </h2>
-
         <LineDraw className="mt-8 border-border-strong" />
-
-        <Stagger className="grid lg:grid-cols-2" delay={0.1}>
-          {v.panels.map((panel, i) => (
+        <Stagger delay={0.1}>
+          {v.panels.map((panel) => (
             <StaggerItem
               key={panel.key}
-              className={
-                // One hairline between the panels: a left rule on the second
-                // from lg, a top rule on the stacked phone layout.
-                i === 0
-                  ? "relative pt-10 pb-12 lg:pr-16 lg:pb-0"
-                  : "relative border-t border-border-strong pt-10 pb-0 lg:border-t-0 lg:border-l lg:pt-10 lg:pl-16"
-              }
+              className="grid gap-5 border-b border-border-strong py-12 last:border-b-0 lg:grid-cols-[14rem_1fr] lg:gap-16 lg:py-16"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -top-2 right-0 hidden font-extrabold leading-none tracking-[-0.04em] text-surface-2 select-none lg:block lg:text-[clamp(4rem,8vw,7rem)]"
-              >
-                {panel.numeral}
-              </span>
-              <p className="label text-accent">{panel.label}</p>
-              <p className="mt-6 max-w-[34ch] text-h3 font-semibold tracking-[-0.01em] text-fg">
-                {panel.text}
-              </p>
+              <p className="label text-fg-subtle">{panel.label}</p>
+              <p className="max-w-[40ch] text-h2 font-semibold tracking-[-0.02em] text-fg">{panel.text}</p>
             </StaggerItem>
           ))}
         </Stagger>
@@ -150,26 +114,17 @@ export function VisionMission() {
   );
 }
 
-/* ---------------- 03 Why AegisZ + three pillars (white) ---------------- */
+/* ---------------- Why AegisZ + three pillars (white) ---------------- */
 
-/**
- * Why AegisZ. Asymmetric split: the profile's overview line holds the left
- * column and leads straight into the three pillars, which run down the right as
- * a hairline-ruled list. Deliberately not a three-card grid — the offerings
- * below are the page's only card grid.
- */
+/** Asymmetric split: the overview left, the three pillars as a ruled list right. */
 export function Overview() {
   const o = home.overview;
   return (
     <section id="overview" aria-labelledby="overview-title" className="bg-white py-section">
-      {/* No ghost numeral here: this section's right half is the pillar list, so
-          the numeral had nowhere to sit but on top of the copy — and it
-          double-numbered against the pillars' own 01. The numeral is kept for
-          the sections whose heading row is otherwise empty. */}
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-24">
           <div>
-            <Eyebrow number="02" tone="light" className="mb-5">
+            <Eyebrow tone="light" className="mb-5">
               {o.eyebrow}
             </Eyebrow>
             <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
@@ -182,15 +137,10 @@ export function Overview() {
             <h3 className="text-sm font-medium text-zinc-500">{o.pillarsLabel}</h3>
             <Stagger as="ul" className="mt-6">
               {o.pillars.map((p) => (
-                <StaggerItem as="li" key={p.number}>
-                  <div className="grid gap-x-6 gap-y-2 border-t border-zinc-200 py-7 sm:grid-cols-[auto_1fr]">
-                    <p aria-hidden className="font-mono text-[1.75rem] leading-none font-bold tabular-nums text-accent">
-                      {p.number}
-                    </p>
-                    <div>
-                      <h4 className="text-h3 text-ink">{p.title}</h4>
-                      <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
-                    </div>
+                <StaggerItem as="li" key={p.title}>
+                  <div className="border-t border-zinc-200 py-7">
+                    <h4 className="text-h3 text-ink">{p.title}</h4>
+                    <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -202,41 +152,34 @@ export function Overview() {
   );
 }
 
-/* ---------------- 04 Four core offerings (dark) ---------------- */
+/* ---------------- Four core offerings (dark) ---------------- */
 
-/** The whole card is the link, so the target is the full tile, not just the title. */
+/**
+ * Spec-sheet rows, full width: title, description, arrow. Each whole row is the
+ * link, so the target is the full row. No cards, no boxes.
+ */
 export function Offerings() {
   const o = home.offerings;
   return (
     <Section id="offerings" labelledBy="offerings-title">
-      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} number="03" title={o.title} />
-      <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
+      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} title={o.title} />
+      <Stagger as="ul" className="mt-14 border-b border-border-strong">
         {o.items.map((item) => (
-          <StaggerItem as="li" key={item.number} className="h-full">
+          <StaggerItem as="li" key={item.title}>
             <Link
               href={item.href}
-              className="group block h-full rounded-sm focus-visible:outline-offset-4"
+              className="group grid items-start gap-3 border-t border-border-strong py-8 transition-colors hover:border-accent focus-visible:outline-offset-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] md:gap-12"
             >
-              <NumberedCard
-                number={item.number}
-                title={item.title}
-                titleAs="h3"
-                body={
-                  <>
-                    {item.body}
-                    <span className="mt-4 flex items-center gap-1.5 font-medium text-fg">
-                      Read more
-                      <ArrowUpRight
-                        aria-hidden
-                        strokeWidth={2}
-                        className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </span>
-                  </>
-                }
-                interactive
-                className="h-full border-border-strong"
-              />
+              <h3 className="text-h3 text-fg">{item.title}</h3>
+              <p className="max-w-measure text-body text-fg-muted">{item.body}</p>
+              <span className="flex items-center gap-1.5 font-medium text-fg">
+                Read more
+                <ArrowUpRight
+                  aria-hidden
+                  strokeWidth={2}
+                  className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                />
+              </span>
             </Link>
           </StaggerItem>
         ))}
@@ -245,33 +188,31 @@ export function Offerings() {
   );
 }
 
-/* ---------------- 05 IAAC (white) ---------------- */
+/* ---------------- IAAC (dark, with the intent paths) ---------------- */
 
 /**
- * Split: the terminal card on the left, the heading and link on the right, then
- * the profile's three-step row full width beneath. The card draws itself black
- * on this white section, which is how the profile uses it.
+ * Split: heading and link left, the terminal card right, then the profile's
+ * three-step row beneath. The intent-path diagram lives here, behind the
+ * section, and on /products/iaac: it is IAAC's picture, not the company's.
  */
 export function IaacSection() {
   const c = home.iaac;
   return (
-    <section id="iaac" aria-labelledby="iaac-title" className="bg-white py-section">
-      {/* No ghost numeral: the terminal card fills the right half. */}
+    <section id="iaac" aria-labelledby="iaac-title" className="relative isolate overflow-hidden border-t border-border bg-bg py-section">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-40">
+        <IntentPaths />
+      </div>
       <Container>
-        {/* Heading first in the DOM: with the card first, a 375px screen opened
-            the section on an unexplained terminal. Desktop order is unchanged. */}
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
           <div>
-            <Eyebrow number="04" tone="light" className="mb-5">
-              {c.eyebrow}
-            </Eyebrow>
-            <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-ink">
+            <Eyebrow className="mb-5">{c.eyebrow}</Eyebrow>
+            <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-fg">
               {c.title}
             </h2>
-            <p className="mt-7 max-w-measure text-lead text-zinc-500">{c.body}</p>
+            <p className="mt-7 max-w-measure text-lead text-fg-muted">{c.body}</p>
             <Link
               href={c.href}
-              className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text underline-offset-4 hover:underline"
+              className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
             >
               {c.link}
               <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
@@ -282,10 +223,9 @@ export function IaacSection() {
           </Reveal>
         </div>
 
-        <div className="mt-20 border-t border-zinc-200 pt-14">
-          <h3 className="text-sm font-medium text-zinc-500">{c.stepsLabel}</h3>
+        <div className="mt-20 border-t border-border-strong pt-14">
+          <h3 className="text-sm font-medium text-fg-subtle">{c.stepsLabel}</h3>
           <ProcessSteps
-            tone="light"
             className="mt-8"
             steps={c.steps.map((s, i) => ({
               number: `0${i + 1}`,
@@ -299,7 +239,7 @@ export function IaacSection() {
   );
 }
 
-/* ---------------- 06 Cyber Sandbox teaser (dark) ---------------- */
+/* ---------------- Cyber Sandbox teaser (dark) ---------------- */
 
 /**
  * A full-bleed band, not a card: the Sandbox is one thing, mentioned once. The
@@ -349,52 +289,38 @@ export function SandboxTeaser() {
   );
 }
 
-/* ---------------- 07 Five core principles (white) ---------------- */
+/* ---------------- Five core principles (white) ---------------- */
 
-/**
- * A numbered list that flows into two columns from md up, so 01–05 read as one
- * sequence rather than an odd row of four plus one.
- */
+/** Spec-sheet rows: the principle left, its line right, a hairline between. */
 export function Principles() {
   const p = home.principles;
   return (
     <section id="principles" aria-labelledby="principles-title" className="bg-white py-section">
-      <Container className="relative">
-        <SectionNumber tone="light">05</SectionNumber>
-        <div className="relative max-w-4xl">
-          <Eyebrow number="05" tone="light" className="mb-5">
+      <Container>
+        <div className="max-w-4xl">
+          <Eyebrow tone="light" className="mb-5">
             {p.eyebrow}
           </Eyebrow>
           <h2 id="principles-title" className="text-h2 text-ink">
             {p.title}
           </h2>
         </div>
-        {/* The rail fills as the five principles pass: one progress cue for the
-            sequence, so no number has to be animated. Decorative, md and up —
-            the single-column phone layout has no margin to hang it in. */}
-        <ScrollProgress className="mt-16 md:pl-10" railClassName="hidden md:block">
-          <Stagger as="ol" className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+        <Stagger as="ul" className="mt-14 border-b border-zinc-200">
           {p.items.map((item) => (
-            <StaggerItem as="li" key={item.number}>
-              <div className="flex gap-5 border-t border-zinc-200 pt-6">
-                <p aria-hidden className="font-mono text-[1.5rem] leading-none font-bold tabular-nums text-accent">
-                  {item.number}
-                </p>
-                <div>
-                  <h3 className="text-h3 text-ink">{item.title}</h3>
-                  <p className="mt-3 max-w-measure text-body text-zinc-500">{item.body}</p>
-                </div>
+            <StaggerItem as="li" key={item.title}>
+              <div className="grid gap-3 border-t border-zinc-200 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-16">
+                <h3 className="text-h3 text-ink">{item.title}</h3>
+                <p className="max-w-measure text-body text-zinc-500">{item.body}</p>
               </div>
             </StaggerItem>
           ))}
-          </Stagger>
-        </ScrollProgress>
+        </Stagger>
       </Container>
     </section>
   );
 }
 
-/* ---------------- 08 Leadership (dark) ---------------- */
+/* ---------------- Leadership (dark) ---------------- */
 
 /**
  * Two leaders, so two wide rows rather than a four-up strip — at this count a
@@ -410,7 +336,7 @@ export function Leadership() {
   const l = home.leadership;
   return (
     <Section id="leadership" labelledBy="leadership-title">
-      <SectionHeading id="leadership-title" eyebrow={l.eyebrow} number="06" title={l.title} />
+      <SectionHeading id="leadership-title" eyebrow={l.eyebrow} title={l.title} />
       <Stagger as="ul" className="mt-16 grid gap-x-16 gap-y-14 md:grid-cols-2">
         {company.leadership.map((person) => (
           <StaggerItem as="li" key={person.name}>
@@ -454,12 +380,11 @@ export function Leadership() {
   );
 }
 
-/* ---------------- 09 Closing band (white) ---------------- */
+/* ---------------- Closing band (dark) ---------------- */
 
 export function HomeCta() {
   return (
     <CTABand
-      tone="light"
       title={home.closing.title}
       body={home.closing.body}
       cta={{ href: demoCta.href, label: "Book a demo" }}
