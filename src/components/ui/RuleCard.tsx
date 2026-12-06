@@ -1,9 +1,7 @@
 import { cn } from "@/lib/cn";
 import type { Tone } from "./tone";
 
-type NumberedCardProps = {
-  /** "01" … "04". Decorative: the title carries the meaning. */
-  number: string;
+type RuleCardProps = {
   title: string;
   body?: React.ReactNode;
   tone?: Tone;
@@ -20,14 +18,13 @@ type NumberedCardProps = {
 };
 
 /**
- * The profile's numbered card: a hairline rule across the top, a big orange
- * numeral, a bold title and one short grey line. No box, no shadow.
+ * A hairline rule across the top, a bold title and one short grey line. No box,
+ * no shadow, no numeral: numbers only appear where order is real.
  *
  * The numeral keeps --ae-accent on white: at this size it is a graphic, and
  * WCAG treats bold text this large as large text (3:1), which it clears.
  */
-export function NumberedCard({
-  number,
+export function RuleCard({
   title,
   body,
   tone = "dark",
@@ -35,7 +32,7 @@ export function NumberedCard({
   titleAs: Title = "h3",
   interactive = false,
   className,
-}: NumberedCardProps) {
+}: RuleCardProps) {
   return (
     <Tag
       className={cn(
@@ -50,10 +47,7 @@ export function NumberedCard({
         className,
       )}
     >
-      <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
-        {number}
-      </p>
-      <Title className={cn("mt-5 text-h3", tone === "dark" ? "text-fg" : "text-ink")}>{title}</Title>
+      <Title className={cn("text-h3", tone === "dark" ? "text-fg" : "text-ink")}>{title}</Title>
       {body && (
         <p className={cn("mt-3 max-w-measure text-body", tone === "dark" ? "text-fg-muted" : "text-zinc-500")}>{body}</p>
       )}

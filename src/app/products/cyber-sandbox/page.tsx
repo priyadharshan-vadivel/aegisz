@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
-import { NumberedCard } from "@/components/ui/NumberedCard";
+import { RuleCard } from "@/components/ui/RuleCard";
 import { Magnetic, Stagger, StaggerItem } from "@/components/motion";
 import { HairlineField } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
@@ -73,7 +73,7 @@ export default function CyberSandboxPage() {
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
             <div>
-              <Eyebrow number="01" tone="light" className="mb-5">
+              <Eyebrow tone="light" className="mb-5">
                 What it is
               </Eyebrow>
               <h2 id="sandbox-overview-title" className="max-w-[22ch] text-h2 text-ink">
@@ -107,7 +107,7 @@ export default function CyberSandboxPage() {
         <HairlineField className="absolute inset-x-0 bottom-0 -z-10 h-56" />
         <Container>
           <div className="max-w-3xl">
-            <Eyebrow number="02" className="mb-5">
+            <Eyebrow className="mb-5">
               Skill verification
             </Eyebrow>
             <h2 id="scorecard-title" className="text-h2 text-fg">
@@ -134,7 +134,7 @@ export default function CyberSandboxPage() {
       <section id="capabilities" aria-labelledby="sandbox-cap-title" className="bg-white py-section">
         <Container className="relative">
           <div className="max-w-3xl">
-            <Eyebrow number="03" tone="light" className="mb-5">
+            <Eyebrow tone="light" className="mb-5">
               Capabilities
             </Eyebrow>
             <h2 id="sandbox-cap-title" className="text-h2 text-ink">
@@ -144,8 +144,7 @@ export default function CyberSandboxPage() {
           <Stagger as="ul" className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
             {sandbox.capabilities.map((c) => (
               <StaggerItem as="li" key={c.number}>
-                <NumberedCard
-                  number={c.number}
+                <RuleCard
                   title={c.title}
                   body={c.body}
                   tone="light"
@@ -179,7 +178,7 @@ export default function CyberSandboxPage() {
           {/* Built by hand, not with SectionHeading: this is a two-column section, and the
               ghost numeral would land on the form in the right-hand column. */}
           <div>
-            <Eyebrow number="04" className="mb-5">
+            <Eyebrow className="mb-5">
               Early access
             </Eyebrow>
             <h2 id="early-access-title" className="max-w-[18ch] text-h2 text-fg">

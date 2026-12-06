@@ -55,7 +55,6 @@ export default function SecurityEngineeringPage() {
           <SectionHeading
             id="se-what-title"
             eyebrow="What we do"
-            number="01"
             surface="light"
             title="Security products engineered to your requirement"
             body={<p>{designServices.summary}</p>}
@@ -64,7 +63,7 @@ export default function SecurityEngineeringPage() {
       </section>
 
       <Section labelledBy="se-who-title">
-        <SectionHeading id="se-who-title" eyebrow="Who it is for" number="02" title="Where a custom build fits" />
+        <SectionHeading id="se-who-title" eyebrow="Who it is for" title="Where a custom build fits" />
         <Stagger className="mt-16">
           <Bento as="ul">
             {designServices.engagements.map((e, i) => (
@@ -83,7 +82,6 @@ export default function SecurityEngineeringPage() {
           <SectionHeading
             id="se-path-title"
             eyebrow="Engagement path"
-            number="03"
             surface="light"
             title="Four steps, from requirement to support"
           />

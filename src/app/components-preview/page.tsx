@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { NumberedCard } from "@/components/ui/NumberedCard";
+import { RuleCard } from "@/components/ui/RuleCard";
 import { VerdictPill } from "@/components/ui/VerdictPill";
 import { ProcessSteps, type ProcessStep } from "@/components/ui/ProcessSteps";
 import { CTABand } from "@/components/ui/CTABand";
@@ -60,7 +60,7 @@ function ComponentSet({ tone, idPrefix }: { tone: Tone; idPrefix: string }) {
       <Specimen name="Eyebrow" tone={tone}>
         <div className="space-y-4">
           <Eyebrow tone={tone}>Company overview</Eyebrow>
-          <Eyebrow tone={tone} number="01">
+          <Eyebrow tone={tone}>
             Company overview
           </Eyebrow>
         </div>
@@ -70,17 +70,16 @@ function ComponentSet({ tone, idPrefix }: { tone: Tone; idPrefix: string }) {
         <SectionHeading
           id={`${idPrefix}-heading`}
           surface={tone}
-          number="02"
           eyebrow="What we do"
           title="Defend what matters."
           body="Cybersecurity technology, product engineering and enterprise security solutions. Built in India."
         />
       </Specimen>
 
-      <Specimen name="NumberedCard" tone={tone}>
+      <Specimen name="RuleCard" tone={tone}>
         <ul className="grid gap-10 sm:grid-cols-3">
           {pillars.map((p) => (
-            <NumberedCard key={p.number} as="li" tone={tone} number={p.number} title={p.title} body={p.body} />
+            <RuleCard key={p.number} as="li" tone={tone} title={p.title} body={p.body} />
           ))}
         </ul>
       </Specimen>

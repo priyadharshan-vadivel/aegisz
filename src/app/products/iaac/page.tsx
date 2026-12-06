@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
-import { NumberedCard } from "@/components/ui/NumberedCard";
+import { RuleCard } from "@/components/ui/RuleCard";
 import { CTABand } from "@/components/ui/CTABand";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
@@ -62,7 +62,7 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-24">
             <div>
-              <Eyebrow number="01" tone="light" className="mb-5">
+              <Eyebrow tone="light" className="mb-5">
                 The problem
               </Eyebrow>
               <h2 id="problem-title" className="max-w-[20ch] text-h2 text-ink">
@@ -88,7 +88,7 @@ export default function IaacPage() {
         className="border-y border-border bg-surface py-section"
       >
         <Container>
-          <Eyebrow number="02" className="mb-6">
+          <Eyebrow className="mb-6">
             The question it answers
           </Eyebrow>
           <h2 id="intent-title" className="max-w-[18ch] text-statement text-fg">
@@ -111,7 +111,7 @@ export default function IaacPage() {
       <section id="how-it-works" aria-labelledby="how-title" className="bg-white py-section">
         <Container className="relative">
           <div className="max-w-3xl">
-            <Eyebrow number="03" tone="light" className="mb-5">
+            <Eyebrow tone="light" className="mb-5">
               How it works
             </Eyebrow>
             <h2 id="how-title" className="text-h2 text-ink">
@@ -142,11 +142,11 @@ export default function IaacPage() {
 
       {/* ---------------- 04 What IAAC does (dark) ---------------- */}
       <Section id="capabilities" labelledBy="does-title">
-        <SectionHeading id="does-title" eyebrow="What IAAC does" number="04" title="Six things it brings to a privileged session" />
+        <SectionHeading id="does-title" eyebrow="What IAAC does" title="Six things it brings to a privileged session" />
         <Stagger as="ul" className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {iaac.does.map((item) => (
             <StaggerItem as="li" key={item.number}>
-              <NumberedCard number={item.number} title={item.title} body={item.body} titleAs="h3" className="h-full" />
+              <RuleCard title={item.title} body={item.body} titleAs="h3" className="h-full" />
             </StaggerItem>
           ))}
         </Stagger>
@@ -157,7 +157,7 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
             <div>
-              <Eyebrow number="05" tone="light" className="mb-5">
+              <Eyebrow tone="light" className="mb-5">
                 In practice
               </Eyebrow>
               <h2 id="guardrails-title" className="max-w-[16ch] text-h2 text-ink">
@@ -185,7 +185,7 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
             <div>
-              <Eyebrow number="06" className="mb-5">
+              <Eyebrow className="mb-5">
                 Try it
               </Eyebrow>
               <h2 id="try-title" className="max-w-[18ch] text-h2 text-fg">
@@ -205,7 +205,7 @@ export default function IaacPage() {
         <Container>
           <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-20">
             <div>
-              <Eyebrow number="07" tone="light" className="mb-5">
+              <Eyebrow tone="light" className="mb-5">
                 Deployment
               </Eyebrow>
               <h2 id="deploy-title" className="text-h2 text-ink">

@@ -22,8 +22,8 @@ export const home = {
   visionMission: {
     eyebrow: "Vision & mission",
     panels: [
-      { key: "mission", label: "Our mission", numeral: "01", text: company.mission },
-      { key: "vision", label: "Our vision", numeral: "02", text: company.vision },
+      { key: "mission", label: "Our mission", text: company.mission },
+      { key: "vision", label: "Our vision", text: company.vision },
     ],
   },
 
@@ -73,27 +73,22 @@ export const home = {
     title: "Five principles we build on",
     items: [
       {
-        number: "01",
         title: "Customer Security First",
         body: "Prioritising genuine security requirements and delivering solutions that create meaningful customer value.",
       },
       {
-        number: "02",
         title: "Architecture Before Tools",
         body: "Understanding infrastructure, operational requirements, and security risks before recommending technologies.",
       },
       {
-        number: "03",
         title: "Practical Innovation",
         body: "Developing useful technologies and hands-on environments that address real-world cybersecurity challenges.",
       },
       {
-        number: "04",
         title: "Privacy & Sovereign Readiness",
         body: "Promoting customer control over sensitive information and supporting locally controlled security environments where appropriate.",
       },
       {
-        number: "05",
         title: "Responsible Technology",
         body: "Building and delivering cybersecurity solutions with an emphasis on trust, reliability, and accountability.",
       },

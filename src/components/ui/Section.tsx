@@ -1,7 +1,6 @@
 import { cn } from "@/lib/cn";
 import { Container } from "./Container";
 import { Eyebrow } from "./Eyebrow";
-import { SectionNumber } from "./SectionNumber";
 import type { Tone } from "./tone";
 
 type SectionProps = {
@@ -23,8 +22,6 @@ export function Section({ id, labelledBy, tone = "default", className, children 
 type HeadingProps = {
   id: string;
   eyebrow?: string;
-  /** Section number, e.g. "01": shown in the eyebrow and as the ghost numeral behind the heading. */
-  number?: string;
   title: string;
   body?: React.ReactNode;
   as?: "h1" | "h2";
@@ -37,7 +34,6 @@ type HeadingProps = {
 export function SectionHeading({
   id,
   eyebrow,
-  number,
   title,
   body,
   as: Tag = "h2",
@@ -47,17 +43,10 @@ export function SectionHeading({
 }: HeadingProps) {
   const dark = surface === "dark";
   return (
-    /*
-     * Two wrappers on purpose. The ghost numeral anchors to the FULL content
-     * width, so it sits out at the right margin; the text is capped at
-     * max-w-4xl. Anchoring both to the same box put the numeral straight on top
-     * of the heading whenever the heading ran long.
-     */
     <div className={cn("relative", className)}>
-      {number && <SectionNumber tone={surface}>{number}</SectionNumber>}
       <div className={cn("relative max-w-4xl", align === "center" && "mx-auto text-center")}>
         {eyebrow && (
-          <Eyebrow number={number} tone={surface} className={cn("mb-5", align === "center" && "justify-center")}>
+          <Eyebrow tone={surface} className={cn("mb-5", align === "center" && "justify-center")}>
             {eyebrow}
           </Eyebrow>
         )}

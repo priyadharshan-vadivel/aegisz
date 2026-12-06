@@ -52,7 +52,7 @@ export default function AssessmentAdvisoryPage() {
 
       <section aria-labelledby="aa-what-title" className="bg-surface py-section">
         <Container>
-          <Eyebrow number="01" className="mb-8">
+          <Eyebrow className="mb-8">
             What we do
           </Eyebrow>
           {/* Signature motion. The text is the offering's own sentence, verbatim. */}

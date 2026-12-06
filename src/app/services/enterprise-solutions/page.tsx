@@ -52,7 +52,7 @@ export default function EnterpriseSolutionsPage() {
           has no heading for it. Labelled for assistive tech instead of inventing one. */}
       <section aria-label="What we do" className="bg-white py-section">
         <Container>
-          <Eyebrow number="01" tone="light" className="mb-8">
+          <Eyebrow tone="light" className="mb-8">
             What we do
           </Eyebrow>
           <Reveal>
@@ -63,7 +63,7 @@ export default function EnterpriseSolutionsPage() {
 
       <section aria-labelledby="es-how-title" className="bg-surface py-section">
         <Container>
-          <Eyebrow number="02" className="mb-5">
+          <Eyebrow className="mb-5">
             How we work
           </Eyebrow>
           <h2 id="es-how-title" className="max-w-[24ch] text-h2 text-fg">

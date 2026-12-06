@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { CTABand } from "@/components/ui/CTABand";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
-import { NumberedCard } from "@/components/ui/NumberedCard";
+import { RuleCard } from "@/components/ui/RuleCard";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { servicesHub } from "@/content/services";
 import { JsonLd, breadcrumbLd } from "@/lib/ld";
@@ -64,10 +64,7 @@ export default function ServicesPage() {
             <StaggerItem className="lg:col-span-7">
               <Link href={one.href} className="group block rounded-sm focus-visible:outline-offset-4">
                 <div className="border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo group-hover:-translate-y-0.5 group-hover:border-accent group-focus-visible:-translate-y-0.5 group-focus-visible:border-accent motion-reduce:group-hover:translate-y-0 motion-reduce:group-focus-visible:translate-y-0">
-                  <p aria-hidden className="font-mono text-[2.5rem] leading-none font-bold tabular-nums text-accent">
-                    {one.number}
-                  </p>
-                  <h3 className="mt-6 max-w-[22ch] text-h2 text-ink">{one.title}</h3>
+                  <h3 className="max-w-[22ch] text-h2 text-ink">{one.title}</h3>
                   <p className="mt-6 max-w-measure text-lead text-zinc-500">{one.body}</p>
                   <ReadMore />
                 </div>
@@ -77,8 +74,7 @@ export default function ServicesPage() {
             {/* 02 — narrow, and dropped down the page so the row is not a pair. */}
             <StaggerItem className="lg:col-span-4 lg:col-start-9 lg:pt-24">
               <Link href={two.href} className="group block rounded-sm focus-visible:outline-offset-4">
-                <NumberedCard
-                  number={two.number}
+                <RuleCard
                   title={two.title}
                   tone="light"
                   titleAs="h3"
@@ -96,8 +92,7 @@ export default function ServicesPage() {
             {/* 03 — half width, under 02, so the three read down and to the right. */}
             <StaggerItem className="lg:col-span-5 lg:col-start-8">
               <Link href={three.href} className="group block rounded-sm focus-visible:outline-offset-4">
-                <NumberedCard
-                  number={three.number}
+                <RuleCard
                   title={three.title}
                   tone="light"
                   titleAs="h3"
@@ -116,11 +111,8 @@ export default function ServicesPage() {
             <StaggerItem className="lg:col-span-12">
               <Link
                 href={four.href}
-                className="group grid gap-6 rounded-sm border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-12"
+                className="group grid gap-6 rounded-sm border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12"
               >
-                <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
-                  {four.number}
-                </p>
                 <div>
                   <h3 className="text-h3 text-ink">{four.title}</h3>
                   <p className="mt-3 max-w-measure text-body text-zinc-500">{four.body}</p>
