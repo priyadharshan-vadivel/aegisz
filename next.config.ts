@@ -19,7 +19,9 @@ const nextConfig: NextConfig = {
       { source: "/industries", destination: "/", permanent: true },
       { source: "/company", destination: "/#about", permanent: true },
       // /design-services became offering 03's page on the Services stage.
-      { source: "/design-services", destination: "/services/security-engineering", permanent: true },
+      // statusCode, not permanent: `permanent: true` emits 308, and CLAUDE.md's
+      // sitemap asks for a 301 here (it reserves 308 for the www -> apex hop).
+      { source: "/design-services", destination: "/services/security-engineering", statusCode: 301 },
     ];
   },
   async headers() {
