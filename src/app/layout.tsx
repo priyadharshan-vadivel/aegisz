@@ -32,6 +32,7 @@ const organizationLd = {
   url: site.url,
   logo: `${site.url}/icon.png`,
   email: site.email,
+  address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
   ...(companyLinkedIn && { sameAs: [companyLinkedIn] }),
 };
 

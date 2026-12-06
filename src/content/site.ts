@@ -7,7 +7,7 @@ export const site = {
   tagline: "Cybersecurity technology, product engineering and enterprise security solutions. Built in India.",
   description:
     "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
-  location: "Coimbatore, Tamil Nadu, India",
+  location: "Tamil Nadu, India",
   email: "contact@aegisz.in",
   phone: "+91 90808 83442",
   phoneHref: "tel:+919080883442",
