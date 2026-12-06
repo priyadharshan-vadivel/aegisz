@@ -1,5 +1,5 @@
-Contact: mailto:security@aegisz.in
-Expires: 2027-10-29T00:00:00.000Z
+Contact: mailto:contact@aegisz.in
+Expires: 2027-12-05T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://aegisz.in/.well-known/security.txt
 Policy: https://aegisz.in/trust

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
@@ -17,7 +18,7 @@ import type { Tone } from "@/components/ui/tone";
  * each section owns its surface — a component that only works on black is a bug
  * we want to see here rather than on a page.
  *
- * Not a public page: noindex, and robots.ts disallows the path.
+ * Not a public page: noindex, disallowed in robots.ts, and a 404 on production builds.
  */
 export const metadata: Metadata = {
   title: "Components preview",
@@ -124,6 +125,8 @@ function ComponentSet({ tone, idPrefix }: { tone: Tone; idPrefix: string }) {
 }
 
 export default function ComponentsPreview() {
+  // Production builds ship a 404 here; previews and local builds keep the reference page.
+  if (process.env.VERCEL_ENV === "production") notFound();
   return (
     <>
       {/* ---------- page header ---------- */}

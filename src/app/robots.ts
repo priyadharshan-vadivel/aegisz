@@ -3,8 +3,8 @@ import { site } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // /components-preview is an internal component reference, not a page to index.
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/components-preview"] }],
+    // /components-preview is an internal reference (404 in production); /api is not content.
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/components-preview"] }],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };
