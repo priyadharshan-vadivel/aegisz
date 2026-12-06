@@ -50,7 +50,8 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 }
 ```
 - Orange is an accent: keep it to roughly 5% of any screen. Never use orange for long body text.
-- Pages alternate: dark hero/cover (black) and clean white content sections, as in the PDF.
+- **Matte palette (decided):** base is matte black #0A0A0B / ink #121112, white and the zinc text scale; orange is the only accent, at most once or twice per viewport. No gradients, glows, shadows, glass or tinted greys.
+- White sections are allowed, **max two on Home**: flat white, black text, `--ae-accent-text` #B83800 for small orange text.
 - **Contrast fix (decided):** `#FF5100` on white is only 3.27:1, so it fails AA for small text. Keep `--ae-accent: #FF5100` for graphics (rules, numerals, borders, pill fills) and for any orange text on dark (6.06:1). Add `--ae-accent-text: #B83800` (5.83:1 on white) for small orange text on light sections. Verdict pill text is `#0A0A0B` on orange (6.06:1), never white.
 
 ### Typography
@@ -58,11 +59,11 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 - Terminal and code visuals: **JetBrains Mono** (400).
 - No other fonts.
 - Hero headline 56–72px desktop, ExtraBold, tight letter-spacing (-0.02em). Body 17–18px, line length 60–75 characters.
-- Eyebrow labels: 11–12px, uppercase, letter-spacing 0.2em+, orange, preceded by a small orange diamond (◆), e.g. `◆ 01 COMPANY OVERVIEW`.
+- Eyebrow labels: 11–12px, uppercase, letter-spacing 0.2em+, orange, preceded by a small orange diamond (◆), e.g. `◆ COMPANY OVERVIEW`.
 
 ### Signature layout patterns from the profile (reuse these)
-1. **Ghost section numbers**: huge `01`, `02`… in `--az-zinc-200` behind the section heading, top right.
-2. **Orange numbered cards**: big orange `01–04` number, hairline rule above, bold title, short grey description.
+1. **No decorative numerals** (decided): no ghost section numbers, numbered eyebrows or numbered cards. Numbers appear only where order is real: ProcessSteps, terminal step lists, the Services "how we work" row.
+2. **Ruled rows**: hairline rule above, bold title, short grey description; prefer full-width spec-sheet rows to bordered cards.
 3. **Hairline rules** (1px `--az-zinc-200`) to separate content; no heavy boxes or drop shadows.
 4. **Header bar**: AegisZ logo left, current section label right in small orange caps.
 5. **IAAC terminal card**: black rounded panel, three window dots, JetBrains Mono commands, verdict pills:
@@ -81,7 +82,8 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 ## Copy rules (must follow)
 - Use the profile's wording for offerings, products, mission, vision and principles.
 - Refer to the founder as **Priyadharshan Vadivel** (never a nickname).
-- Leadership: **two people only** — Priyadharshan Vadivel (Founder & CEO) and Jejo J (Co-founder & CTO). Satyajith Palliyil and Vadivel S are off the site by Priyadharshan's decision; do not reinstate them.
+- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`): today **Priyadharshan Vadivel (Founder & CEO)** and **Jejo J (Co-founder & CTO)** only. Add no one without Priyadharshan's say-so; Satyajith Palliyil and Vadivel S stay off. Never invent bios or photos.
+- **Location: Tamil Nadu, India only; never mention Coimbatore.**
 - Contact: contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in.
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.
 - "Attackers log in. They don't break in." belongs on the IAAC page only, not as company positioning.
@@ -141,6 +143,6 @@ WCAG 2.2 AA: 4.5:1 body contrast (check orange-on-white text — use orange only
 - Plan first for any multi-page change; show the plan and wait for approval before editing.
 - Build order: tokens → shared components (with a /components-preview page) → Home → IAAC → Services → Sandbox + Products hub → About → Partnerships → Contact → SEO → security hardening → full QA.
 - After each stage: run the dev server, check 375 / 768 / 1440 px with webapp-testing, run unslop and hallmark checks, fix issues, then **commit and push** so the Vercel preview updates.
-- Keep components reusable: Header, Footer, Eyebrow, SectionNumber, NumberedCard, TerminalCard, ProcessSteps, CTABand, ContactForm.
+- Keep components reusable: Header, Footer, Eyebrow, RuleCard, Leadership, TerminalCard, ProcessSteps, CTABand, ContactForm.
 - Commit in small steps with clear messages.
 - Ask before: adding a new dependency, changing the stack, deleting existing pages, or touching `main`.

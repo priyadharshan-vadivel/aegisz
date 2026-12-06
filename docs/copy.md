@@ -94,7 +94,7 @@ Both portraits are the profile's own, lifted from page 13 at their native
 anything larger would be an upscale.
 
 ## Contact
-contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in · Coimbatore, Tamil Nadu, India
+contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in · Tamil Nadu, India
 
 ---
 
