@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
@@ -77,7 +76,8 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: dur.base, delay: 0.03 * i, ease: easeOutExpo }}
                   >
-                    <Link
+                    {/* Plain anchor: full page load, same reason as the desktop nav. */}
+                    <a
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
@@ -87,7 +87,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                       )}
                     >
                       {item.label}
-                    </Link>
+                    </a>
                   </motion.li>
                 );
               })}
@@ -103,6 +103,20 @@ export function MobileMenu({ pathname }: { pathname: string }) {
 
   return (
     <div className="lg:hidden">
+      {/* Without JS the toggle cannot open the panel, so give small screens the same links inline. */}
+      <noscript>
+        <nav aria-label="Main (no JavaScript)" className="absolute inset-x-0 top-header border-b border-border bg-bg px-gutter py-3">
+          <ul className="flex flex-wrap gap-x-5">
+            {items.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="inline-flex min-h-11 items-center text-fg">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </noscript>
       <button
         ref={toggleRef}
         type="button"

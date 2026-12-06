@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [...securityHeaders(process.env.NODE_ENV === "development"), ...robotsHeaders(process.env.VERCEL_ENV)] }];
+    return [{ source: "/(.*)", headers: [...securityHeaders(process.env.NODE_ENV === "development", process.env.VERCEL_ENV === "preview"), ...robotsHeaders(process.env.VERCEL_ENV)] }];
   },
 };
 

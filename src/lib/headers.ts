@@ -22,15 +22,18 @@ const TURNSTILE = "https://challenges.cloudflare.com";
  * site does not want. JSON-LD blocks are data, not script, and are not affected.
  * 'unsafe-eval' is development only (React's debugging needs it).
  */
-export function contentSecurityPolicy(isDev: boolean): string {
+export function contentSecurityPolicy(isDev: boolean, isPreview = false): string {
+  // Vercel injects its feedback toolbar into preview deployments only. Allowing it there keeps
+  // the console free of false CSP violations; production never includes this host.
+  const live = isPreview ? " https://vercel.live" : "";
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${TURNSTILE}`,
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
-    "font-src 'self'",
-    `connect-src 'self' ${TURNSTILE}`,
-    `frame-src ${TURNSTILE}`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${TURNSTILE}${live}`,
+    `style-src 'self' 'unsafe-inline'${live}`,
+    `img-src 'self' data:${isPreview ? " https://vercel.live https://vercel.com blob:" : ""}`,
+    `font-src 'self'${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
+    `connect-src 'self' ${TURNSTILE}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+    `frame-src ${TURNSTILE}${live}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -38,9 +41,9 @@ export function contentSecurityPolicy(isDev: boolean): string {
   ].join("; ");
 }
 
-export function securityHeaders(isDev: boolean): Header[] {
+export function securityHeaders(isDev: boolean, isPreview = false): Header[] {
   return [
-    { key: "Content-Security-Policy", value: contentSecurityPolicy(isDev) },
+    { key: "Content-Security-Policy", value: contentSecurityPolicy(isDev, isPreview) },
     { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },

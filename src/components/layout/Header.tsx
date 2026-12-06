@@ -50,7 +50,10 @@ export function Header() {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
-                  <Link
+                  {/* Plain anchor on purpose: top-level nav is a full page load, so it cannot be
+                      stalled by a failed client-router/RSC fetch on a CDN or preview deployment. */}
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                  <a
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
@@ -59,7 +62,7 @@ export function Header() {
                     )}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               );
             })}
