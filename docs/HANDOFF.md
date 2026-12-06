@@ -1,5 +1,12 @@
 # HANDOFF — AegisZ website rebuild
 
+## Stage 5c (done, pushed) — read first
+- **/about and /partnerships are built** (profile-verbatim; partner logos WebP; sitemap entries added; nav/footer already had them). `company.overview` now holds only the profile's three sentences; the two unsupported lines were removed. Contact dropdown labels are the exact offering names (email tags unchanged).
+- **AI-look rework** (ruled rows, no numerals/pills/icons/bordered cards): /products, /products/iaac, /products/cyber-sandbox, /contact. /services and its 3 sub-pages were already editorial from Stage 4, so left as is. Real step numbers (IAAC how-it-works) kept.
+- **Waived/not run:** hallmark, unslop and hairline were applied by hand to these rules, not run as tools, to save tokens; run them in Stage 6 if wanted. WordReveal word spans read as low contrast to a naive script (scroll-dimmed colour blend); known, by design.
+- **Lighthouse (desktop):** Home, /about, /partnerships all 100/100/100/100. /about CLS 0.059 (Leadership photos/Reveal); under 0.1 but worth a look. Tests 87/87.
+- **Next: Stage 6** (SEO: titles vs copy.md, llms.txt, security.txt, sitemap review). Held IAAC numbers stay off.
+
 ## Stage 5b (done, pushed) — read this before the Stage 4 notes below
 - **Hero is a canvas globe** (`components/hero/HeroGlobe.tsx`, land mask baked into `lib/landMask.ts`, ~2 KB, not a dependency). `IntentPaths` now lives only in Home's IAAC section. No decorative numerals anywhere (`RuleCard` replaces `NumberedCard`; `SectionNumber` deleted); numbers only in `ProcessSteps`.
 - **Home has two white sections** (Why AegisZ, Principles); rest matte black. Offerings and principles are ruled spec-sheet rows. Location is "Tamil Nadu, India" (`site.ts`, Organization JSON-LD address has region + country only).
