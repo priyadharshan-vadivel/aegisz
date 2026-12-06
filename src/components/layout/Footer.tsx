@@ -60,6 +60,11 @@ export function Footer() {
       <Container className="flex flex-col gap-2 border-t border-border py-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {site.name}. Built in India.
+          {process.env.NEXT_PUBLIC_BUILD_MARKER && (
+            <span className="ml-3 font-mono text-xs" data-build-marker>
+              Preview build {process.env.NEXT_PUBLIC_BUILD_MARKER}
+            </span>
+          )}
         </p>
         <nav aria-label="Legal">
           <ul className="flex flex-wrap items-center gap-x-6">
