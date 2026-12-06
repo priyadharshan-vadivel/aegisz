@@ -1,6 +1,10 @@
 import { interestTag, type ContactData, type LeadData } from "../forms.ts";
 
-/* Plain, inline-styled email bodies (HTML + text). All user input is escaped. */
+/*
+ * Plain, inline-styled email bodies (HTML + text). All user input is escaped. Mail sent to the
+ * address a visitor typed never repeats their free text (the name, message): otherwise anyone
+ * could make our domain send their words to a third party.
+ */
 
 export type Mail = { to: string; subject: string; html: string; text: string; replyTo?: string };
 
@@ -55,11 +59,11 @@ export function contactConfirmationMail(d: ContactData, replyTo: string): Mail {
   const what = interestTag(d.interest).toLowerCase();
   const text =
     // TODO: add a response-time commitment here if you want one.
-    `Hi ${d.name},\n\nThanks for reaching out about ${what}. We've received your message and will be in touch ` +
+    `Hello,\n\nThanks for reaching out about ${what}. We've received your message and will be in touch ` +
     `shortly.\n\nIf it's urgent, just reply to this email.\n\nThe AegisZ team\nhttps://aegisz.in`;
   const html = wrap(
     "We've got your message",
-    `<p>Hi ${esc(d.name)},</p><p>Thanks for reaching out about ${esc(what)}. We've received your message and will be ` +
+    `<p>Hello,</p><p>Thanks for reaching out about ${esc(what)}. We've received your message and will be ` +
       `in touch shortly.</p><p>If it's urgent, just reply to this email.</p><p>The AegisZ team<br>` +
       `<a href="https://aegisz.in" style="color:#0a0a0a">aegisz.in</a></p>`,
   );
@@ -83,12 +87,12 @@ export const LINK_VALID_DAYS = 7;
 /** The email that delivers the IAAC overview: a signed link, never an attachment. */
 export function overviewMail(d: LeadData, link: string, replyTo: string, bookingUrl: string): Mail {
   const text =
-    `Hi ${d.name},\n\nHere's the IAAC overview you asked for (PDF, 19 pages):\n${link}\n\n` +
+    `Hello,\n\nHere's the IAAC overview you asked for (PDF, 19 pages):\n${link}\n\n` +
     `This link works for ${LINK_VALID_DAYS} days.\n\nIf you'd like to see IAAC stop a command on a live server, ` +
     `book a demo: ${bookingUrl}\nQuestions? Just reply to this email.\n\nThe AegisZ team\nhttps://aegisz.in`;
   const html = wrap(
     "Your IAAC overview",
-    `<p>Hi ${esc(d.name)},</p><p>Here's the IAAC overview you asked for.</p>` +
+    `<p>Hello,</p><p>Here's the IAAC overview you asked for.</p>` +
       `<p style="margin:24px 0"><a href="${esc(link)}" style="display:inline-block;background:#0a0a0a;color:#ffffff;` +
       `padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600">IAAC overview (PDF, 19 pages)</a></p>` +
       `<p style="color:#6b7280">This link works for ${LINK_VALID_DAYS} days.</p>` +

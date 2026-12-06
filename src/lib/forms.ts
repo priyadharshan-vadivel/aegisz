@@ -46,6 +46,8 @@ const FREE_MAIL =
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+/** Single-line fields feed email subjects: collapse line breaks and other control characters. */
+const line = (v: unknown) => str(v).replace(/\p{Cc}+/gu, " ").replace(/ {2,}/g, " ").trim();
 
 export function emailError(email: string): string | undefined {
   if (!email) return "Enter your work email.";
@@ -137,9 +139,9 @@ export function sourcePageOf(v: unknown, fallback: string) {
 /* Validation ------------------------------------------------------------- */
 
 function common(input: Record<string, unknown>) {
-  const name = str(input.name);
+  const name = line(input.name);
   const email = str(input.email).toLowerCase();
-  const company = str(input.company);
+  const company = line(input.company);
   const errors: Errors<LeadFields> = {};
   if (!name) errors.name = "Enter your name.";
   else if (name.length > LIMITS.name) errors.name = `Keep your name under ${LIMITS.name} characters.`;
@@ -156,7 +158,7 @@ function common(input: Record<string, unknown>) {
 export function validateContact(input: Record<string, unknown>) {
   const { name, email, company, phone, errors: base } = common(input);
   const errors: Errors<ContactFields> = { ...base };
-  const role = str(input.role);
+  const role = line(input.role);
   const interest = str(input.interest);
   const message = str(input.message);
   if (role.length > LIMITS.role) errors.role = `Keep the role under ${LIMITS.role} characters.`;
