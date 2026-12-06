@@ -7,6 +7,17 @@
  * `overview` has no call sites yet: the About stage rebuilds it from
  * docs/copy.md. Only its first line is the profile's.
  */
+export type Leader = {
+  name: string;
+  title: string;
+  summary: string;
+  /** Path under public/, e.g. "/team/name.webp". Omit for a monogram plate. */
+  photo?: string;
+  /** Describes the portrait for screen readers. Required even without a photo. */
+  photoAlt: string;
+  linkedin?: string;
+};
+
 export const company = {
   overview: [
     "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
@@ -19,34 +30,34 @@ export const company = {
     "To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.",
 
   /*
-   * Two leaders, and only these two: narrowed by Priyadharshan on the Stage 3.5
-   * job, which took the profile's two directors off the site. Do not reinstate
-   * them without his say-so.
+   * Leadership is data: Leadership.tsx renders whatever is in this array, for
+   * 2, 3 or 4 people. Entries today are Priyadharshan Vadivel and Jejo J only;
+   * add nobody without Priyadharshan's say-so, and never invent a bio, photo or
+   * URL. See "How to add a leader" in docs/HANDOFF.md.
    *
-   * `summary` is his own wording, supplied on that job — it is not in the
-   * profile, so do not reword it either. `photo` is the profile's own portrait
-   * from page 13, WebP in public/team/ at its native 480px. `linkedin` is null
-   * where we have no URL — never invent one. No phone numbers on the site.
+   * `summary` is his own wording, not the profile's: do not reword it. `photo`
+   * is optional (no photo -> a monogram plate). `linkedin` is optional, and only
+   * ever a real URL.
    */
   leadership: [
     {
       name: "Priyadharshan Vadivel",
-      initials: "PV",
-      role: "Founder & CEO",
+      title: "Founder & CEO",
       summary: "Leads AegisZ's strategy, growth, partnerships and investor relations.",
-      linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/" as string | null,
-      photo: "/team/priyadharshan-vadivel.webp" as string | null,
+      photo: "/team/priyadharshan-vadivel.webp",
+      photoAlt: "Portrait of Priyadharshan Vadivel, Founder and CEO of AegisZ",
+      linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/",
     },
     {
       name: "Jejo J",
-      initials: "JJ",
-      role: "Co-founder & CTO",
+      title: "Co-founder & CTO",
       summary:
         "Leads AegisZ's technology vision, product architecture and engineering across the platform.",
-      linkedin: "https://www.linkedin.com/in/jejo-j/" as string | null,
-      photo: "/team/jejo-j.webp" as string | null,
+      photo: "/team/jejo-j.webp",
+      photoAlt: "Portrait of Jejo J, Co-founder and CTO of AegisZ",
+      linkedin: "https://www.linkedin.com/in/jejo-j/",
     },
-  ],
+  ] as Leader[],
 };
 
 /*

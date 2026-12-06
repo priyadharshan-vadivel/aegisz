@@ -2,13 +2,13 @@ import {
   Hero,
   HomeCta,
   IaacSection,
-  Leadership,
   Offerings,
   Overview,
   Principles,
   SandboxTeaser,
   VisionMission,
 } from "@/components/sections/home";
+import { Leadership } from "@/components/sections/Leadership";
 
 // TODO: customer proof (logos, case studies or quotes) once approved for publication. Do not invent.
 export default function HomePage() {
