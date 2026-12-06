@@ -116,7 +116,7 @@ export default function ServicesPage() {
             <StaggerItem className="lg:col-span-12">
               <Link
                 href={four.href}
-                className="group grid gap-6 rounded-sm border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo group-hover:border-accent hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-12"
+                className="group grid gap-6 rounded-sm border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[4rem_1fr_auto] lg:items-start lg:gap-12"
               >
                 <p aria-hidden className="font-mono text-[2rem] leading-none font-bold tabular-nums text-accent">
                   {four.number}
