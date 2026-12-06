@@ -1,5 +1,12 @@
 # HANDOFF — AegisZ website rebuild
 
+## Stage 5b (done, pushed) — read this before the Stage 4 notes below
+- **Hero is a canvas globe** (`components/hero/HeroGlobe.tsx`, land mask baked into `lib/landMask.ts`, ~2 KB, not a dependency). `IntentPaths` now lives only in Home's IAAC section. No decorative numerals anywhere (`RuleCard` replaces `NumberedCard`; `SectionNumber` deleted); numbers only in `ProcessSteps`.
+- **Home has two white sections** (Why AegisZ, Principles); rest matte black. Offerings and principles are ruled spec-sheet rows. Location is "Tamil Nadu, India" (`site.ts`, Organization JSON-LD address has region + country only).
+- **How to add a leader:** append `{ name, title, summary, photoAlt, photo?, linkedin? }` to `company.leadership` in `src/content/company.ts` (photo = WebP in `public/team/`; omit it for a monogram plate). `Leadership.tsx` lays out 1-4 people. Add nobody without Priyadharshan's say-so; two more are expected from him.
+- **Not done:** the AI-look pass on `/about` and `/partnerships` (the pages do not exist yet), and `/products`, `/products/iaac`, `/services` got numbering removal only, not a layout rework. Lighthouse Home: perf 99 -> 100, a11y 96 -> 100 (LCP 0.3 s, CLS 0.001, TBT 60 ms).
+- **Next: Stage 6 (SEO + discoverability)** after About + Partnerships: titles checked against `copy.md`, `llms.txt`, `security.txt` and sitemap review. No `llms.txt` exists yet.
+
 ## Goal
 Rebuild the site to match the AegisZ Company Profile 2026. **Stage 1 (tokens +
 base components), Home, the Products stage (IAAC, Cyber Sandbox, Products hub),
