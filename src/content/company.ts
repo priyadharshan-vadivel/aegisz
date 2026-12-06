@@ -49,6 +49,60 @@ export const company = {
   ],
 };
 
+/*
+ * The profile's three pillars and four core offerings, verbatim from
+ * docs/copy.md. One source for both: Home renders them, and the services pages
+ * read the offerings as their own copy. Do not reword any of this.
+ *
+ * Offering 04 has no service page of its own — it is the products area, so it
+ * links to /products. The CLAUDE.md sitemap lists three service pages for four
+ * offerings, which is deliberate, not an omission.
+ */
+export const pillars = [
+  {
+    number: "01",
+    title: "Cybersecurity Solutions",
+    body: "Identifying and addressing organisational security requirements through assessment, advisory, and enterprise security technologies.",
+  },
+  {
+    number: "02",
+    title: "Product Engineering",
+    body: "Developing proprietary cybersecurity products, practical defence platforms, and tailored customer security solutions.",
+  },
+  {
+    number: "03",
+    title: "Technology Ecosystem",
+    body: "Developing relationships with international cybersecurity vendors to evaluate, position, and bring enterprise security technologies to the Indian market.",
+  },
+] as const;
+
+export const offerings = [
+  {
+    number: "01",
+    title: "Cybersecurity Assessment & Advisory",
+    body: "Helping organisations understand their security posture, identify vulnerabilities, and establish appropriate security controls.",
+    href: "/services/assessment-advisory",
+  },
+  {
+    number: "02",
+    title: "Enterprise Cybersecurity Solutions",
+    body: "Identifying and delivering suitable cybersecurity technologies aligned with organisational requirements, infrastructure, and security objectives.",
+    href: "/services/enterprise-solutions",
+  },
+  {
+    number: "03",
+    title: "Custom Security Design & Engineering",
+    body: "Designing, engineering, and developing customer-specific cybersecurity products and solutions for specialised requirements and complex infrastructure.",
+    href: "/services/security-engineering",
+  },
+  {
+    number: "04",
+    title: "Cybersecurity Products & Practical Platforms",
+    body: "Developing proprietary cybersecurity technologies and hands-on practical platforms that strengthen infrastructure protection and build verified defender capability.",
+    href: "/products",
+  },
+] as const;
+
 export const partners = [
   {
     name: "Metier Genesis",
