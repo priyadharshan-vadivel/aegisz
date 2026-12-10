@@ -36,11 +36,15 @@ const sections: LegalSection[] = [
     id: "limits",
     title: "Known limits",
     body: (
-      <p>
-        Some parts may still fall short of WCAG 2.2 AA. The human-verification check on the forms is provided by Cloudflare
-        Turnstile, which we do not control. If it does not work for you, email {mailLink} and we will deal with your request
-        by email.
-      </p>
+      <>
+        <p>Some parts may still fall short of WCAG 2.2 AA. The ones we know about come from services we do not control:</p>
+        {bullets([
+          "The human check on the forms is provided by Cloudflare Turnstile. If it does not work for you, email us and we will deal with your request by email.",
+          "The homepage film plays in Vimeo's player, which supplies its own controls. It starts muted.",
+          "Booking a call happens on Cal ID's site, which has its own accessibility.",
+        ])}
+        <p>We check pages with automated tools and by hand at phone, tablet and desktop widths as we build them.</p>
+      </>
     ),
   },
   {
@@ -49,7 +53,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         If something on the site is hard to use, email {mailLink} with the page address and what went wrong, and say how you
-        would like us to reply. We will look into it and tell you what we can do.
+        would like us to reply. If you cannot use email, call or message us on the number in the footer. We will look into
+        it and tell you what we can do.
       </p>
     ),
   },

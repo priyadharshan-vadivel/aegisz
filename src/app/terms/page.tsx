@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Terms of Use",
-  description: "The terms for using the AegisZ website: acceptable use, our content, links, availability and liability.",
+  description: "The terms for using the AegisZ website: acceptable use, intellectual property, external links, no warranty, liability and governing law.",
   path: "/terms",
 });
 
@@ -51,7 +51,7 @@ const sections: LegalSection[] = [
   },
   {
     id: "ip",
-    title: "Our content",
+    title: "Intellectual property",
     body: (
       <p>
         The text, design, logos and software on this site belong to AegisZ or its licensors. You may view and share the
@@ -62,33 +62,61 @@ const sections: LegalSection[] = [
   {
     id: "links",
     title: "Links to other sites",
-    body: <p>Links to other sites, including booking and partner sites, are for convenience. We do not control them and are not responsible for them.</p>,
+    body: (
+      <>
+        <p>The site links to sites we do not run, including:</p>
+        {bullets([
+          "Cal ID, for booking a call or demo;",
+          "LinkedIn and Instagram, for our company profiles;",
+          "Dedcell Security, our technical research and offensive security collaborator.",
+        ])}
+        <p>
+          These links are for convenience. We do not control those sites and are not responsible for their content,
+          availability or privacy practices; their own terms apply when you use them.
+        </p>
+      </>
+    ),
   },
   {
     id: "forms",
     title: "What you send us",
     body: (
       <p>
-        What you send through our forms is handled as described in the Privacy Policy. Please do not send us confidential
+        What you send through our forms is handled as described in the Privacy Notice. Please do not send us confidential
         or sensitive material through the forms.
       </p>
     ),
   },
   {
     id: "warranty",
-    title: "No warranty and limited liability",
+    title: "No warranty",
     body: (
       <p>
-        We try to keep the site accurate and available, but we provide it as it is and cannot promise it will always be
-        correct, complete or uninterrupted. To the extent the law allows, AegisZ is not liable for loss arising from your
-        use of, or inability to use, the site.
+        We try to keep the site accurate and available, but we provide it &ldquo;as is&rdquo;. We do not promise that it
+        will always be correct, complete, secure or uninterrupted, or that it is fit for any particular purpose.
+      </p>
+    ),
+  },
+  {
+    id: "liability",
+    title: "Limitation of liability",
+    body: (
+      <p>
+        To the extent the law allows, AegisZ is not liable for any loss or damage, direct or indirect, arising from your use
+        of, or inability to use, the site or any site it links to. Nothing in these terms limits liability that cannot be
+        limited by law.
       </p>
     ),
   },
   {
     id: "law",
-    title: "Governing law",
-    body: <p>These terms are governed by the laws of India.</p>,
+    title: "Governing law and courts",
+    body: (
+      <p>
+        These terms are governed by the laws of India. The courts of Tamil Nadu [to be confirmed by AegisZ] have
+        jurisdiction over any dispute arising from them.
+      </p>
+    ),
   },
   {
     id: "changes",
