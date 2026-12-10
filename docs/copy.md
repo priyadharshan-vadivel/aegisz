@@ -87,10 +87,30 @@ Supplied by Priyadharshan:
 - Why AegisZ body (verbatim): "AegisZ is developing technology partnerships and product sourcing opportunities with global cybersecurity vendors and technology providers, with the objective of bringing suitable cybersecurity solutions to the Indian market."
 - Closing: "Let's secure what matters to you."
 
-**Drafted during the build, PENDING his approval (not profile wording):**
+Drafted in Phase 1, **APPROVED** by Priyadharshan (Phase 1b):
 - "The right security technology for organisations in India."
 - "And when you need something specific, we custom-design the security product for it."
 - Section headings: "What we do", "What we hold to", "Our team"; link text "Learn more".
+
+## How we work (Phase 1b, Priyadharshan's wording)
+01 Understand: We sit with your team to understand your environment and security requirements.
+02 Design: We recommend the right approach: a proven product from a global vendor, or a solution built for you.
+03 Engineer: We source the product from the vendor, or engineer the solution ourselves.
+04 Validate: We test it against your defined security objectives.
+05 Deploy: We deploy it into your infrastructure and network.
+
+## Booking (Phase 1b, Priyadharshan's wording; Cal ID events)
+- Enterprise Security Solutions: Find the right cybersecurity technology for your organisation, sourced from global vendors and matched to your infrastructure.
+- Custom Security Design: Need something specific? We design and engineer security solutions built for your environment.
+- Partnership Call: For cybersecurity vendors and technology providers looking to bring their solutions to the Indian market.
+- IAAC Product Demo: A live walkthrough of IAAC, AegisZ's Intent-Aware Access Control for Linux.
+
+Drafted in Phase 1b, pending approval: "Pick the call that fits. Booking opens in a new tab.", "Reach us directly",
+"Anything else? Send us a message" (/contact); "See how we work", "Tell us what you need to protect" (services);
+"How we work with global vendors is on our homepage. Here is who we work with today." (/partnerships).
+
+## Partner
+Dedcell Security: "Technical research and offensive security collaboration supporting security assessment and technical validation." (dedcellsecurity.in)
 
 An initiative in development: no vendor names, customers or signed-partnership claims.
 

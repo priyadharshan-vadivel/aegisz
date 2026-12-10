@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
  */
 
 const DOTS = 11000;
-const DOTS_NARROW = 4000; // phones: fewer, larger dots at a lower frame rate
+const DOTS_NARROW = 3600; // phones: fewer, larger dots at a lower frame rate
 const SECONDS_PER_TURN = 60;
 const TILT = (22 * Math.PI) / 180;
 const FPS = 30;
@@ -64,7 +64,7 @@ export function HeroGlobe({ className }: { className?: string }) {
 
     const draw = (t: number) => {
       const w = canvas.width;
-      const R = w * 0.495;
+      const R = w * 0.49;
       const mid = w / 2;
       const dot = Math.max(1, w * dotScale);
       // The Earth turns eastward, so the centre longitude decreases.
@@ -110,7 +110,6 @@ export function HeroGlobe({ className }: { className?: string }) {
     let visible = true;
     let t = 0;
     let last = 0;
-    let ready = false; // spin only once the page has loaded and gone idle
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -120,7 +119,7 @@ export function HeroGlobe({ className }: { className?: string }) {
       draw(t);
     };
     const sync = () => {
-      const want = ready && visible && !document.hidden && !reduce.matches;
+      const want = visible && !document.hidden && !reduce.matches;
       if (want && !running) {
         running = true;
         last = performance.now();
@@ -146,20 +145,10 @@ export function HeroGlobe({ className }: { className?: string }) {
     io.observe(canvas);
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener("change", sync);
-    let timer = 0;
-    const start = () => {
-      timer = window.setTimeout(() => {
-        ready = true;
-        sync();
-      }, 1200);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    sync();
 
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(timer);
-      window.removeEventListener("load", start);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
