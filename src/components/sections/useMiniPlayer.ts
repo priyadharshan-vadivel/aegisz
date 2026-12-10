@@ -14,7 +14,7 @@ let dismissed = false;
  * changes the class of the element around it.
  *
  * Docked = playing, and the video's own slot has scrolled off the top of the screen.
- * Hidden = docked, but a footer, a form or an open dialog is on screen. It keeps playing.
+ * Hidden = docked, but the footer, the contact form or an open dialog is on screen. It keeps playing.
  */
 export function useMiniPlayer(enabled: boolean) {
   const slot = useRef<HTMLDivElement>(null);
@@ -69,7 +69,7 @@ export function useMiniPlayer(enabled: boolean) {
       queued = 0;
       // 72px: the sticky header covers anything above it.
       setPast(!!slot.current && slot.current.getBoundingClientRect().bottom < 72);
-      setCovered(!!document.querySelector("dialog[open]") || Array.from(document.querySelectorAll("footer, form")).some(onScreen));
+      setCovered(!!document.querySelector("dialog[open]") || Array.from(document.querySelectorAll("footer, [data-dock-hide]")).some(onScreen));
     };
     const queue = () => {
       queued ||= requestAnimationFrame(check);
