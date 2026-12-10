@@ -1,4 +1,4 @@
-import { eventUrl, walkthrough } from "./booking";
+import { booking } from "./booking";
 
 export const site = {
   name: "AegisZ",
@@ -27,28 +27,18 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/** Every "Book a demo" CTA (and the link in emails) opens the Product Walkthrough event in a new tab. */
-export const bookingUrl = eventUrl(walkthrough);
+/** Every "Book a demo" CTA (and the link in emails) opens the IAAC Product Demo event in a new tab. */
+export const bookingUrl = booking("iaac").url;
 
 export const demoCta: NavItem = { label: "Book a demo", href: bookingUrl };
 
-/* The footer carries the three service pages; the header keeps one Services link. */
-export const footerNav: NavItem[] = [
-  { label: "Services", href: "/services" },
-  { label: "Assessment & advisory", href: "/services/assessment-advisory" },
-  { label: "Enterprise solutions", href: "/services/enterprise-solutions" },
-  { label: "Security engineering", href: "/services/security-engineering" },
-  { label: "Products", href: "/products" },
-  { label: "IAAC", href: "/products/iaac" },
-  { label: "Cyber Sandbox", href: "/products/cyber-sandbox" },
-  { label: "Partnerships", href: "/partnerships" },
-  { label: "Contact", href: "/contact" },
-];
+/* The footer repeats only the four main links; deep pages are reached from their hubs. */
+export const footerNav: NavItem[] = mainNav;
 
 export const legalNav: NavItem[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Use", href: "/terms" },
-  { label: "Cookie Notice", href: "/cookies" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
   { label: "Responsible Disclosure", href: "/security" },
   { label: "Accessibility", href: "/accessibility" },
 ];

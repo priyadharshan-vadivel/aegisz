@@ -5,12 +5,13 @@ import { companyLinkedIn, footerNav, legalNav, site } from "@/content/site";
 
 const linkCls = "inline-flex min-h-11 items-center text-fg-muted transition-colors hover:text-fg";
 
+/* Logo and line, the four main links, how to reach us, then one legal row. Nothing the header does not already say twice. */
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-bg">
-      <Container className="grid gap-12 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:gap-16 lg:gap-24">
+      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:gap-16">
         <div className="max-w-sm">
           <Link href="/" className="inline-flex min-h-11 items-center rounded-sm" aria-label="AegisZ home">
             <Wordmark />
@@ -18,49 +19,43 @@ export function Footer() {
           <p className="mt-3 text-sm text-fg-subtle">{site.tagline}</p>
         </div>
 
-        <nav aria-labelledby="footer-nav-title">
-          <h2 id="footer-nav-title" className="text-sm font-medium text-fg-subtle">
-            Site
-          </h2>
-          <ul className="mt-2 grid grid-cols-2 gap-x-8 text-[0.9375rem] sm:grid-cols-1">
+        <nav aria-label="Footer">
+          <ul className="text-[0.9375rem]">
             {footerNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={linkCls}>
+                <a href={item.href} className={linkCls}>
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div>
-          <h2 className="text-sm font-medium text-fg-subtle">Contact</h2>
-          <ul className="mt-2 text-[0.9375rem]">
+        <ul className="text-[0.9375rem]" aria-label="Contact details">
+          <li>
+            <a href={`mailto:${site.email}`} className={linkCls}>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <a href={site.phoneHref} className={linkCls}>
+              {site.phone}
+            </a>
+          </li>
+          <li className="flex min-h-11 items-center text-fg-muted">{site.location}</li>
+          {companyLinkedIn && (
             <li>
-              <a href={`mailto:${site.email}`} className={linkCls}>
-                {site.email}
+              <a href={companyLinkedIn} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
-            <li>
-              <a href={site.phoneHref} className={linkCls}>
-                {site.phone}
-              </a>
-            </li>
-            <li className="inline-flex min-h-11 items-center text-fg-muted">{site.location}</li>
-            {companyLinkedIn && (
-              <li>
-                <a href={companyLinkedIn} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
+          )}
+        </ul>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-border py-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-border py-6 text-sm text-fg-subtle md:flex-row md:items-center md:justify-between">
         <p>
-          © {year} {site.name}. Built in India.
+          © {year} {site.name}
           {process.env.NEXT_PUBLIC_BUILD_MARKER && (
             <span className="ml-3 font-mono text-xs" data-build-marker>
               Preview build {process.env.NEXT_PUBLIC_BUILD_MARKER}
