@@ -10,13 +10,8 @@
 export type Leader = {
   name: string;
   title: string;
-  /** Optional: leave it out rather than invent one. The card renders without it. */
-  summary?: string;
-  /** Path under public/, e.g. "/team/name.webp". Required: no monogram fallback. */
+  /** Square portrait under public/. */
   photo: string;
-  /** Describes the portrait for screen readers. */
-  photoAlt: string;
-  linkedin?: string;
 };
 
 export const company = {
@@ -32,46 +27,14 @@ export const company = {
     "To engineer and deliver practical, trustworthy cybersecurity products, enterprise solutions, and hands-on defence environments—helping organisations protect their digital infrastructure and empowering defenders with verified real-world capability.",
 
   /*
-   * Leadership is data: Leadership.tsx renders whatever is in this array, for
-   * 2, 3 or 4 people. Order: Priyadharshan Vadivel, Jejo J, Satyajith Palliyil, Vadivel S.
-   * Add nobody without Priyadharshan's say-so, and never invent a bio, photo or
-   * URL. See "How to add a leader" in docs/HANDOFF.md.
-   *
-   * `summary` is his own wording, not the profile's: do not reword it. `photo`
-   * is required. `linkedin` is optional, and only
-   * ever a real URL.
+   * Rendered by Leadership.tsx as name and designation only: no bios, no
+   * LinkedIn. Add nobody without Priyadharshan's say-so.
    */
   leadership: [
-    {
-      name: "Priyadharshan Vadivel",
-      title: "Founder & Chief Executive Officer",
-      summary: "Leads AegisZ's strategy, growth, partnerships and investor relations.",
-      photo: "/team/priyadharshan-vadivel.webp",
-      photoAlt: "Portrait of Priyadharshan Vadivel, Founder and Chief Executive Officer of AegisZ",
-      linkedin: "https://www.linkedin.com/in/priyadharshan-vadivel/",
-    },
-    {
-      name: "Jejo J",
-      title: "Co-Founder",
-      summary:
-        "Leads AegisZ's technology vision, product architecture and engineering across the platform.",
-      photo: "/team/jejo-j.webp",
-      photoAlt: "Portrait of Jejo J, Co-Founder of AegisZ",
-      linkedin: "https://www.linkedin.com/in/jejo-j/",
-    },
-    {
-      name: "Satyajith Palliyil",
-      title: "Director",
-      // No summary: none has been supplied. Do not invent one.
-      photo: "/team/satyajith-palliyil.webp",
-      photoAlt: "Portrait of Satyajith Palliyil, Director of AegisZ",
-    },
-    {
-      name: "Vadivel S",
-      title: "Director",
-      photo: "/team/vadivel-s.webp",
-      photoAlt: "Portrait of Vadivel S, Director of AegisZ",
-    },
+    { name: "Priyadharshan Vadivel", title: "Founder & Chief Executive Officer", photo: "/team/priyadharshan-vadivel.webp" },
+    { name: "Satyajith Palliyil", title: "Director", photo: "/team/satyajith-palliyil.webp" },
+    { name: "Vadivel S", title: "Director", photo: "/team/vadivel-s.webp" },
+    { name: "Jejo J", title: "Co-Founder", photo: "/team/jejo-j.webp" },
   ] as Leader[],
 };
 
