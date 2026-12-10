@@ -380,16 +380,8 @@ test("dev: Turnstile error codes are shown", async () => {
   assert.equal(r.status, 400);
   assert.equal(r.body.debug, "turnstile: invalid-input-secret");
 });
-test("hero Connect chooser: every option is an allow-listed interest and is accepted server-side", async () => {
-  const { interests } = await import("../src/lib/forms.ts");
-  const allowed = new Set<string>(interests.map((i) => i.value));
-  const { connectOptions } = await import("../src/content/connect.ts");
-  assert.equal(connectOptions.length, 7);
-  for (const o of connectOptions) {
-    assert.ok(allowed.has(o.interest), `${o.label}: ${o.interest} is not allow-listed`);
-    const { d, saved } = deps();
-    const r = await submitContact({ ...good, interest: o.interest, sourcePage: "/" }, meta, d);
-    assert.equal(r.status, 200, o.interest);
-    assert.equal(saved[0].interest, o.interest);
-  }
+test("Connect dialog: exactly the four Cal ID events, each a cal.id URL", async () => {
+  const { bookingEvents } = await import("../src/content/booking.ts");
+  assert.deepEqual(bookingEvents.map((e) => e.title), ["Enterprise Security Solutions", "Custom Security Design", "Partnership Call", "IAAC Product Demo"]);
+  for (const e of bookingEvents) assert.match(e.url, /^https:\/\/cal\.id\/priyadharshan-aegisz\/[a-z-]+$/, e.title);
 });

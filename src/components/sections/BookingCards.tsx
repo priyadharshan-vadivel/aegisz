@@ -1,48 +1,31 @@
-import { LinkButton } from "@/components/ui/Button";
-import { bookingEvents, eventUrl } from "@/content/booking";
+import { bookingEvents } from "@/content/booking";
+import { cn } from "@/lib/cn";
 
 /*
- * The public Cal.id events as two full-width ruled rows: title left, the
- * lengths and the action right. Each link opens Cal.id in a new tab.
+ * The four Cal ID events as ruled rows: title, one line, and the whole row is
+ * the link (new tab). `compact` is the Connect dialog's size.
  */
-
-const chip =
-  "inline-flex min-h-11 items-center border-b border-border-strong px-1 font-mono text-sm text-fg transition-colors duration-[var(--ae-dur-fast)] hover:border-accent";
-
-export function BookingCards() {
+export function BookingCards({ compact = false, headingLevel = "h2" }: { compact?: boolean; headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel;
   return (
-    <ul className="border-b border-border-strong">
+    <ul className={cn("border-b", compact ? "border-border-strong" : "border-border")}>
       {bookingEvents.map((e) => (
-        <li
-          key={e.id}
-          className="grid gap-8 border-t border-border-strong py-10 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-20"
-        >
-          <div>
-            <h2 id={`book-${e.id}`} className="text-h2 text-fg">
+        <li key={e.id} className={cn("border-t", compact ? "border-border-strong" : "border-border")}>
+          <a
+            href={e.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("group block", compact ? "py-4" : "py-8 sm:py-10")}
+          >
+            <H className={cn("font-semibold text-fg group-hover:text-accent", compact ? "text-base" : "text-h3")}>
               {e.title}
-            </h2>
-            <p className="mt-3 max-w-[40ch] text-fg-muted">{e.body}</p>
-          </div>
-          <div className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
-            <ul aria-label={`${e.title} lengths`} className="flex flex-wrap gap-x-6 gap-y-2">
-              {e.durations.map((d) => (
-                <li key={d}>
-                  <a
-                    href={eventUrl(e, d)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${e.title}, ${d} minutes (opens in a new tab)`}
-                    className={chip}
-                  >
-                    {d} min
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <LinkButton href={eventUrl(e)}>
-              Schedule<span className="sr-only"> a {e.title}</span>
-            </LinkButton>
-          </div>
+              <span className="sr-only"> (opens Cal ID in a new tab)</span>
+            </H>
+            <p className={cn("mt-1.5 max-w-[52ch] text-fg-muted", compact ? "text-sm" : "text-body")}>{e.body}</p>
+            {!compact && (
+              <span className="mt-4 inline-block font-semibold text-accent underline-offset-4 group-hover:underline">Book a call</span>
+            )}
+          </a>
         </li>
       ))}
     </ul>

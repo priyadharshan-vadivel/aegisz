@@ -3,13 +3,13 @@
 import { useId, useRef } from "react";
 import { X } from "lucide-react";
 import { buttonClasses } from "@/components/ui/Button";
-import { connectOptions } from "@/content/connect";
+import { BookingCards } from "./BookingCards";
 import { cn } from "@/lib/cn";
 
 /*
  * The "Connect" button (header, closing screen). The trigger is a real link to /contact, so it works with no JS and
  * during SSR; with JS it opens a native <dialog> (showModal gives the focus trap, Esc to close
- * and focus return for free). Each choice is a plain link to /contact?interest=<allow-listed value>.
+ * and focus return for free). The four choices are the Cal ID events, each opening in a new tab.
  */
 export function ConnectDialog({ label, className, size = "lg" }: { label: string; className?: string; size?: "sm" | "lg" }) {
   const titleId = useId();
@@ -58,19 +58,10 @@ export function ConnectDialog({ label, className, size = "lg" }: { label: string
               <span className="sr-only">Close</span>
             </button>
           </div>
-          <p className="mt-2 text-sm text-fg-muted">Choose a topic and we will take you to the contact form.</p>
-          <ul className="mt-6 border-t border-border-strong">
-            {connectOptions.map((o) => (
-              <li key={o.interest} className="border-b border-border-strong">
-                <a
-                  href={`/contact?interest=${o.interest}`}
-                  className="flex min-h-12 items-center py-3 text-[0.9375rem] text-fg transition-colors hover:text-accent"
-                >
-                  {o.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 text-sm text-fg-muted">Pick a call. Booking opens in a new tab.</p>
+          <div className="mt-6">
+            <BookingCards compact headingLevel="h3" />
+          </div>
         </div>
       </dialog>
     </>
