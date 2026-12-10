@@ -85,6 +85,7 @@ const sections: LegalSection[] = [
           "Resend, our email provider, delivers the notification to us, the confirmation to you, and the IAAC overview link.",
           "Our own mailbox receives the notification, including everything you wrote in the form.",
           "Cloudflare Turnstile checks that a form is being filled in by a person. It is loaded only on pages that have a form.",
+          "Vimeo serves the film on the homepage; its player receives your IP address and browser details when it loads.",
           "Vercel hosts the website.",
         ])}
         <p>

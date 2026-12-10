@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUp, Play, Volume2, VolumeX, X } from "lucide-react";
 import { videoEmbedSrc, videoWatchUrl, visionVideo, type VisionVideo } from "@/content/video";
 import { cn } from "@/lib/cn";
 import { useMiniPlayer } from "./useMiniPlayer";
 
-const frame = "relative aspect-video w-full overflow-hidden border border-border-strong bg-black";
+const frame = "relative aspect-video w-full overflow-hidden rounded-media bg-black";
 const control = "grid size-11 place-items-center text-fg hover:text-accent";
 
 /*
  * Vision and Mission video. Fixed 16:9 frame, so no layout shift. Renders nothing until
- * content/video.ts sets a source. Embeds are click-to-load: no third-party request is made until
- * the visitor presses play. An MP4 uses preload="none" and never autoplays.
+ * content/video.ts sets a source. An embed loads when half of the frame is on screen and plays
+ * muted, with an unmute button; under reduced motion nothing loads until the visitor presses play.
+ * An MP4 uses preload="none" and never autoplays.
  *
  * `dockable` (Home only, Vimeo only): scrolling past a playing video turns the same iframe into a
  * bottom-right mini-player. The slot keeps its 16:9 box, so nothing shifts.
@@ -21,7 +22,25 @@ export function VideoSlot({ video = visionVideo, dockable = false }: { video?: V
   const [playing, setPlaying] = useState(false);
   const canDock = dockable && !!video?.vimeo;
   const mini = useMiniPlayer(canDock);
-  const { docked } = mini;
+  const { docked, slot, setMuted } = mini;
+  const [auto, setAuto] = useState(false);
+
+  useEffect(() => {
+    const el = slot.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || document.hidden) return;
+        io.disconnect();
+        setMuted(true);
+        setAuto(true);
+        setPlaying(true);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [slot, setMuted]);
   if (!video) return null;
 
   if (video.src) {
@@ -43,7 +62,7 @@ export function VideoSlot({ video = visionVideo, dockable = false }: { video?: V
     );
   }
 
-  const embed = videoEmbedSrc(video);
+  const embed = videoEmbedSrc(video, auto);
   if (!embed) return null;
   const watch = videoWatchUrl(video);
 
@@ -74,6 +93,16 @@ export function VideoSlot({ video = visionVideo, dockable = false }: { video?: V
             referrerPolicy="strict-origin-when-cross-origin"
             className={cn("block w-full border-0", docked ? "aspect-video" : "h-full")}
           />
+          {!docked && video.vimeo && mini.muted && (
+            <button
+              type="button"
+              onClick={mini.toggleMute}
+              className="absolute top-3 right-3 flex min-h-11 items-center gap-2 rounded-pill bg-bg/85 px-4 text-sm font-semibold text-fg"
+            >
+              <VolumeX className="size-5" aria-hidden />
+              Unmute
+            </button>
+          )}
           {docked && (
             <div className="flex items-center justify-between">
               <button type="button" onClick={mini.toggleMute} className={cn(control, "text-accent")} aria-label={mini.muted ? "Unmute video" : "Mute video"}>
@@ -99,8 +128,8 @@ export function VideoSlot({ video = visionVideo, dockable = false }: { video?: V
               // eslint-disable-next-line @next/next/no-img-element
               <img src={video.poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-60" />
             )}
-            <span className="relative font-mono text-label uppercase text-fg-muted">Watch · {video.title}</span>
-            <span className="relative grid size-16 shrink-0 place-items-center rounded-full bg-accent text-black transition-transform duration-[var(--ae-dur-fast)] group-hover:scale-105 sm:size-20">
+            <span className="relative text-sm text-fg-muted">{video.title}</span>
+            <span className="relative grid size-16 shrink-0 place-items-center rounded-full bg-accent text-accent-fg transition-transform duration-[var(--ae-dur-fast)] group-hover:scale-105 sm:size-20">
               <Play className="size-7 translate-x-0.5 fill-current" aria-hidden />
               <span className="sr-only">Play video: {video.title}</span>
             </span>

@@ -45,6 +45,11 @@ const sections: LegalSection[] = [
             <strong>Cal.id</strong> is a separate site. If you follow a &ldquo;Book a demo&rdquo; link you leave AegisZ,
             and Cal.id&apos;s cookie and privacy terms apply there.
           </>,
+          <>
+            <strong>Vimeo</strong> serves the film on the homepage. The player loads, and plays muted, when it scrolls
+            into view (if your device asks for reduced motion, only when you press play). We ask Vimeo not to track
+            you; Vimeo may still use storage or similar technology under its own terms and privacy policy.
+          </>,
         ])}
         <p>Our hosting provider, Vercel, may also keep standard server logs; these are not cookies.</p>
       </>

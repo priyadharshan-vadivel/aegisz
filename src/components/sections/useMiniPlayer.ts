@@ -21,6 +21,7 @@ export function useMiniPlayer(enabled: boolean) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const resume = useRef(false);
   const [past, setPast] = useState(false);
   const [covered, setCovered] = useState(false);
   const [closed, setClosed] = useState(dismissed);
@@ -58,6 +59,22 @@ export function useMiniPlayer(enabled: boolean) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
 
+  // Pause with the tab, and carry on when it comes back.
+  useEffect(() => {
+    if (!enabled) return;
+    const onVisibility = () => {
+      if (document.hidden && playing) {
+        resume.current = true;
+        send("pause");
+      } else if (!document.hidden && resume.current) {
+        resume.current = false;
+        send("play");
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [enabled, playing]);
+
   useEffect(() => {
     if (!enabled || !playing) return;
     let queued = 0;
@@ -92,6 +109,7 @@ export function useMiniPlayer(enabled: boolean) {
     frame,
     subscribe,
     muted,
+    setMuted,
     docked: enabled && playing && past && !closed,
     hidden: covered,
     toggleMute: () => {
