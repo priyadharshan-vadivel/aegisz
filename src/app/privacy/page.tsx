@@ -116,8 +116,9 @@ const sections: LegalSection[] = [
     title: "How long we keep it",
     body: (
       <p>
-        We keep your details for 12 months from our last contact with you, unless a longer period is required by law, and
-        then delete them. You can ask us to delete them sooner at any time.
+        We keep your details for 12 months, unless a longer period is required by law. Deletion is automatic: every day,
+        our systems delete enquiries stored through this website once they are 12 months old. You can ask us to delete
+        them sooner at any time.
       </p>
     ),
   },

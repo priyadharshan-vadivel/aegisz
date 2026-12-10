@@ -1,7 +1,7 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-import { eq } from "drizzle-orm";
+import { and, eq, lt } from "drizzle-orm";
 import { files, leads } from "./schema";
 import type { LeadRecord, SaveLead } from "../leads";
 
@@ -23,6 +23,19 @@ export function dbSaveLead(): SaveLead | null {
   return async (lead: LeadRecord) => {
     const [row] = await d.insert(leads).values(lead).returning({ id: leads.id });
     return row;
+  };
+}
+
+/** Deletes leads where both created_at and consent_at are older than the cutoff. Null when no database. */
+export function dbDeleteLeadsOlderThan() {
+  const d = db();
+  if (!d) return null;
+  return async (cutoff: Date) => {
+    const rows = await d
+      .delete(leads)
+      .where(and(lt(leads.createdAt, cutoff), lt(leads.consentAt, cutoff)))
+      .returning({ id: leads.id });
+    return rows.length;
   };
 }
 

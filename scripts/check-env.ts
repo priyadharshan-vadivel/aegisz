@@ -17,6 +17,7 @@ const required: [string, string][] = [
   ["DOWNLOAD_SECRET", "signing the 7-day IAAC overview links"],
   ["NEXT_PUBLIC_TURNSTILE_SITE_KEY", "Turnstile widget"],
   ["TURNSTILE_SECRET_KEY", "Turnstile server check"],
+  ["CRON_SECRET", "authorising the daily lead purge"],
 ];
 const optional: [string, string][] = [
   ["IP_HASH_SECRET", "falls back to DOWNLOAD_SECRET"],

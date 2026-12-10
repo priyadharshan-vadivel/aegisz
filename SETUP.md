@@ -68,11 +68,7 @@ In the Neon SQL editor:
 delete from leads where lower(work_email) = lower('person@company.com');
 ```
 
-Their emails also sit in your Resend logs (Resend → Emails) and in your inbox, so delete those as well. The privacy notice promises deletion after 24 months; run this periodically:
-
-```sql
-delete from leads where created_at < now() - interval '24 months';
-```
+Their emails also sit in your Resend logs (Resend → Emails) and in your inbox, so delete those as well. The privacy notice promises deletion after 12 months. This is automatic: a daily Vercel Cron calls `/api/cron/purge-leads` (see `vercel.json`), which deletes leads whose `created_at` and `consent_at` are both older than 12 months and logs only the count. It needs `CRON_SECRET` set in Vercel (Production). Resend logs and inbox copies are not covered: delete those by hand.
 
 ## 1. Resend: API key and domain
 
@@ -124,6 +120,7 @@ In Vercel open **Project → Settings → Environment Variables** and add these 
 
 | Name | Required? | What it does | Where to get it |
 |---|---|---|---|
+| `CRON_SECRET` | Yes | Authorises the daily lead purge (Vercel Cron sends it as a Bearer token) | Any random string of 32+ characters, e.g. `openssl rand -hex 32` |
 | `DATABASE_URL` | Yes | Leads database and the stored PDF | Set automatically by the Neon integration (step 0) |
 | `NEXT_PUBLIC_BOOKING_URL` | Recommended | Where every **Book a demo** button goes | Your Cal.id link, e.g. `https://cal.id/priyadharshan-aegisz`. Without it, that link is used. |
 | `RESEND_API_KEY` | Yes | Sends notification, confirmation and overview emails | The `re_…` key from step 1 |
