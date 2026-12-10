@@ -62,7 +62,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Out of scope",
     body: list([
       "Third-party services we use: Vercel, Resend, Cal.id, Cloudflare. Report those to the provider.",
-      "Partner websites: Metier Genesis, Dedcell Security.",
+      "Partner websites, such as Dedcell Security.",
       "Customer environments.",
       <>
         Findings without a direct security impact, such as:

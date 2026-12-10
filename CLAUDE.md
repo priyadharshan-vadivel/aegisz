@@ -44,7 +44,9 @@ Reference: apple.com. Minimal, very generous space, huge confident type, one ide
 - **Motion:** Apple-style fade/slide reveals and scroll-linked scale; transform/opacity only; reduced motion respected; no CLS.
 - **Hero:** real-colour dotted globe (`HeroGlobe`, texture `lib/earthTexture.ts`), "Defend What Matters.", one "Explore" button.
 - IAAC terminal verdict pills (ALLOW outline, BLOCK solid, REVIEW dashed) stay on `/products/iaac`.
-- **No repetition:** each piece of content appears in one place. IAAC and Sandbox live on `/products` only.
+- **No repetition:** each piece of content appears in one place. IAAC and Sandbox live on `/products` only; offering descriptions and "How we work" live on Home, and `/services` links there.
+- **How we work** is five steps (Understand, Design, Engineer, Validate, Deploy; wording in `docs/copy.md`), on Home only, the site's one numbered sequence.
+- **Booking:** the four Cal ID events in `src/content/booking.ts` (Enterprise Security Solutions, Custom Security Design, Partnership Call, IAAC Product Demo) drive both the Connect dialog and the `/contact` "Book a call" block; each opens in a new tab.
 
 ## Sitemap
 `/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
@@ -59,7 +61,7 @@ Reference: apple.com. Minimal, very generous space, huge confident type, one ide
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.
 - "Attackers log in. They don't break in." belongs on the IAAC page only, not as company positioning.
 - Do NOT claim: MSSP / SOC / 24/7 monitoring; authorised distributor status; commercial availability of the Sandbox (it is a **working prototype** — label "Prototype available", CTA "Request early access"); unverified IAAC performance numbers or specs; client logos, testimonials, certifications or awards we don't have.
-- Metier Genesis = cross-border consulting relationship. Dedcell Security = technical research and offensive security collaboration. Neither is a "channel partner".
+- Dedcell Security = technical research and offensive security collaboration, the only partner listed. Not a "channel partner".
 - Partnerships page must keep: "Product availability and commercial arrangements are subject to individual vendor and partner agreements."
 - **Never publish commercial information anywhere on the site, in code or in `public/`:** no prices, plans or tiers, trials, discounts, usage or event limits, seat counts, retention periods, minimum servers, or "priced per server" wording. Direct every commercial question to "Contact us". (A retention period in the privacy notice is a legal disclosure, not commercial information.)
 

@@ -305,9 +305,8 @@ About → Partnerships → SEO → security hardening → full QA.
   already renders the vision, mission, principles and leadership: **reuse those
   sections' copy, do not restate it differently.** No Person JSON-LD exists yet
   and there is no schema plan for one.
-- `/partnerships` for Metier Genesis (cross-border consulting relationship) and
-  Dedcell Security (technical research and offensive security collaboration),
-  both in `company.ts` under `partners`. **Neither is a channel partner or a
+- `/partnerships` for Dedcell Security (technical research and offensive security
+  collaboration), in `company.ts` under `partners`. **Not a channel partner or a
   distributor**, and the page **must** carry: "Product availability and
   commercial arrangements are subject to individual vendor and partner
   agreements."

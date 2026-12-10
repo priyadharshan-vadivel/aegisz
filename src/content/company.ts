@@ -93,20 +93,10 @@ export const offerings = [
 ] as const;
 
 /*
- * Strategic relationships, verbatim from the profile's partner page. The name
- * is shown without the legal suffix. Neither is a channel partner, a
- * distributor or a reseller; do not add programme or commercial wording.
+ * Strategic relationship, verbatim from the profile's partner page. Not a
+ * channel partner, distributor or reseller; no programme or commercial wording.
  */
 export const partners = [
-  {
-    name: "Metier Genesis",
-    href: "https://metiergenesis.com/",
-    domain: "metiergenesis.com",
-    logo: "/partners/metier-genesis.webp",
-    logoSize: { width: 600, height: 358 },
-    description:
-      "Cross-border consulting and digital transformation relationship supporting international business engagements.",
-  },
   {
     name: "Dedcell Security",
     href: "https://dedcellsecurity.in/",
@@ -117,9 +107,6 @@ export const partners = [
       "Technical research and offensive security collaboration supporting security assessment and technical validation.",
   },
 ] as const;
-
-export const partnersClosing =
-  "These relationships extend AegisZ's wider technology, research, and delivery ecosystem.";
 
 export const partnersDisclaimer =
   "Product availability and commercial arrangements are subject to individual vendor and partner agreements.";
