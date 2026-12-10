@@ -37,12 +37,14 @@ export const footerNav: NavItem[] = mainNav;
 
 export const legalNav: NavItem[] = [
   { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
   { label: "Cookies", href: "/cookies" },
+  { label: "Terms", href: "/terms" },
   { label: "Responsible Disclosure", href: "/security" },
   { label: "Accessibility", href: "/accessibility" },
 ];
 
-// Company LinkedIn page. Footer shows the link only once this is set.
-// TODO: add the company LinkedIn URL when the page exists.
-export const companyLinkedIn: string | null = null;
+/* Company social profiles: footer icons, Organization JSON-LD sameAs and llms.txt. Keep all three in step. */
+export const social = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/aegisz-cybersecurity/" },
+  { name: "Instagram", url: "https://www.instagram.com/aegisz.co/" },
+] as const;

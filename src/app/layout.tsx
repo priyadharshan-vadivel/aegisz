@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontMono, fontSans } from "@/styles/fonts";
-import { companyLinkedIn, site } from "@/content/site";
+import { site, social } from "@/content/site";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -34,8 +34,7 @@ const organizationLd = {
   email: site.email,
   telephone: "+91-79049-47207",
   address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  // Empty until the company LinkedIn page exists (see companyLinkedIn in content/site.ts).
-  sameAs: companyLinkedIn ? [companyLinkedIn] : [],
+  sameAs: social.map((s) => s.url),
 };
 
 const websiteLd = {

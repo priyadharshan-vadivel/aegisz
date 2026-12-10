@@ -42,7 +42,11 @@ test("every JSON-LD block is valid JSON with the expected shape", SKIP, () => {
       assert.ok(!/aggregateRating|"review"|"offers"|"price"|"Person"/.test(b), `${route}: forbidden schema type or field`);
       if (data["@type"] === "Organization") {
         assert.deepEqual(data.address, { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" });
-        assert.ok(Array.isArray(data.sameAs), `${route}: sameAs must be an array`);
+        assert.deepEqual(
+          data.sameAs,
+          ["https://www.linkedin.com/company/aegisz-cybersecurity/", "https://www.instagram.com/aegisz.co/"],
+          `${route}: sameAs`,
+        );
       }
       if (data["@type"] === "BreadcrumbList") {
         data.itemListElement.forEach((it: { position: number; item: string }, i: number) => {

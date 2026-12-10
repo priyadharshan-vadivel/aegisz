@@ -1,7 +1,23 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/brand/Logo";
-import { companyLinkedIn, footerNav, legalNav, site } from "@/content/site";
+import { footerNav, legalNav, site, social } from "@/content/site";
+
+/* Hand-drawn 24px glyphs in currentColor, so they take the footer's text colours. No icon library. */
+const socialIcon: Record<(typeof social)[number]["name"], React.ReactNode> = {
+  LinkedIn: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="size-5" fill="currentColor">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4V9.75Z" />
+    </svg>
+  ),
+  Instagram: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+};
 
 const linkCls = "inline-flex min-h-11 items-center text-fg-muted transition-colors hover:text-fg";
 
@@ -43,13 +59,20 @@ export function Footer() {
             </a>
           </li>
           <li className="flex min-h-11 items-center text-fg-muted">{site.location}</li>
-          {companyLinkedIn && (
-            <li>
-              <a href={companyLinkedIn} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+          <li className="-ml-3 flex">
+            {social.map((s) => (
+              <a
+                key={s.name}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`AegisZ on ${s.name} (opens in a new tab)`}
+                className="inline-flex size-11 items-center justify-center rounded-sm text-fg-muted transition-colors hover:text-fg"
+              >
+                {socialIcon[s.name]}
               </a>
-            </li>
-          )}
+            ))}
+          </li>
         </ul>
       </Container>
 
@@ -62,7 +85,7 @@ export function Footer() {
             </span>
           )}
         </p>
-        <nav aria-label="Legal">
+        <nav aria-label="Legal" className="flex flex-col gap-x-6 md:flex-row md:items-center">
           <ul className="flex flex-wrap items-center gap-x-6">
             {legalNav.map((item) => (
               <li key={item.href}>
@@ -72,6 +95,12 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="flex min-h-11 items-center">
+            Privacy contact:&nbsp;
+            <a href={`mailto:${site.email}`} className="transition-colors hover:text-fg-muted">
+              {site.email}
+            </a>
+          </p>
         </nav>
       </Container>
     </footer>
