@@ -108,7 +108,7 @@ export function VisionMission() {
         </Stagger>
         {visionVideo && (
           <div className="mt-12 lg:mt-16">
-            <VideoSlot />
+            <VideoSlot dockable />
           </div>
         )}
       </Container>

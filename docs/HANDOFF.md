@@ -1,5 +1,14 @@
 # HANDOFF — AegisZ website rebuild
 
+## Job A: fixes, sticky video, fact updates (done 2026-12-10)
+
+- **Audit report** removed from history (it was never pushed) and `docs/AUDIT-*.md` is gitignored; the file stays on disk.
+- **Mini-player** (Home only): `useMiniPlayer.ts` + `<VideoSlot dockable />`, hand-rolled Vimeo postMessage, no new dependency, no CSP change (`frame-src` already allows Vimeo). "Close" lasts until the page is reloaded; nothing is stored, so the Cookie Notice stays true.
+- **Testing the video:** Vimeo returns 401 to headless Chromium. Use installed Chrome, headed (`chromium.launch({ channel: "chrome", headless: false })`).
+- **Facts:** Jejo J is "Co-Founder"; phone is +91 79049 47207; operator is "AegisZ, a proprietorship concern of Priyadharshan Vadivel" (Privacy, Terms).
+- **JSON-LD:** BreadcrumbList on every inner page, SoftwareApplication on IAAC; `seo.test.ts` enforces both. `/security` is no longer numbered.
+- **Job B** (scroll experience) is still uncommitted in `C:aegisz-work`: `ScrollKit.tsx`, `src/lib/scroll/`. Left untouched.
+
 ## Which build am I seeing?
 
 - The footer of every non-production build ends with **"Preview build <short SHA>"** (Vercel previews and local builds; never production). Compare it with `git log -1 --format=%h` on `redesign-2026`.
@@ -13,7 +22,7 @@
 **NEEDS LEGAL REVIEW before launch:** `/privacy`, `/terms`, `/cookies`, `/security` and `/accessibility` are drafts written from what the code does. Have a lawyer read all five before the site goes live.
 
 **Facts the owner must supply** (none are invented; the pages avoid or soften each):
-- Registered entity name and registered address (pages say only "AegisZ").
+- Registered address of the proprietorship (none is published).
 - Grievance officer / data contact name and contact details, if the DPDP Rules require one published (pages give contact@aegisz.in only).
 - Data retention period (Privacy says "as long as we need it, then delete; sooner on request", no number).
 - Where the Neon database and Vercel project are hosted (Privacy says providers "may" process outside India).

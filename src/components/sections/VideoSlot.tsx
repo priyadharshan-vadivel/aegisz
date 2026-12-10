@@ -1,18 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { Play } from "lucide-react";
+import { ArrowUp, Play, Volume2, VolumeX, X } from "lucide-react";
 import { videoEmbedSrc, videoWatchUrl, visionVideo, type VisionVideo } from "@/content/video";
+import { cn } from "@/lib/cn";
+import { useMiniPlayer } from "./useMiniPlayer";
 
 const frame = "relative aspect-video w-full overflow-hidden border border-border-strong bg-black";
+const control = "grid size-11 place-items-center text-fg hover:text-accent";
 
 /*
  * Vision and Mission video. Fixed 16:9 frame, so no layout shift. Renders nothing until
  * content/video.ts sets a source. Embeds are click-to-load: no third-party request is made until
  * the visitor presses play. An MP4 uses preload="none" and never autoplays.
+ *
+ * `dockable` (Home only, Vimeo only): scrolling past a playing video turns the same iframe into a
+ * bottom-right mini-player. The slot keeps its 16:9 box, so nothing shifts.
  */
-export function VideoSlot({ video = visionVideo }: { video?: VisionVideo | null }) {
+export function VideoSlot({ video = visionVideo, dockable = false }: { video?: VisionVideo | null; dockable?: boolean }) {
   const [playing, setPlaying] = useState(false);
+  const canDock = dockable && !!video?.vimeo;
+  const mini = useMiniPlayer(canDock);
+  const { docked } = mini;
   if (!video) return null;
 
   if (video.src) {
@@ -39,16 +48,46 @@ export function VideoSlot({ video = visionVideo }: { video?: VisionVideo | null 
   const watch = videoWatchUrl(video);
 
   return (
-    <div className={frame}>
+    <div ref={mini.slot} tabIndex={-1} className={frame}>
       {playing ? (
-        <iframe
-          src={embed}
-          title={video.title}
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 size-full border-0"
-        />
+        // One element in both states: only its classes change, so the iframe never reloads.
+        <div
+          data-mini-player={docked ? "" : undefined}
+          role={docked ? "group" : undefined}
+          aria-label={docked ? `Mini player: ${video.title}` : undefined}
+          className={
+            docked
+              ? cn(
+                  "fixed right-3 bottom-3 z-40 w-[60vw] animate-[rise_var(--ae-dur-base)_ease-out] border border-border-strong bg-bg p-1 sm:right-4 sm:bottom-4 sm:w-[360px]",
+                  mini.hidden && "invisible",
+                )
+              : "absolute inset-0"
+          }
+        >
+          <iframe
+            ref={mini.frame}
+            onLoad={canDock ? mini.subscribe : undefined}
+            src={embed}
+            title={video.title}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className={cn("block w-full border-0", docked ? "aspect-video" : "h-full")}
+          />
+          {docked && (
+            <div className="flex items-center justify-between">
+              <button type="button" onClick={mini.toggleMute} className={cn(control, "text-accent")} aria-label={mini.muted ? "Unmute video" : "Mute video"}>
+                {mini.muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
+              </button>
+              <button type="button" onClick={mini.backToVideo} className={control} aria-label="Back to video">
+                <ArrowUp className="size-5" aria-hidden />
+              </button>
+              <button type="button" onClick={mini.close} className={control} aria-label="Close mini player and pause video">
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+          )}
+        </div>
       ) : (
         <>
           <button
