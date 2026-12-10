@@ -1,5 +1,26 @@
 # HANDOFF — AegisZ website rebuild
 
+## LAUNCHED (2026-12-11) — read first
+- `main` = PR #2 merge `344b213`, tagged **`v2026.12`**. The old site is tagged **`old-site-2025`** (`15f2c37`); to roll
+  back, redeploy that tag's commit from Vercel → Deployments (or revert the merge commit).
+- Branches `redesign-2026`, `hotfix-claims`, `repositioning` deleted (local and remote; all were fully in `main`).
+  Remaining: `main` (GitHub default) and `old-static-site` (left alone). New work: branch from `main`, open a PR.
+- Live check after launch: `https://aegisz.in` 200, `www` 308 → apex, CSP + HSTS present, no `X-Robots-Tag`, no
+  "Preview build" footer, `/privacy` shows automatic deletion, `/api/cron/purge-leads` 401 without the secret.
+  Vercel serving `main` on aegisz.in confirms it is the production branch.
+- Not verified by Claude: globe/video in a real browser, Connect's four Cal ID options, a real enquiry reaching
+  contact@aegisz.in, and the first cron run (Vercel → Project → Cron Jobs / Logs: look for `purged N lead(s)`).
+- `www` sends HSTS `max-age=63072000` (Vercel's own) while the app sends 31536000; harmless, reconcile with the
+  CLAUDE.md value when submitting to the preload list.
+
+**Google Search Console (steps for you):**
+1. search.google.com/search-console → Add property → **Domain** → `aegisz.in`.
+2. Add the TXT record it shows in DNS (Cloudflare/Hostinger, wherever DNS is managed), then Verify.
+3. Sitemaps → enter `https://aegisz.in/sitemap.xml` → Submit. Status should read "Success" within a day.
+4. URL Inspection → `https://aegisz.in/` → Request indexing; repeat for `/services`, `/products/iaac`, `/contact`.
+5. Old URLs (`/about`, `/design-services`, `/trust`, `/industries`) redirect; check Pages → "Page with redirect" in a
+   week and leave them, that is expected.
+
 ## Launch job (2026-12-11)
 **Retention (done):** `vercel.json` cron calls `GET /api/cron/purge-leads` daily at 21:30 UTC (03:00 IST). It needs
 `Authorization: Bearer $CRON_SECRET` (401 otherwise, including when the secret is unset). It deletes leads whose
