@@ -10,6 +10,7 @@ import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/compon
 import { iaac } from "@/content/iaac";
 import { demoCta } from "@/content/site";
 import { JsonLd, breadcrumbLd, softwareLd } from "@/lib/ld";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -34,7 +35,7 @@ export const metadata = pageMetadata({
  */
 export default function IaacPage() {
   return (
-    <>
+    <MotionProvider>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: iaac.name, path: iaac.href }])} />
       <JsonLd data={softwareLd({ name: iaac.name, description: iaac.intro, path: iaac.href })} />
       {/* ---------------- Hero (dark) ---------------- */}
@@ -237,6 +238,6 @@ export default function IaacPage() {
         cta={{ href: demoCta.href, label: "Book an IAAC demo" }}
         secondary={{ href: "/contact", label: "Talk to us" }}
       />
-    </>
+    </MotionProvider>
   );
 }

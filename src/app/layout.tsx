@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontMono, fontSans } from "@/styles/fonts";
 import { companyLinkedIn, site } from "@/content/site";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
@@ -70,7 +70,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd).replace(/</g, "\\u003c") }}
         />
-        <MotionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
@@ -82,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-        </MotionProvider>
+        <RevealObserver />
       </body>
     </html>
   );

@@ -1,13 +1,12 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import type { CSSProperties } from "react";
+import { cn } from "@/lib/cn";
 
 /**
- * Scale tied to scroll position (transform only, so no layout shift). `from` is
- * the scale as the box enters from below, `to` once it reaches the middle; with
- * `leaving`, it runs as the box scrolls off the top instead. Off under reduced
- * motion, and until mounted, so the server HTML is the finished page.
+ * Scale tied to scroll position, with no JavaScript: a CSS scroll-driven
+ * animation (globals.css, .scroll-scale). `from` is the scale as the box enters
+ * from below, settling at `to` by mid-screen; `leaving` runs it as the box
+ * scrolls off the top instead. Browsers without scroll timelines, and reduced
+ * motion, simply show it at rest.
  */
 export function ScaleOnScroll({
   children,
@@ -22,17 +21,14 @@ export function ScaleOnScroll({
   leaving?: boolean;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(!window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: leaving ? ["start start", "end start"] : ["start end", "center center"],
-  });
-  const scale = useTransform(scrollYProgress, [0, 1], [from, to]);
   return (
-    <div ref={ref} className={className}>
-      <motion.div style={on ? { scale } : undefined}>{children}</motion.div>
+    <div className={className}>
+      <div
+        className={cn("scroll-scale", leaving && "scroll-scale-leave")}
+        style={{ "--scale-from": from, "--scale-to": to } as CSSProperties}
+      >
+        {children}
+      </div>
     </div>
   );
 }

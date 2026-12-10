@@ -63,10 +63,6 @@
     color: var(--color-fg-subtle);
   }
 
-  /* Dots under the headline stay dim so the type reads over the globe. */
-  .globe-fade {
-    mask-image: linear-gradient(to bottom, var(--ae-globe-dim), black 30%);
-  }
 }
 
 /* Hero word rise: CSS (not JS) so the LCP headline paints before hydration. */
@@ -90,14 +86,46 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* WordReveal ties each word's colour to scroll position. Settle it at full
-     contrast instead of branching in JS, which would change the rendered tree
-     between the server and the client. */
-  .word-reveal {
-    color: var(--color-fg) !important;
-  }
+/*
+ * Reveals (Reveal, Stagger). Inert until RevealObserver arms html[data-motion],
+ * which it never does under reduced motion. Transform and opacity only.
+ */
+html[data-motion] [data-reveal],
+html[data-motion] [data-stagger] > * {
+  transition:
+    opacity var(--ae-dur-slow) var(--ae-ease-out-expo),
+    transform var(--ae-dur-slow) var(--ae-ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 80ms);
+}
+html[data-motion] [data-reveal]:not([data-in]),
+html[data-motion] [data-stagger]:not([data-in]) > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
 
+/* Scroll-linked scale (ScaleOnScroll): CSS scroll timelines, no JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-scale {
+      animation: scroll-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .scroll-scale-leave {
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes scroll-scale {
+  from { transform: scale(var(--scale-from)); }
+  to { transform: scale(var(--scale-to)); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;

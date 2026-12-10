@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { mainNav } from "@/content/site";
-import { easeOutExpo, dur } from "@/styles/motion";
 import { cn } from "@/lib/cn";
 
 const items = mainNav;
@@ -51,49 +49,37 @@ export function MobileMenu({ pathname }: { pathname: string }) {
     };
   }, [open]);
 
-  const panel = (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          id="mobile-menu"
-          ref={panelRef}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: dur.fast }}
-          className="fixed inset-0 z-[35] overflow-y-auto bg-bg pt-header lg:hidden"
-        >
-          <nav aria-label="Mobile" className="px-gutter pt-6 pb-10">
-            <ul className="flex flex-col">
-              {items.map((item, i) => {
-                const active = pathname === item.href;
-                return (
-                  <motion.li
-                    key={item.href}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: dur.base, delay: 0.03 * i, ease: easeOutExpo }}
-                  >
-                    {/* Plain anchor: full page load, same reason as the desktop nav. */}
-                    <a
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "block py-2.5 text-[2rem] leading-tight font-semibold tracking-[-0.03em]",
-                        active ? "text-fg" : "text-fg-muted",
-                      )}
-                    >
-                      {item.label}
-                    </a>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </nav>
-        </motion.div>
-      )}
-    </AnimatePresence>
+  // CSS fade only (no animation library on the shared path); reduced motion is handled globally.
+  const panel = open && (
+    <div
+      id="mobile-menu"
+      ref={panelRef}
+      className="fixed inset-0 z-[35] animate-[fade-in_var(--ae-dur-fast)_ease-out] overflow-y-auto bg-bg pt-header lg:hidden"
+    >
+      <nav aria-label="Mobile" className="px-gutter pt-6 pb-10">
+        <ul className="flex flex-col">
+          {items.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <li key={item.href}>
+                {/* Plain anchor: full page load, same reason as the desktop nav. */}
+                <a
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "block py-2.5 text-[2rem] leading-tight font-semibold tracking-[-0.03em]",
+                    active ? "text-fg" : "text-fg-muted",
+                  )}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
   );
 
   return (

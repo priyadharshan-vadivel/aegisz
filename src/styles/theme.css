@@ -83,7 +83,6 @@
   --ae-container-max: 80rem;
   --ae-measure: 40rem;
   --ae-header-h: 3.25rem;
-  --ae-globe-dim: rgb(0 0 0 / 0.35); /* mask alpha over the globe's top */
 
   --ae-dur-fast: 160ms;
   --ae-dur-base: 320ms;
