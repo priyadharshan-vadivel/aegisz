@@ -114,6 +114,12 @@ html[data-motion] [data-stagger]:not([data-in]) > * {
     .scroll-scale-leave {
       animation-range: exit 0% exit 100%;
     }
+    /* Any transform makes this box the containing block for position: fixed, which would pin the
+       docked mini-player to the (off-screen) section instead of the viewport. Docking happens only
+       once the section has scrolled away, so dropping the scale then is never seen. */
+    .scroll-scale:has([data-mini-player]) {
+      animation: none;
+    }
   }
 }
 @keyframes scroll-scale {
