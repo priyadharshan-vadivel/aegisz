@@ -82,12 +82,17 @@ Name and designation only, in this order (Redesign Phase 1): Priyadharshan Vadiv
 (Founder & Chief Executive Officer), Satyajith Palliyil (Director), Vadivel S
 (Director), Jejo J (Co-Founder). Never shorten "Priyadharshan Vadivel".
 
-## Home, Redesign Phase 1 (Priyadharshan's lines)
-- Why AegisZ headline: "The right security technology for organisations in India."
+## Home, Redesign Phase 1
+Supplied by Priyadharshan:
 - Why AegisZ body (verbatim): "AegisZ is developing technology partnerships and product sourcing opportunities with global cybersecurity vendors and technology providers, with the objective of bringing suitable cybersecurity solutions to the Indian market."
-- "And when you need something specific, we custom-design the security product for it."
 - Closing: "Let's secure what matters to you."
-- An initiative in development: no vendor names, customers or signed-partnership claims.
+
+**Drafted during the build, PENDING his approval (not profile wording):**
+- "The right security technology for organisations in India."
+- "And when you need something specific, we custom-design the security product for it."
+- Section headings: "What we do", "What we hold to", "Our team"; link text "Learn more".
+
+An initiative in development: no vendor names, customers or signed-partnership claims.
 
 ## Contact
 contact@aegisz.in · +91 79049 47207 (phone/WhatsApp) · www.aegisz.in · Tamil Nadu, India

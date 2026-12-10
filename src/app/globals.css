@@ -65,7 +65,7 @@
 
   /* Dots under the headline stay dim so the type reads over the globe. */
   .globe-fade {
-    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.35), black 30%);
+    mask-image: linear-gradient(to bottom, var(--ae-globe-dim), black 30%);
   }
 }
 
