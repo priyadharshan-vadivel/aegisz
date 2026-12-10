@@ -38,7 +38,7 @@ export default function PartnershipsPage() {
           </h1>
           <p className="mt-8 max-w-measure text-lead text-fg-muted">
             How we work with global vendors is on{" "}
-            <Link href="/#why" className="text-accent underline-offset-4 hover:underline">
+            <Link href="/#why" className="text-accent underline underline-offset-4">
               our homepage
             </Link>
             . Here is who we work with today.

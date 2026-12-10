@@ -174,11 +174,9 @@ export default function IaacPage() {
             <Stagger as="div">
               <dl>
               {iaac.guardrails.map((g) => (
-                <StaggerItem key={g.title}>
-                  <div className="border-t border-zinc-200 py-8">
-                    <dt className="text-h3 text-ink">{g.title}</dt>
-                    <dd className="mt-2 max-w-measure text-body text-zinc-500">{g.body}</dd>
-                  </div>
+                <StaggerItem key={g.title} className="border-t border-zinc-200 py-8">
+                  <dt className="text-h3 text-ink">{g.title}</dt>
+                  <dd className="mt-2 max-w-measure text-body text-zinc-500">{g.body}</dd>
                 </StaggerItem>
               ))}
               </dl>
