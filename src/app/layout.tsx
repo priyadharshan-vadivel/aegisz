@@ -50,7 +50,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Browser UI colour can't read CSS variables; keep in sync with --ae-black in theme.css.
   // One value, not a pair: the site has no light theme.
-  themeColor: "#0A0A0B",
+  themeColor: "#05070A",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

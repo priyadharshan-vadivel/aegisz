@@ -9,7 +9,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-[background-color,color,border-color,transform,filter] duration-[var(--ae-dur-fast)] ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-cta text-cta-fg hover:brightness-110",
+  primary: "bg-cta text-cta-fg hover:brightness-90",
   secondary: "border border-border-strong text-fg hover:border-fg-subtle hover:bg-surface-2",
   ghost: "text-fg-muted hover:text-fg",
 };

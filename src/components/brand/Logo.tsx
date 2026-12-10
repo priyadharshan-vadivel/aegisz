@@ -26,7 +26,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 text-fg", className)}>
-      <LogoMark />
+      <LogoMark className="text-logo" />
       <span className="text-lg font-semibold tracking-[0.08em]">AEGISZ</span>
     </span>
   );

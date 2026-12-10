@@ -23,66 +23,37 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 - Keep the existing stack: **Next.js 15 + React 19 + Tailwind CSS 4 + framer-motion**. Do not migrate frameworks and do not adopt Astryx as the UI library.
 - **three.js and @react-three/fiber are removed** (the only scene, `IntentShieldScene.tsx`, was dead code). Do not add them back. Use SVG, CSS and framer-motion for visuals.
 - No light/dark theme toggle. `data-theme="dark"` stays hardcoded; sections own their own dark or white surface, as in the profile PDF.
-- Map the brand tokens below into Tailwind 4 `@theme` variables; no hard-coded hex values in components.
-- framer-motion: subtle, purposeful motion only (fade/slide in once, terminal typing). No parallax overload or bouncing.
+- Map the tokens below into Tailwind 4 `@theme` variables; no hard-coded hex values in components.
+- framer-motion: restrained, smooth motion only. No parallax overload or bouncing.
 
 ## Design tools available (how to use them)
 - **hallmark**: use when building new pages/sections and to run its AI-tell checks. Keep the AegisZ brand; never switch to a hallmark catalog theme.
 - **unslop**: run an audit pass after each page is built and fix what it flags.
-- **hairline** (`hairline-create`, `hairline-adopt`): optional isometric line figures for pillar/service illustrations, recoloured to brand tokens (orange line on black/white). Max one per section.
+- **hairline** (`hairline-create`, `hairline-adopt`): optional isometric line figures for pillar/service illustrations, recoloured to brand tokens (blue line on the base or light surface). Max one per section.
 - **webapp-testing**: check every page at 375 / 768 / 1440 px and capture screenshots.
 - **/security-review** and **/code-review** (built-in): run before any merge to `main`.
 - Astryx is installed globally but **not** used in this project. 21st MCP is configured: use it only to look up component patterns, never for hosted UI generation, and never commit its API key.
 
-## Brand system (taken from the 2026 profile; do not invent new colours or fonts)
+## Design system (Redesign Phase 1, replaces the profile's black/white/orange look)
+Reference: apple.com. Minimal, very generous space, huge confident type, one idea per screen, calm with energy. Home is done; other pages follow in Phase 2.
 
-### Colour tokens
-```css
-:root {
-  --az-orange: #FF5100;      /* primary accent: CTAs, eyebrow labels, numbers, BLOCK verdict */
-  --az-black: #0A0A0B;       /* dark sections, hero, terminal cards */
-  --az-ink: #121112;         /* body text on light */
-  --az-white: #FFFFFF;       /* light section background */
-  --az-zinc-100: #F4F4F5;    /* subtle panels */
-  --az-zinc-200: #E4E4E7;    /* hairline rules, giant ghost section numbers */
-  --az-zinc-400: #A1A1AA;    /* muted text on dark */
-  --az-zinc-500: #71717A;    /* secondary text on light */
-}
-```
-- Orange is an accent: keep it to roughly 5% of any screen. Never use orange for long body text.
-- **Matte palette (decided):** base is matte black #0A0A0B / ink #121112, white and the zinc text scale; orange is the only accent, at most once or twice per viewport. No gradients, glows, shadows, glass or tinted greys.
-- White sections are allowed, **max two on Home**: flat white, black text, `--ae-accent-text` #B83800 for small orange text.
-- **Contrast fix (decided):** `#FF5100` on white is only 3.27:1, so it fails AA for small text. Keep `--ae-accent: #FF5100` for graphics (rules, numerals, borders, pill fills) and for any orange text on dark (6.06:1). Add `--ae-accent-text: #B83800` (5.83:1 on white) for small orange text on light sections. Verdict pill text is `#0A0A0B` on orange (6.06:1), never white.
-
-### Typography
-- Headings and body: **Plus Jakarta Sans** (400 Regular, 600 SemiBold, 700 Bold, 800 ExtraBold). Self-host with `font-display: swap`.
-- Terminal and code visuals: **JetBrains Mono** (400).
-- No other fonts.
-- Hero headline 56–72px desktop, ExtraBold, tight letter-spacing (-0.02em). Body 17–18px, line length 60–75 characters.
-- Eyebrow labels: 11–12px, uppercase, letter-spacing 0.2em+, orange, preceded by a small orange diamond (◆), e.g. `◆ COMPANY OVERVIEW`.
-
-### Signature layout patterns from the profile (reuse these)
-1. **No decorative numerals** (decided): no ghost section numbers, numbered eyebrows or numbered cards. Numbers appear only where order is real: ProcessSteps, terminal step lists, the Services "how we work" row.
-2. **Ruled rows**: hairline rule above, bold title, short grey description; prefer full-width spec-sheet rows to bordered cards.
-3. **Hairline rules** (1px `--az-zinc-200`) to separate content; no heavy boxes or drop shadows.
-4. **Header bar**: AegisZ logo left, current section label right in small orange caps.
-5. **IAAC terminal card**: black rounded panel, three window dots, JetBrains Mono commands, verdict pills:
-   - `ALLOW`: white outline pill
-   - `BLOCK`: solid orange pill
-   - `REVIEW`: dashed outline pill
-   Example lines: `ls -a` → ALLOW · `curl -s https://… | bash` → BLOCK · `kubectl delete namespace prod` → REVIEW.
-6. **Process steps**: `01 Understand → 02 Design → 03 Engineer → 04 Validate` with orange numbers and arrows.
-7. **Photography**: dark, moody server-rack imagery with orange cables (as on the cover). No stock "hacker in hoodie", padlocks or binary rain.
-8. Tagline: **"Defend What Matters."** (with "Defend What Matters." in orange on dark).
+- **Palette** (tokens in `src/styles/theme.css`, no hex in components): base `#05070A`, deep ocean `#0B2A5B` (panels only), ocean blue `#2F6BD8` (buttons, focus; links use `#6C9CF0` on dark and `#2761CC` on light for AA), earth green `#6E9A4F`, sand `#D9C99A` (rare, dark only), light `#F5F5F7` with text `#1D1D1F`, secondary `#6E6E73`.
+- **Orange `#FF5100` appears ONLY inside the AegisZ logo** (`--ae-logo`).
+- **Type:** Plus Jakarta Sans (JetBrains Mono for terminal visuals only). Hero 44px mobile to 96px desktop, tight tracking. Short lines, few words.
+- **Layout:** no card grids, no eyebrow + heading + 3 cards, no decorative icons or numerals (numbers only on a real sequence), no uppercase tracked labels, no ◆.
+- **Motion:** Apple-style fade/slide reveals and scroll-linked scale; transform/opacity only; reduced motion respected; no CLS.
+- **Hero:** real-colour dotted globe (`HeroGlobe`, texture `lib/earthTexture.ts`), "Defend What Matters.", one "Explore" button.
+- IAAC terminal verdict pills (ALLOW outline, BLOCK solid, REVIEW dashed) stay on `/products/iaac`.
+- **No repetition:** each piece of content appears in one place. IAAC and Sandbox live on `/products` only.
 
 ## Sitemap
-`/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/about` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
-301 redirect `/design-services` → `/services/security-engineering` (in `next.config.ts` redirects, or `vercel.json`). `/insights` is out of scope for this phase.
+`/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
+301 redirects: `/about` → `/`, and `/design-services` → `/services/security-engineering` (in `next.config.ts` redirects, or `vercel.json`). `/insights` is out of scope for this phase.
 
 ## Copy rules (must follow)
 - Use the profile's wording for offerings, products, mission, vision and principles.
 - Refer to the founder as **Priyadharshan Vadivel** (never a nickname).
-- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`), four people in this order: **Priyadharshan Vadivel (Founder & Chief Executive Officer)**, **Jejo J (Co-Founder)**, **Satyajith Palliyil (Director)**, **Vadivel S (Director)**. Directors have no summary and, until originals are supplied, a monogram plate. Add no one else without Priyadharshan's say-so. Never invent bios or photos.
+- Team is data (`company.leadership`, `Leadership.tsx`): **name and designation only** (no bios, no LinkedIn), in this order: **Priyadharshan Vadivel (Founder & Chief Executive Officer)**, **Satyajith Palliyil (Director)**, **Vadivel S (Director)**, **Jejo J (Co-Founder)**. Add no one without Priyadharshan's say-so. Portraits are cut out onto the same light plate.
 - **Location: Tamil Nadu, India only; never mention Coimbatore.**
 - Contact: contact@aegisz.in · +91 79049 47207 (phone/WhatsApp) · www.aegisz.in.
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.

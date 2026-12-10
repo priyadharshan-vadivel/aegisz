@@ -77,25 +77,17 @@ Status label: **Prototype available** (never "available", never a purchase or si
 | 04 | Privacy & Sovereign Readiness | Promoting customer control over sensitive information and supporting locally controlled security environments where appropriate. |
 | 05 | Responsible Technology | Building and delivering cybersecurity solutions with an emphasis on trust, reliability, and accountability. |
 
-## Leadership
-**Four people, in this order.** The two Directors were reinstated on the
-pre-launch fixes job (Priyadharshan's instruction). They carry no summary and no
-photo yet; do not invent either.
+## Team
+Name and designation only, in this order (Redesign Phase 1): Priyadharshan Vadivel
+(Founder & Chief Executive Officer), Satyajith Palliyil (Director), Vadivel S
+(Director), Jejo J (Co-Founder). Never shorten "Priyadharshan Vadivel".
 
-| Name | Role | Summary | Photo |
-|---|---|---|---|
-| Priyadharshan Vadivel | Founder & Chief Executive Officer | Leads AegisZ's strategy, growth, partnerships and investor relations. | `/team/priyadharshan-vadivel.webp` |
-| Jejo J | Co-Founder | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
-| Satyajith Palliyil | Director | (none) | (none: monogram) |
-| Vadivel S | Director | (none) | (none: monogram) |
-
-The two summaries are Priyadharshan's own wording, supplied on the Stage 3.5
-job; they are not in the profile. Never shorten "Priyadharshan Vadivel".
-LinkedIn URLs exist only for the two founders; do not add any others.
-
-Both portraits are the profile's own, lifted from page 13 at their native
-480×480 and saved as WebP. The source is 480px, so 480px is what ships:
-anything larger would be an upscale.
+## Home, Redesign Phase 1 (Priyadharshan's lines)
+- Why AegisZ headline: "The right security technology for organisations in India."
+- Why AegisZ body (verbatim): "AegisZ is developing technology partnerships and product sourcing opportunities with global cybersecurity vendors and technology providers, with the objective of bringing suitable cybersecurity solutions to the Indian market."
+- "And when you need something specific, we custom-design the security product for it."
+- Closing: "Let's secure what matters to you."
+- An initiative in development: no vendor names, customers or signed-partnership claims.
 
 ## Contact
 contact@aegisz.in · +91 79049 47207 (phone/WhatsApp) · www.aegisz.in · Tamil Nadu, India

@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 
-// Text only: matte black with the orange accent. ImageResponse can't read CSS variables, so the
-// two colours are inlined; keep them in step with --ae-black and --ae-accent in theme.css.
+// Text only: space black with the logo orange. ImageResponse can't read CSS variables, so the
+// two colours are inlined; keep them in step with --ae-black and --ae-logo in theme.css.
 export const alt = "AegisZ — Defend What Matters.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,7 +18,7 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#0a0a0b",
+          background: "#05070a",
           color: "#f4f4f5",
           fontFamily: "sans-serif",
         }}

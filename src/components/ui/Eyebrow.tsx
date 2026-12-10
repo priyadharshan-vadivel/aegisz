@@ -9,24 +9,11 @@ type EyebrowProps = {
   children: React.ReactNode;
 };
 
-/**
- * The profile's eyebrow label: a small orange diamond, then the label in 12px uppercase with wide tracking —
- * `◆ 01 COMPANY OVERVIEW`.
- */
+/** A quiet section label: sentence case, no ornament. Home does not use it. */
 export function Eyebrow({ tone = "dark", as: Tag = "p", id, className, children }: EyebrowProps) {
   return (
-    <Tag
-      id={id}
-      className={cn(
-        "flex items-center gap-2.5 text-label uppercase",
-        tone === "dark" ? "text-accent" : "text-accent-text",
-        className,
-      )}
-    >
-      <span aria-hidden className="text-[0.7em] leading-none">
-        ◆
-      </span>
-      <span>{children}</span>
+    <Tag id={id} className={cn("text-label font-semibold", tone === "dark" ? "text-accent" : "text-accent-text", className)}>
+      {children}
     </Tag>
   );
 }

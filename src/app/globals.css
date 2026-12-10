@@ -2,6 +2,12 @@
 @import "../styles/theme.css";
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   html {
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
@@ -45,33 +51,21 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-fg);
+    background-color: var(--color-cta);
+    color: var(--color-cta-fg);
   }
 }
 
 @layer components {
   .label {
-    font-family: var(--font-mono);
     font-size: var(--ae-text-label);
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--color-fg-subtle);
   }
 
-  .marquee {
-    animation: marquee var(--ae-marquee-dur) linear infinite;
-  }
-  .marquee-wrap:hover .marquee,
-  .marquee-wrap:focus-within .marquee {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  /* Dots under the headline stay dim so the type reads over the globe. */
+  .globe-fade {
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.32) 22%, black 48%);
   }
 }
 
@@ -93,75 +87,6 @@
   50% {
     opacity: 0;
   }
-}
-
-/*
- * Hero intent paths. One 14s cycle per lane, staggered with negative delays so
- * all three are already in flight on load. Only transform and opacity animate;
- * the reduced-motion block at the bottom of this file freezes the lot.
- */
-@layer components {
-  .ip-run {
-    animation: var(--ip-run) 14s linear infinite;
-  }
-  .ip-land {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ip-land 14s linear infinite;
-  }
-  .ip-run-a { --ip-run: ip-run-a; animation-delay: 0s; }
-  .ip-land-a { animation-delay: 0s; }
-  .ip-run-b { --ip-run: ip-run-b; animation-delay: -4.6s; }
-  .ip-land-b { animation-delay: -4.6s; }
-  .ip-run-c { --ip-run: ip-run-c; animation-delay: -9.2s; }
-  .ip-land-c { animation-delay: -9.2s; }
-
-  /* Parked by the IntersectionObserver while the hero is off-screen. */
-  .intent-paths[data-idle] .ip-run,
-  .intent-paths[data-idle] .ip-land {
-    animation-play-state: paused;
-  }
-}
-
-/* Lane A: -60,210 > 420,210 > 480,150 > 820,150 */
-@keyframes ip-run-a {
-  0%      { opacity: 0;   transform: translate(-60px, 210px); }
-  3%      { opacity: 0.9; }
-  23.87%  { transform: translate(420px, 210px); }
-  28.09%  { transform: translate(480px, 150px); }
-  42%     { opacity: 0.9; }
-  45%,
-  100%    { opacity: 0;   transform: translate(820px, 150px); }
-}
-
-/* Lane B: -60,330 > 300,330 > 350,380 > 820,380 */
-@keyframes ip-run-b {
-  0%      { opacity: 0;   transform: translate(-60px, 330px); }
-  3%      { opacity: 0.9; }
-  17.99%  { transform: translate(300px, 330px); }
-  21.52%  { transform: translate(350px, 380px); }
-  42%     { opacity: 0.9; }
-  45%,
-  100%    { opacity: 0;   transform: translate(820px, 380px); }
-}
-
-/* Lane C: -60,560 > 180,560 > 230,610 > 820,610 */
-@keyframes ip-run-c {
-  0%      { opacity: 0;   transform: translate(-60px, 560px); }
-  3%      { opacity: 0.9; }
-  11.99%  { transform: translate(180px, 560px); }
-  15.53%  { transform: translate(230px, 610px); }
-  42%     { opacity: 0.9; }
-  45%,
-  100%    { opacity: 0;   transform: translate(820px, 610px); }
-}
-
-/* The verdict registering, once the command lands on the node. */
-@keyframes ip-land {
-  0%, 42% { opacity: 0;    transform: scale(0.3); }
-  46%     { opacity: 0.55; transform: scale(0.8); }
-  56%,
-  100%    { opacity: 0;    transform: scale(1.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
