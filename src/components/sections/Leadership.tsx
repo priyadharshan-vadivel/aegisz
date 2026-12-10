@@ -7,7 +7,7 @@ import { home } from "@/content/home";
 /* Name and designation only. Every portrait is a square crop on the same plate. */
 export function Leadership() {
   return (
-    <section id="team" aria-labelledby="team-title" className="py-section">
+    <section id="team" data-dock-hide aria-labelledby="team-title" className="py-section">
       <Container>
         <h2 id="team-title" className="text-center text-mega text-fg">
           {home.leadership.title}

@@ -30,8 +30,8 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[calc(100svh-var(--ae-header-h))] flex-col items-center overflow-hidden text-center"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[38%] -z-10 flex justify-center">
-        <ScaleOnScroll leaving from={1} to={1.14} className="w-[min(132vw,60rem)] shrink-0">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%] -z-10 flex justify-center">
+        <ScaleOnScroll leaving from={1} to={1.14} className="w-[min(128vw,48rem)] shrink-0">
           <div className="globe-fade">
             <HeroGlobe className="w-full" />
           </div>

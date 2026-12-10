@@ -65,7 +65,7 @@
 
   /* Dots under the headline stay dim so the type reads over the globe. */
   .globe-fade {
-    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.32) 22%, black 48%);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.35), black 30%);
   }
 }
 
@@ -78,7 +78,8 @@
 }
 @keyframes rise {
   from {
-    opacity: 0;
+    /* Not 0: a fully transparent headline does not count as painted, which delays LCP. */
+    opacity: 0.01;
     transform: translateY(0.35em);
   }
 }

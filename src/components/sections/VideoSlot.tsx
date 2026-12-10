@@ -12,7 +12,7 @@ const control = "grid size-11 place-items-center text-fg hover:text-accent";
 /*
  * Vision and Mission video. Fixed 16:9 frame, so no layout shift. Renders nothing until
  * content/video.ts sets a source. An embed loads when half of the frame is on screen and plays
- * muted, with an unmute button; under reduced motion nothing loads until the visitor presses play.
+ * muted (Vimeo draws its own Unmute button on a muted autoplay); under reduced motion nothing loads until the visitor presses play.
  * An MP4 uses preload="none" and never autoplays.
  *
  * `dockable` (Home only, Vimeo only): scrolling past a playing video turns the same iframe into a
@@ -93,16 +93,6 @@ export function VideoSlot({ video = visionVideo, dockable = false }: { video?: V
             referrerPolicy="strict-origin-when-cross-origin"
             className={cn("block w-full border-0", docked ? "aspect-video" : "h-full")}
           />
-          {!docked && video.vimeo && mini.muted && (
-            <button
-              type="button"
-              onClick={mini.toggleMute}
-              className="absolute top-3 right-3 flex min-h-11 items-center gap-2 rounded-pill bg-bg/85 px-4 text-sm font-semibold text-fg"
-            >
-              <VolumeX className="size-5" aria-hidden />
-              Unmute
-            </button>
-          )}
           {docked && (
             <div className="flex items-center justify-between">
               <button type="button" onClick={mini.toggleMute} className={cn(control, "text-accent")} aria-label={mini.muted ? "Unmute video" : "Mute video"}>

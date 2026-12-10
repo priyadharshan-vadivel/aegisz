@@ -1,5 +1,35 @@
 # HANDOFF — AegisZ website rebuild
 
+## Redesign Phase 1 (Home) — done, pushed, WAITING FOR CEO REVIEW
+Do not start other pages until Priyadharshan has reviewed Home.
+
+**Goal:** apple.com-style direction (see CLAUDE.md "Design system"); orange only in the logo.
+
+**Done:** tokens and type scale; header with Connect; real-colour globe (`HeroGlobe`, texture `lib/earthTexture.ts`);
+Home = hero, vision, mission, film, why, how we work, offerings, principles, team, closing; muted autoplay film with
+mini-player (hidden over team, footer and dialogs); `/about` deleted with a 301; portraits cut out locally (rembg,
+temp venv, not a project dependency) onto one plate; IAAC/Sandbox, intent paths, marquee and Job B scroll files removed.
+
+**QA:** headed Chrome 375/768/1440: no overflow, one h1, film autoplays muted and docks, reduced motion loads no
+player, Explore and Connect work. Text pairs AA. Lint, typecheck, 103 tests, build pass.
+Lighthouse Home: desktop 100/100/100/100, LCP 0.3 s. Mobile a11y/BP/SEO 100, LCP 0.8-1.0 s, CLS 0.003, but
+**performance 77-90 (target 90)**: total blocking time swings 250-1300 ms on this machine, and `/services`
+(no globe) measures the same, so it is shared runtime plus a busy laptop. Re-measure on the Vercel preview.
+
+**Decisions:** other pages inherit the new palette through tokens but are not restyled. Hallmark and unslop rules
+applied (no eyebrows, tracked caps, decorative icons). Hairline not used: no figure was wanted. Session ran on
+Sonnet 5.5, not Opus. `frontend-design` skill updated from github.com/anthropics/skills into ~/.claude/skills.
+
+**Left for Phase 2 / questions for the CEO:**
+- `/services` still repeats the four offerings and the process; restyle Services, Products, Partnerships, Contact.
+- The globe rises from below the headline and sits behind the button; say if the headline should sit on top of it.
+- Two geometric logo PNGs in the OneDrive `public/brand/` were not adopted.
+- Legal: privacy and cookie pages now disclose Vimeo loading on scroll (no click). Include in the legal review.
+- "Book a demo" left the header; it remains on other pages and as "Book an IAAC demo" in Connect.
+- Satyajith's source photo is 400 px; send a larger one for a sharper portrait.
+
+---
+
 ## Job A: fixes, sticky video, fact updates (done 2026-12-10)
 
 - **Audit report** removed from history (it was never pushed) and `docs/AUDIT-*.md` is gitignored; the file stays on disk.

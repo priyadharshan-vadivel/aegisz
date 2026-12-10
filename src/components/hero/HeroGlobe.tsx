@@ -11,14 +11,15 @@ import { cn } from "@/lib/cn";
  * Back-facing dots are the same colour at low opacity.
  */
 
-const DOTS = 7500;
+const DOTS = 11000;
+const DOTS_NARROW = 4000; // phones: fewer, larger dots at a lower frame rate
 const SECONDS_PER_TURN = 60;
 const TILT = (22 * Math.PI) / 180;
 const FPS = 30;
 const START_LON = 62; // centre longitude of the static / first frame
-const ALPHAS = [0.1, 0.5, 0.8, 1]; // back, rim, mid, facing
+const ALPHAS = [0.1, 0.65, 0.9, 1]; // back, rim, mid, facing
 
-function buildDots() {
+function buildDots(DOTS: number) {
   const bytes = Uint8Array.from(atob(EARTH_B64), (c) => c.charCodeAt(0));
   const golden = Math.PI * (3 - Math.sqrt(5));
   const sinLat = new Float32Array(DOTS);
@@ -38,7 +39,7 @@ function buildDots() {
     sinLon[i] = Math.sin(lon);
     cosLon[i] = Math.cos(lon);
   }
-  return { sinLat, cosLat, sinLon, cosLon, colour };
+  return { n: DOTS, sinLat, cosLat, sinLon, cosLon, colour };
 }
 
 export function HeroGlobe({ className }: { className?: string }) {
@@ -49,7 +50,9 @@ export function HeroGlobe({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const dots = buildDots();
+    const narrow = window.matchMedia("(max-width: 639px)").matches;
+    const dots = buildDots(narrow ? DOTS_NARROW : DOTS);
+    const dotScale = narrow ? 0.0074 : 0.0052;
     const cosT = Math.cos(TILT);
     const sinT = Math.sin(TILT);
 
@@ -63,14 +66,14 @@ export function HeroGlobe({ className }: { className?: string }) {
       const w = canvas.width;
       const R = w * 0.495;
       const mid = w / 2;
-      const dot = Math.max(1, w * 0.0038);
+      const dot = Math.max(1, w * dotScale);
       // The Earth turns eastward, so the centre longitude decreases.
       const centre = ((START_LON - (360 * t) / SECONDS_PER_TURN) * Math.PI) / 180;
       const sc = Math.sin(centre);
       const cc = Math.cos(centre);
       const paths: Path2D[] = Array.from({ length: EARTH_PALETTE.length * ALPHAS.length }, () => new Path2D());
 
-      for (let i = 0; i < DOTS; i++) {
+      for (let i = 0; i < dots.n; i++) {
         const sLon = dots.sinLon[i] * cc - dots.cosLon[i] * sc;
         const cLon = dots.cosLon[i] * cc + dots.sinLon[i] * sc;
         const c = dots.cosLat[i];
@@ -107,16 +110,17 @@ export function HeroGlobe({ className }: { className?: string }) {
     let visible = true;
     let t = 0;
     let last = 0;
+    let ready = false; // spin only once the page has loaded and gone idle
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS - 2) return;
+      if (now - last < 1000 / (narrow ? 20 : FPS) - 2) return;
       t += Math.min((now - last) / 1000, 0.1);
       last = now;
       draw(t);
     };
     const sync = () => {
-      const want = visible && !document.hidden && !reduce.matches;
+      const want = ready && visible && !document.hidden && !reduce.matches;
       if (want && !running) {
         running = true;
         last = performance.now();
@@ -142,10 +146,20 @@ export function HeroGlobe({ className }: { className?: string }) {
     io.observe(canvas);
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener("change", sync);
-    sync();
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => {
+        ready = true;
+        sync();
+      }, 1200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("load", start);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
