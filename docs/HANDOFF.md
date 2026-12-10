@@ -1,5 +1,29 @@
 # HANDOFF — AegisZ website rebuild
 
+## Legal/policy upgrade + social links + final recheck (done 2026-12-10, pushed)
+
+**NEEDS LEGAL REVIEW** (lawyer to read `/privacy`, `/cookies`, `/terms`, `/security`, `/accessibility` before launch). Every open item:
+- `/privacy`: **Registered address [to be confirmed by AegisZ]** (shown on the page as that placeholder).
+- `/privacy`: **retention "12 months from our last contact, unless a longer period is required by law" [CEO to confirm]**. Nothing in the code deletes leads after 12 months: someone must purge the `leads` table (Neon) on that schedule, or a scheduled job must be added.
+- `/terms`: **courts of Tamil Nadu [to be confirmed by AegisZ]** (shown on the page as that placeholder).
+- `/privacy`: breach wording commits to telling affected people and the Data Protection Board "without delay, as the DPDP Rules require"; no hour count is stated. Lawyer to confirm.
+- `/privacy`: "providers may process data outside India"; Neon/Vercel regions are still not confirmed.
+- `/privacy`: Cal ID booking details are described as received by us and used only for the meeting.
+- `/cookies`: no banner, on the basis that the only cookies (Vimeo's Cloudflare `__cf_bm`, `cf_clearance`, `__cf_ob`) are strictly necessary security cookies. Lawyer to confirm that reading.
+- `/security`: existing commitments (3 business days, 90 days, safe harbor) unchanged.
+
+**Done**
+- Footer: LinkedIn + Instagram as inline SVG icons (`aria-label`, new tab, `noopener noreferrer`); `social` in `src/content/site.ts` also feeds Organization `sameAs` (test asserts both) and `llms.txt`. Legal row: Privacy · Cookies · Terms · Responsible Disclosure · Accessibility + "Privacy contact: contact@aegisz.in".
+- Consent: exact wording in `CONSENT_TEXT` (`src/lib/forms.ts`), label rendered from it with "Privacy Notice" linked; checkbox `required`, never pre-ticked; server rejects without it (422) and stores `consent_at`. New tests: exact wording, Sandbox 422 / consent_at saved.
+- `/privacy` is now "Privacy Notice" (DPDP Act 2023 + Rules 2025): who we are, itemised data + purpose, consent basis, processors (Vercel, Neon, Resend, Turnstile, Vimeo, Cal ID), retention, rights, privacy contact (Priyadharshan Vadivel, 90-day grievances, Data Protection Board), security + breach, children, changes. `POLICY_EFFECTIVE` = 10 December 2026.
+- `/cookies` rewritten from a real-browser audit (`qa/cookies.mjs`, untracked; headed Chrome, production build, Turnstile test key): site's own cookies/local/session storage empty on every page; Turnstile set none; Vimeo (already `dnt=1`) sets only Cloudflare security cookies. No banner.
+- `/terms`: intellectual property, external links (Cal ID, LinkedIn, Instagram, Dedcell), no warranty, limitation of liability, governing law India + courts placeholder. `/accessibility`: known limits (Turnstile, Vimeo, Cal ID), how to report.
+- `security.txt`: Expires 2027-12-05 (future), `Policy: https://aegisz.in/security` already present.
+- **Regression fixed:** the docked mini-player was off-screen since the CSS scroll-scale change (a transform on an ancestor traps `position: fixed`); `.scroll-scale:has([data-mini-player])` drops the animation while docked.
+- a11y: IAAC guardrails `<dl>` structure, Partnerships in-text link underlined. Every checked page now scores 100 for accessibility.
+
+**Final recheck (local production build):** 18 PASS / 0 FAIL. Home Lighthouse mobile 90/100/100/69, desktop 100/100/100/69. SEO 69 is only `is-crawlable`, because non-production builds send noindex on purpose. Cal ID returns 403 to scripts but 200 in Chrome.
+
 ## Phase 1b (CEO review fixes) — done, pushed, WAITING FOR REVIEW
 - **Partner:** the other relationship has ended and is removed everywhere (code, docs, logo file); `git grep -i` finds none.
   `/partnerships` shows Dedcell Security only, links to Home's "Why", keeps the availability disclaimer.
