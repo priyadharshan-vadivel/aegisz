@@ -5,7 +5,7 @@ import { submitContact, submitLead, type Deps } from "../src/lib/server/submit.t
 import { MemoryRateLimiter } from "../src/lib/server/rate-limit.ts";
 import { DOWNLOAD_TTL_MS, signDownloadToken, verifyDownloadToken } from "../src/lib/server/download-token.ts";
 import { hashIp, type LeadRecord } from "../src/lib/server/leads.ts";
-import { hasConsent, sourcePageOf, toE164, validateContact, validateLead } from "../src/lib/forms.ts";
+import { CONSENT_LINK_TEXT, CONSENT_TEXT, hasConsent, sourcePageOf, toE164, validateContact, validateLead } from "../src/lib/forms.ts";
 import { toCsv } from "./csv.ts";
 import type { Mail } from "../src/lib/server/templates.ts";
 
@@ -121,6 +121,31 @@ test("consent required: download form 422", async () => {
 test("consent is recorded as consent_at on the saved lead", async () => {
   const { d, saved } = deps();
   await submitContact(good, meta, d);
+  assert.deepEqual(saved[0].consentAt, meta.at);
+});
+
+test("consent wording is exact and names the Privacy Notice", () => {
+  assert.equal(
+    CONSENT_TEXT,
+    "I agree to AegisZ processing these details to respond to my enquiry, as described in the Privacy Notice.",
+  );
+  assert.equal(CONSENT_TEXT.split(CONSENT_LINK_TEXT).length, 2);
+});
+
+test("consent: Sandbox early-access form 422 without it, consent_at stored with it", async () => {
+  const sandbox = { name: "Asha Rao", email: "asha@acme.in", company: "Acme Corp", phoneCountry: "+91", phone: "98765 43210",
+    interest: "cyber-sandbox", message: "Team of 6", sourcePage: "/products/cyber-sandbox", turnstileToken: "ok" };
+  for (const consent of [undefined, false, ""]) {
+    const { d, sent, saved } = deps();
+    const r = await submitContact({ ...sandbox, consent }, meta, d);
+    assert.equal(r.status, 422);
+    assert.ok((r.body.errors as Record<string, string>).consent);
+    assert.equal(sent.length + saved.length, 0);
+  }
+  const { d, saved } = deps();
+  const r = await submitContact({ ...sandbox, consent: "on" }, meta, d);
+  assert.equal(r.status, 200);
+  assert.equal(saved[0].sourcePage, "/products/cyber-sandbox");
   assert.deepEqual(saved[0].consentAt, meta.at);
 });
 

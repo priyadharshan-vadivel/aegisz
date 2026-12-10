@@ -36,8 +36,10 @@ export type LeadData = { name: string; email: string; company: string; phone: st
 /** The hidden honeypot input. Humans never see or fill it. */
 export const HONEYPOT = "website";
 
+/** The consent checkbox label, word for word. The form links "Privacy Notice" to /privacy. */
 export const CONSENT_TEXT =
-  "I agree to AegisZ storing these details to respond to my request, as described in the privacy notice.";
+  "I agree to AegisZ processing these details to respond to my enquiry, as described in the Privacy Notice.";
+export const CONSENT_LINK_TEXT = "Privacy Notice";
 
 const LIMITS = { name: 120, email: 254, company: 160, role: 120, message: 4000, sourcePage: 200 } as const;
 
@@ -152,7 +154,7 @@ function common(input: Record<string, unknown>) {
   else if (company.length > LIMITS.company) errors.company = `Keep the company name under ${LIMITS.company} characters.`;
   const p = phoneOf(input);
   if (p.error) errors.phone = p.error;
-  if (!hasConsent(input.consent)) errors.consent = "Tick the box so we can store your details and reply.";
+  if (!hasConsent(input.consent)) errors.consent = "Tick the box so we can process your details and reply.";
   return { name, email, company, phone: p.phone, errors };
 }
 

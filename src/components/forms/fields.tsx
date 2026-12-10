@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { DEFAULT_COUNTRY_CODE, HONEYPOT, countryCodes } from "@/lib/forms";
+import { CONSENT_LINK_TEXT, CONSENT_TEXT, DEFAULT_COUNTRY_CODE, HONEYPOT, countryCodes } from "@/lib/forms";
 
 export const inputBase =
   "mt-2 block w-full rounded-md border bg-surface px-4 py-3.5 text-fg transition-colors duration-[var(--ae-dur-fast)] placeholder:text-fg-subtle hover:border-fg-subtle focus-visible:border-fg focus-visible:outline-2 focus-visible:outline-offset-0";
@@ -82,7 +82,9 @@ export function PhoneField({ id, error }: { id: string; error?: string }) {
   );
 }
 
-/** Required consent checkbox. The label is the whole tap target. */
+const [consentBefore, consentAfter] = CONSENT_TEXT.split(CONSENT_LINK_TEXT);
+
+/** Required, unticked consent checkbox. The label is CONSENT_TEXT with the notice linked; it is the whole tap target. */
 export function ConsentField({ id, error }: { id: string; error?: string }) {
   return (
     <div>
@@ -91,16 +93,17 @@ export function ConsentField({ id, error }: { id: string; error?: string }) {
           id={id}
           name="consent"
           type="checkbox"
+          required
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-err` : undefined}
           className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--color-accent)]"
         />
         <label htmlFor={id} className="cursor-pointer text-[0.9375rem] text-fg-muted">
-          I agree to AegisZ storing these details to respond to my request, as described in the{" "}
+          {consentBefore}
           <Link href="/privacy" className="text-fg underline underline-offset-4">
-            privacy notice
+            {CONSENT_LINK_TEXT}
           </Link>
-          . <span className="text-fg-subtle">(required)</span>
+          {consentAfter} <span className="text-fg-subtle">(required)</span>
         </label>
       </div>
       {error && (
