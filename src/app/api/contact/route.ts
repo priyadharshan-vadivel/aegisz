@@ -4,6 +4,7 @@ import { formLimiter } from "@/lib/server/rate-limit";
 import { dbSaveLead } from "@/lib/server/db";
 import { clientMeta, debugErrors, emailConfig, missingEnv, readJson, resendSender, verifyTurnstile } from "@/lib/server/env";
 import { bookingUrl } from "@/content/site";
+import { TOO_LARGE } from "@/lib/server/guards";
 
 export const runtime = "nodejs";
 
@@ -24,7 +25,11 @@ export async function POST(req: Request) {
       { status: 503 },
     );
   }
-  const result = await submitContact(await readJson(req), clientMeta(req), {
+  const body = await readJson(req);
+  if (body === TOO_LARGE) {
+    return NextResponse.json({ error: "too_large", message: "That request is too large." }, { status: 413 });
+  }
+  const result = await submitContact(body, clientMeta(req), {
     send: cfg ? resendSender(cfg.apiKey, cfg.from) : null,
     saveLead,
     verifyHuman: verifyTurnstile,

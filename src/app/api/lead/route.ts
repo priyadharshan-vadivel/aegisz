@@ -14,6 +14,7 @@ import {
   verifyTurnstile,
 } from "@/lib/server/env";
 import { bookingUrl } from "@/content/site";
+import { TOO_LARGE } from "@/lib/server/guards";
 
 export const runtime = "nodejs";
 
@@ -35,9 +36,13 @@ export async function POST(req: Request) {
   }
   const saveLead = dbSaveLead();
   if (!saveLead) console.warn("[forms] DATABASE_URL not set: download leads are emailed only");
+  const body = await readJson(req);
+  if (body === TOO_LARGE) {
+    return NextResponse.json({ error: "too_large", message: "That request is too large." }, { status: 413 });
+  }
   const base = siteUrl();
   const result = await submitLead(
-    await readJson(req),
+    body,
     clientMeta(req),
     {
       send: resendSender(cfg.apiKey, cfg.from),

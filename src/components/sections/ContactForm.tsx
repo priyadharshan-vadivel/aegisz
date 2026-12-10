@@ -77,7 +77,7 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} aria-label="Send us a message" className="relative space-y-5">
+    <form data-dock-hide ref={formRef} noValidate onSubmit={onSubmit} aria-label="Send us a message" className="relative space-y-5">
       <Honeypot />
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField id={id("name")} name="name" label="Name" required autoComplete="name" error={errors.name} />

@@ -1,49 +1,33 @@
-import { Handshake, MonitorPlay } from "lucide-react";
-import { LinkButton } from "@/components/ui/Button";
-import { bookingEvents, eventUrl, type BookingEvent } from "@/content/booking";
+import { bookingEvents } from "@/content/booking";
+import { cn } from "@/lib/cn";
 
-/* Native booking cards for the public Cal.id events. Each link opens Cal.id in a new tab. */
-
-const icons: Record<BookingEvent["id"], typeof Handshake> = { walkthrough: MonitorPlay, partnership: Handshake };
-
-const chip =
-  "inline-flex min-h-11 items-center rounded-pill border border-border-strong px-4 font-mono text-sm text-fg transition-colors duration-[var(--ae-dur-fast)] hover:border-fg-subtle hover:bg-surface-2";
-
-export function BookingCards() {
+/*
+ * The four Cal ID events as ruled rows: title, one line, and the whole row is
+ * the link (new tab). `compact` is the Connect dialog's size.
+ */
+export function BookingCards({ compact = false, headingLevel = "h2" }: { compact?: boolean; headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel;
   return (
-    <ul className="grid gap-4 md:grid-cols-2">
-      {bookingEvents.map((e) => {
-        const Icon = icons[e.id];
-        return (
-          <li key={e.id} className="card-glow flex flex-col rounded-tile border border-border-strong bg-surface p-6 sm:p-9">
-            <Icon aria-hidden className="size-6 text-accent-ink" strokeWidth={1.5} />
-            <h2 id={`book-${e.id}`} className="mt-8 text-h3 text-fg sm:text-h2 lg:text-h3">
+    <ul className={cn("border-b", compact ? "border-border-strong" : "border-border")}>
+      {bookingEvents.map((e) => (
+        <li key={e.id} className={cn("border-t", compact ? "border-border-strong" : "border-border")}>
+          <a
+            href={e.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("group block", compact ? "py-4" : "py-8 sm:py-10")}
+          >
+            <H className={cn("font-semibold text-fg group-hover:text-accent", compact ? "text-base" : "text-h3")}>
               {e.title}
-            </h2>
-            <p className="mt-3 max-w-[40ch] text-fg-muted">{e.body}</p>
-            <ul aria-label={`${e.title} lengths`} className="mt-8 flex flex-wrap gap-2">
-              {e.durations.map((d) => (
-                <li key={d}>
-                  <a
-                    href={eventUrl(e, d)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${e.title}, ${d} minutes (opens in a new tab)`}
-                    className={chip}
-                  >
-                    {d} min
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-10">
-              <LinkButton href={eventUrl(e)} className="w-full sm:w-auto">
-                Schedule<span className="sr-only"> a {e.title}</span>
-              </LinkButton>
-            </div>
-          </li>
-        );
-      })}
+              <span className="sr-only"> (opens Cal ID in a new tab)</span>
+            </H>
+            <p className={cn("mt-1.5 max-w-[52ch] text-fg-muted", compact ? "text-sm" : "text-body")}>{e.body}</p>
+            {!compact && (
+              <span className="mt-4 inline-block font-semibold text-accent underline-offset-4 group-hover:underline">Book a call</span>
+            )}
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

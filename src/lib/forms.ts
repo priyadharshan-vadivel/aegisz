@@ -4,9 +4,13 @@
  */
 
 export const interests = [
+  { value: "iaac-demo", label: "Book an IAAC demo", tag: "IAAC demo" },
   { value: "iaac-questions", label: "Questions about IAAC", tag: "IAAC question" },
   { value: "sovereign", label: "Sovereign / air-gapped deployment", tag: "Sovereign deployment" },
-  { value: "design-services", label: "Security design services", tag: "Design services" },
+  { value: "assessment-advisory", label: "Cybersecurity Assessment & Advisory", tag: "Assessment & advisory" },
+  { value: "enterprise-solutions", label: "Enterprise Cybersecurity Solutions", tag: "Enterprise solutions" },
+  { value: "design-services", label: "Custom Security Design & Engineering", tag: "Design services" },
+  { value: "cyber-sandbox", label: "Practical Cyber Sandbox early access", tag: "Sandbox early access" },
   { value: "partnership", label: "Partnership", tag: "Partnership" },
   { value: "other", label: "Other", tag: "Enquiry" },
 ] as const;
@@ -32,8 +36,10 @@ export type LeadData = { name: string; email: string; company: string; phone: st
 /** The hidden honeypot input. Humans never see or fill it. */
 export const HONEYPOT = "website";
 
+/** The consent checkbox label, word for word. The form links "Privacy Notice" to /privacy. */
 export const CONSENT_TEXT =
-  "I agree to AegisZ storing these details to respond to my request, as described in the privacy notice.";
+  "I agree to AegisZ processing these details to respond to my enquiry, as described in the Privacy Notice.";
+export const CONSENT_LINK_TEXT = "Privacy Notice";
 
 const LIMITS = { name: 120, email: 254, company: 160, role: 120, message: 4000, sourcePage: 200 } as const;
 
@@ -43,6 +49,8 @@ const FREE_MAIL =
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+/** Single-line fields feed email subjects: collapse line breaks and other control characters. */
+const line = (v: unknown) => str(v).replace(/\p{Cc}+/gu, " ").replace(/ {2,}/g, " ").trim();
 
 export function emailError(email: string): string | undefined {
   if (!email) return "Enter your work email.";
@@ -134,9 +142,9 @@ export function sourcePageOf(v: unknown, fallback: string) {
 /* Validation ------------------------------------------------------------- */
 
 function common(input: Record<string, unknown>) {
-  const name = str(input.name);
+  const name = line(input.name);
   const email = str(input.email).toLowerCase();
-  const company = str(input.company);
+  const company = line(input.company);
   const errors: Errors<LeadFields> = {};
   if (!name) errors.name = "Enter your name.";
   else if (name.length > LIMITS.name) errors.name = `Keep your name under ${LIMITS.name} characters.`;
@@ -146,14 +154,14 @@ function common(input: Record<string, unknown>) {
   else if (company.length > LIMITS.company) errors.company = `Keep the company name under ${LIMITS.company} characters.`;
   const p = phoneOf(input);
   if (p.error) errors.phone = p.error;
-  if (!hasConsent(input.consent)) errors.consent = "Tick the box so we can store your details and reply.";
+  if (!hasConsent(input.consent)) errors.consent = "Tick the box so we can process your details and reply.";
   return { name, email, company, phone: p.phone, errors };
 }
 
 export function validateContact(input: Record<string, unknown>) {
   const { name, email, company, phone, errors: base } = common(input);
   const errors: Errors<ContactFields> = { ...base };
-  const role = str(input.role);
+  const role = line(input.role);
   const interest = str(input.interest);
   const message = str(input.message);
   if (role.length > LIMITS.role) errors.role = `Keep the role under ${LIMITS.role} characters.`;

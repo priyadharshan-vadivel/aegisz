@@ -3,13 +3,20 @@ import { site } from "@/content/site";
 
 const routes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
+  { path: "/services", priority: 0.9 },
+  { path: "/services/assessment-advisory", priority: 0.8 },
+  { path: "/services/enterprise-solutions", priority: 0.8 },
+  { path: "/services/security-engineering", priority: 0.8 },
   { path: "/products", priority: 0.9 },
   { path: "/products/iaac", priority: 0.9 },
-  { path: "/design-services", priority: 0.7 },
+  { path: "/products/cyber-sandbox", priority: 0.8 },
+  { path: "/partnerships", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
-  { path: "/trust", priority: 0.4 },
+  { path: "/security", priority: 0.4 },
   { path: "/privacy", priority: 0.2 },
   { path: "/terms", priority: 0.2 },
+  { path: "/cookies", priority: 0.2 },
+  { path: "/accessibility", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

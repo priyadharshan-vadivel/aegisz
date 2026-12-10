@@ -1,242 +1,241 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Section, SectionHeading } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
-import { StatusBadge } from "@/components/ui/Badge";
-import { Bento, span } from "@/components/ui/Bento";
-import { Reveal } from "@/components/motion/Reveal";
-import { WordReveal } from "@/components/motion/WordReveal";
-import { Marquee } from "@/components/motion/Marquee";
-import { Terminal } from "@/components/sections/Terminal";
-import { BreakItTerminal } from "@/components/sections/BreakItTerminal";
-import { DownloadGate } from "@/components/sections/DownloadGate";
-import { ArchitectureDiagram, Roadmap, StickyStory } from "@/components/sections/iaac";
-import { ClosingCta, CtaPair } from "@/components/sections/home";
+import { Section } from "@/components/ui/Section";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { LinkButton } from "@/components/ui/Button";
+import { CTABand } from "@/components/ui/CTABand";
+import { TerminalCard } from "@/components/ui/TerminalCard";
+import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
 import { iaac } from "@/content/iaac";
+import { demoCta } from "@/content/site";
+import { JsonLd, breadcrumbLd, softwareLd } from "@/lib/ld";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { pageMetadata } from "@/lib/metadata";
-import { cn } from "@/lib/cn";
 
 export const metadata = pageMetadata({
-  title: "IAAC — Intent-Aware Access Control",
+  // The plan's row, minus the brand: the layout template appends " · AegisZ".
+  title: "IAAC | Intent-Aware Access Control for Linux",
   description:
-    "IAAC intercepts every command on a Linux server before it runs, judges its intent, and returns Allow, Block or Review in under a second, even when the user is root.",
+    "IAAC evaluates the intent of Linux commands before they run and allows, blocks or routes them for review, including commands from privileged users.",
   path: "/products/iaac",
 });
 
-// Capability tiles: sizes vary so the grid reads as a bento, not a table.
-// Rows on desktop: 4+2 | 2+2+2 | 3+3 (eight tiles).
-const capSpans = [span.twoThirds, span.third, span.third, span.third, span.third, span.third, span.half, span.half];
-
+/*
+ * /products/iaac, rebuilt against docs/copy.md on the Products stage.
+ *
+ * Every shape differs from the homepage's: the hero carries the terminal full
+ * width rather than in a split, the three steps run as a vertical rail rather
+ * than the horizontal ProcessSteps row, and the six "what IAAC does" items are
+ * the page's only card grid.
+ *
+ * Gone with the deck: the compliance framework marquee, the two-plane
+ * architecture diagram, the deployment tiers and their per-server pricing line,
+ * the roadmap, the PAM/EDR/SIEM comparison and the gated overview PDF.
+ */
 export default function IaacPage() {
   return (
-    <>
-      {/* Hero */}
+    <MotionProvider>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: iaac.name, path: iaac.href }])} />
+      <JsonLd data={softwareLd({ name: iaac.name, description: iaac.intro, path: iaac.href })} />
+      {/* ---------------- Hero (dark) ---------------- */}
       <section aria-labelledby="iaac-hero" className="overflow-hidden">
-        <Container className="pt-14 pb-section text-center sm:pt-20">
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
-            <p className="label">
-              {iaac.name} · {iaac.fullName}
-            </p>
-            <StatusBadge status={iaac.status} />
-          </div>
-          <h1 id="iaac-hero" className="mx-auto max-w-[14ch] text-h1 text-fg">
-            {iaac.headline}
+        <Container className="pt-14 pb-section sm:pt-24">
+          <h1 id="iaac-hero" className="max-w-[22ch] text-display text-fg">
+            Intent-aware access control for Linux
           </h1>
-          <p className="mx-auto mt-8 max-w-measure text-lead text-fg-muted">{iaac.summary}</p>
+          <p className="mt-8 max-w-[52ch] text-lead text-fg-muted">{iaac.intro}</p>
           <div className="mt-10">
-            <CtaPair secondary={{ href: "#how-it-works", label: "How it works" }} />
+            <Magnetic className="flex sm:inline-flex">
+              <LinkButton href={demoCta.href} size="lg" className="w-full sm:w-auto">
+                Book an IAAC demo
+              </LinkButton>
+            </Magnetic>
           </div>
-          <Reveal y={48} className="mx-auto mt-16 max-w-4xl sm:mt-20">
-            <Terminal lit />
+
+          <Reveal y={40} className="mt-20 sm:mt-24">
+            <p className="mb-5 text-sm font-medium text-fg-subtle">A command, a verdict, before it runs</p>
+            <TerminalCard mode="demo" />
           </Reveal>
         </Container>
       </section>
 
-      {/* Problem + permission isn't intent */}
-      <Section labelledBy="problem-title">
-        <SectionHeading
-          id="problem-title"
-          eyebrow="The problem"
-          title={iaac.problem.heading}
-          body={<p>{iaac.problem.body}</p>}
-        />
-      </Section>
-
-      <section aria-labelledby="intent-title" className="flex min-h-[80vh] items-center py-section">
+      {/* ---------------- 01 The problem (white) ---------------- */}
+      <section id="problem" aria-labelledby="problem-title" className="bg-white py-section">
         <Container>
-          <WordReveal id="intent-title" as="h2" text="Permission isn't intent." className="text-display" />
-          <p className="mt-10 max-w-measure text-lead text-fg-muted">
-            Each existing control answers a different question. IAAC answers the one they leave open: what is this command
-            trying to do?
-          </p>
+          <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-24">
+            <div>
+              <Eyebrow tone="light" className="mb-5">
+                The problem
+              </Eyebrow>
+              <h2 id="problem-title" className="max-w-[20ch] text-h2 text-ink">
+                {iaac.problem.heading}
+              </h2>
+              <p className="mt-7 max-w-measure text-lead text-zinc-500">{iaac.problem.body}</p>
+            </div>
+            <Reveal className="lg:pt-16">
+              <blockquote className="border-l-2 border-accent pl-7 text-statement text-ink">
+                {iaac.problem.quote}
+              </blockquote>
+            </Reveal>
+          </div>
+
+          <p className="mt-20 border-t border-zinc-200 pt-14 text-statement text-accent-text">{iaac.statement}</p>
         </Container>
       </section>
 
-      <Section labelledBy="gaps-title" className="pt-0">
-        <h2 id="gaps-title" className="sr-only">
-          Existing controls and the gap IAAC closes
-        </h2>
-        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-          {iaac.gaps.map((g, i) => (
-            <Reveal as="li" key={g.control} delay={(i % 2) * 0.08}>
-              <Card className="flex h-full flex-col gap-10">
-                <div>
-                  <p className="label">Existing control</p>
-                  <h3 className="mt-2 text-h2 text-fg">{g.control}</h3>
-                  <p className="mt-3 text-fg-muted">
-                    <span className="sr-only">What it does: </span>
-                    {g.does}
-                  </p>
-                </div>
-                <div className="mt-auto border-t border-border pt-5">
-                  <p className="label">The gap IAAC closes</p>
-                  <p className="mt-2 text-lead text-accent-ink">{g.gap}</p>
-                </div>
-              </Card>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
+      {/* ---------------- 02 Permission isn't intent (dark band) ---------------- */}
+      <section
+        id="intent"
+        aria-labelledby="intent-title"
+        className="border-y border-border bg-surface py-section"
+      >
+        <Container>
+          <Eyebrow className="mb-6">
+            The question it answers
+          </Eyebrow>
+          <h2 id="intent-title" className="max-w-[18ch] text-statement text-fg">
+            {iaac.intent.quote}
+          </h2>
+          <dl className="mt-16 grid gap-10 border-t border-border-strong pt-10 md:grid-cols-2 md:gap-0">
+            <div className="md:pr-12">
+              <dt className="text-sm font-medium text-fg-subtle">Traditional security</dt>
+              <dd className="mt-4 text-h3 text-fg-muted">{iaac.intent.asks}</dd>
+            </div>
+            <div className="md:border-l md:border-border-strong md:pl-12">
+              <dt className="text-sm font-medium text-accent">IAAC</dt>
+              <dd className="mt-4 text-h3 text-fg">{iaac.intent.answers}</dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
 
-      {/* How it works */}
-      <Section id="how-it-works" labelledBy="how-title" tone="surface">
-        <SectionHeading id="how-title" eyebrow="How it works" title="See. Judge. Allow, Block or Review." />
-        <div className="mt-16 lg:mt-8">
-          <StickyStory />
-        </div>
-      </Section>
-
-      {/* Try to break it */}
-      <Section labelledBy="break-title">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <SectionHeading
-            id="break-title"
-            eyebrow="Try it"
-            title="Try to break it."
-            body={<p>Type a command an attacker, or a tired admin, might run. See what IAAC would decide, and why.</p>}
-          />
-          <BreakItTerminal />
-        </div>
-      </Section>
-
-      {/* Architecture */}
-      <Section labelledBy="arch-title">
-        <SectionHeading
-          id="arch-title"
-          eyebrow="Architecture"
-          title="Enforcement on the host, control in your hands"
-          body={<p>Decisions happen on the server where the command runs. Analysis never has to leave your environment.</p>}
-        />
-        <div className="mt-16">
-          <ArchitectureDiagram />
-        </div>
-      </Section>
-
-      {/* Capabilities */}
-      <Section labelledBy="cap-title" tone="surface">
-        <SectionHeading id="cap-title" eyebrow="Key capabilities" title="Built for the most privileged sessions" />
-        <Bento as="ul" className="mt-16">
-          {iaac.capabilities.map((c, i) => (
-            <Reveal as="li" key={c.title} delay={(i % 3) * 0.06} className={capSpans[i]}>
-              <Card className={cn("flex h-full flex-col justify-end bg-bg", i === 0 ? "min-h-56 lg:min-h-72" : "min-h-40 lg:min-h-56")}>
-                <h3 className={cn("text-fg", i === 0 ? "text-h2" : "text-h3")}>{c.title}</h3>
-                <p className="mt-3 max-w-md text-fg-muted">{c.body}</p>
-              </Card>
-            </Reveal>
-          ))}
-        </Bento>
-      </Section>
-
-      {/* Compliance */}
-      <Section labelledBy="compliance-title">
-        <SectionHeading
-          id="compliance-title"
-          eyebrow="Compliance"
-          title="Audit-ready by default"
-          body={
-            <p>
-              Tamper-evident records turn weeks of evidence gathering into a one-click export. IAAC produces compliance
-              evidence for:
-            </p>
-          }
-        />
-        <Marquee className="mt-12" items={iaac.compliance} label="Compliance frameworks" />
-      </Section>
-
-      {/* Deployment */}
-      <Section labelledBy="deploy-title" tone="surface">
-        <SectionHeading
-          id="deploy-title"
-          eyebrow="Deployment"
-          title="From a single fleet to a sovereign estate"
-          body={<p>Observe-first rollout: monitor mode, then enforcement when you&apos;re ready.</p>}
-        />
-        <Bento as="ul" className="mt-16">
-          {iaac.deployment.map((d) => (
-            <Reveal as="li" key={d.name} className={d.highlight ? span.full : span.third}>
-              {d.highlight ? (
-                <div className="glow h-full">
-                  <Card className="grid h-full gap-8 border-accent bg-bg md:grid-cols-[1fr_auto] md:items-end">
-                    <div>
-                      <p className="label">{d.tagline}</p>
-                      <h3 className="mt-3 text-h2 text-fg">{d.name}</h3>
-                      <p className="mt-4 max-w-xl text-lead text-fg-muted">{d.body}</p>
-                    </div>
-                    <ul className="flex flex-wrap gap-2">
-                      {d.features.map((x) => (
-                        <li key={x} className="rounded-pill border border-border-strong px-4 py-2 font-mono text-[0.8125rem] text-fg">
-                          {x}
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
-                </div>
-              ) : (
-                <Card className="card-glow flex h-full min-h-64 flex-col justify-between gap-8 bg-bg">
-                  <div>
-                    <p className="label">{d.tagline}</p>
-                    <h3 className="mt-3 text-h2 text-fg">{d.name}</h3>
-                  </div>
-                  <ul className="space-y-2.5">
-                    {d.features.map((x) => (
-                      <li key={x} className="flex items-center gap-2.5 text-fg-muted">
-                        <span aria-hidden className="size-1.5 rounded-full bg-allow" />
-                        {x}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              )}
-            </Reveal>
-          ))}
-        </Bento>
-        <p className="mt-8 text-fg-subtle">Priced per protected server. Pricing is shared on request.</p>
-      </Section>
-
-      {/* Download */}
-      <Section id="download" labelledBy="download-title" tone="surface">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-          <SectionHeading
-            id="download-title"
-            eyebrow="Overview"
-            title="Get the IAAC overview"
-            body={<p>The problem, how IAAC works, architecture, compliance and roadmap, in one PDF. We&apos;ll email you the link.</p>}
-          />
-          <div className="lg:pt-10">
-            <DownloadGate />
+      {/* ---------------- 03 How it works (white) ---------------- */}
+      <section id="how-it-works" aria-labelledby="how-title" className="bg-white py-section">
+        <Container className="relative">
+          <div className="max-w-3xl">
+            <Eyebrow tone="light" className="mb-5">
+              How it works
+            </Eyebrow>
+            <h2 id="how-title" className="text-h2 text-ink">
+              Three steps, every time
+            </h2>
           </div>
+          {/* A vertical rail, not the homepage's horizontal step row. This page's
+              signature motion: the rail fills as the three steps pass. */}
+          <ScrollProgress className="mt-16 sm:pl-10" railClassName="hidden sm:block">
+            <Stagger as="ol">
+            {iaac.steps.map((step, i) => (
+              <StaggerItem as="li" key={step.key}>
+                <div className="grid gap-4 border-t border-zinc-200 py-10 sm:grid-cols-[6rem_1fr] sm:gap-10 lg:grid-cols-[10rem_1fr]">
+                  <p aria-hidden className="font-mono text-[2.5rem] leading-none font-bold tabular-nums text-accent">
+                    0{i + 1}
+                  </p>
+                  <div>
+                    <h3 className="text-h3 text-ink">{step.title}</h3>
+                    <p className="mt-3 max-w-measure text-body text-zinc-500">{step.body}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+            </Stagger>
+          </ScrollProgress>
+        </Container>
+      </section>
+
+      {/* ---------------- 04 What IAAC does (dark) ---------------- */}
+      <Section id="capabilities" labelledBy="does-title">
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <h2 id="does-title" className="max-w-[14ch] text-h2 text-fg">
+            What IAAC does for a privileged session
+          </h2>
+          <Stagger as="ul">
+            {iaac.does.map((item) => (
+              <StaggerItem as="li" key={item.number}>
+                <div className="border-t border-border-strong py-7 sm:grid sm:grid-cols-[2fr_3fr] sm:gap-10">
+                  <h3 className="text-h3 text-fg">{item.title}</h3>
+                  <p className="mt-2 text-body text-fg-muted sm:mt-0">{item.body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </Section>
 
-      {/* Roadmap */}
-      <Section labelledBy="roadmap-title">
-        <SectionHeading id="roadmap-title" eyebrow="Roadmap" title="Linux today. Every workload next." />
-        <Roadmap />
-      </Section>
+      {/* ---------------- 05 Guardrails (white) ---------------- */}
+      <section id="guardrails" aria-labelledby="guardrails-title" className="bg-white py-section">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div>
+              <h2 id="guardrails-title" className="max-w-[16ch] text-h2 text-ink">
+                Built so it never gets in the way
+              </h2>
+            </div>
+            <Stagger as="div">
+              <dl>
+              {iaac.guardrails.map((g) => (
+                <StaggerItem key={g.title} className="border-t border-zinc-200 py-8">
+                  <dt className="text-h3 text-ink">{g.title}</dt>
+                  <dd className="mt-2 max-w-measure text-body text-zinc-500">{g.body}</dd>
+                </StaggerItem>
+              ))}
+              </dl>
+            </Stagger>
+          </div>
+        </Container>
+      </section>
 
-      <ClosingCta
-        title="See IAAC judge a command in your environment."
-        body="Book a demo. We'll start in monitor mode, then move to enforcement when you're ready."
+      {/* ---------------- 06 Try it (dark band) ---------------- */}
+      <section id="try-it" aria-labelledby="try-title" className="border-y border-border bg-surface py-section">
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+            <div>
+              <Eyebrow className="mb-5">
+                Try it
+              </Eyebrow>
+              <h2 id="try-title" className="max-w-[18ch] text-h2 text-fg">
+                Type a command, see the verdict
+              </h2>
+              <p className="mt-7 max-w-measure text-lead text-fg-muted">
+                Pick one of ours or type your own, and see what IAAC would decide.
+              </p>
+            </div>
+            <TerminalCard mode="interactive" />
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------------- 07 Deployment (white) ---------------- */}
+      <section id="deployment" aria-labelledby="deploy-title" className="bg-white py-section">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-20">
+            <div>
+              <h2 id="deploy-title" className="text-h2 text-ink">
+                Where it runs
+              </h2>
+            </div>
+            <div className="md:pt-2">
+              <p className="max-w-measure text-lead text-zinc-500">{iaac.deployment}</p>
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text underline-offset-4 hover:underline"
+              >
+                Contact us
+                <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------------- Closing band (dark) ---------------- */}
+      <CTABand
+        id="iaac-cta"
+        title="See it judge a command in your environment"
+        body={iaac.closing}
+        cta={{ href: demoCta.href, label: "Book an IAAC demo" }}
+        secondary={{ href: "/contact", label: "Talk to us" }}
       />
-    </>
+    </MotionProvider>
   );
 }

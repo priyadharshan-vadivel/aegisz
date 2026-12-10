@@ -6,10 +6,10 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-[var(--ae-dur-fast)] ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-pill font-medium whitespace-nowrap transition-[background-color,color,border-color,transform,filter] duration-[var(--ae-dur-fast)] ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "shine bg-cta text-cta-fg",
+  primary: "bg-cta text-cta-fg hover:brightness-90",
   secondary: "border border-border-strong text-fg hover:border-fg-subtle hover:bg-surface-2",
   ghost: "text-fg-muted hover:text-fg",
 };
@@ -65,17 +65,18 @@ export function Button({ variant, size, className, type = "button", children, ..
   );
 }
 
-/** Quiet text link with an arrow that nudges on hover. */
+/**
+ * Quiet text link. The label says where it goes, so there is no arrow glued to
+ * it. Currently unused; the page stages decide whether it survives, and the
+ * name is a leftover from when it carried one.
+ */
 export function ArrowLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <Link
       href={href}
-      className={cn("group inline-flex items-center gap-1.5 font-medium text-accent-ink hover:underline underline-offset-4", className)}
+      className={cn("inline-flex items-center font-medium text-accent-ink underline-offset-4 hover:underline", className)}
     >
       {children}
-      <span aria-hidden className="transition-transform duration-[var(--ae-dur-fast)] ease-out-expo group-hover:translate-x-0.5">
-        →
-      </span>
     </Link>
   );
 }

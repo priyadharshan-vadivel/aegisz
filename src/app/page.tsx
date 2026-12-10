@@ -1,16 +1,26 @@
-import { ShieldPoster } from "@/components/three/ShieldPoster";
-import { About, Hero, OurProducts, PartnersCta, VisionMission, WhoWeServe } from "@/components/sections/home";
+import { Closing, Hero, HowWeWork, Offerings, Principles, VisionMission, WhyAegisZ } from "@/components/sections/home";
+import { Leadership } from "@/components/sections/Leadership";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-// TODO: customer proof (logos, case studies or quotes) once approved for publication. Do not invent.
+export const metadata = pageMetadata({
+  title: { absolute: `${site.name} | Cybersecurity Products & Solutions in India` },
+  description:
+    "AegisZ is an Indian cybersecurity company building proprietary security products, enterprise security solutions and custom security engineering.",
+  path: "/",
+});
+
 export default function HomePage() {
   return (
     <>
-      <Hero visual={<ShieldPoster className="h-full w-full" />} />
-      <About />
+      <Hero />
       <VisionMission />
-      <WhoWeServe />
-      <OurProducts />
-      <PartnersCta />
+      <WhyAegisZ />
+      <HowWeWork />
+      <Offerings />
+      <Principles />
+      <Leadership />
+      <Closing />
     </>
   );
 }

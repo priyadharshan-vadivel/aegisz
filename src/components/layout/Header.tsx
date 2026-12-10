@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { LinkButton } from "@/components/ui/Button";
+import { ConnectDialog } from "@/components/sections/ConnectDialog";
 import { Wordmark } from "@/components/brand/Logo";
-import { demoCta, mainNav } from "@/content/site";
+import { mainNav } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
 
 export function isActive(pathname: string, href: string) {
@@ -29,9 +28,10 @@ export function Header() {
 
   return (
     <header
+      // Clear over the hero; once scrolled, a solid translucent bar. No backdrop blur: it costs frames.
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-[var(--ae-dur-base)] ease-out-expo",
-        scrolled ? "border-border bg-bg/70 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-[var(--ae-dur-base)] ease-out-expo",
+        scrolled ? "border-border bg-bg/92" : "border-transparent bg-transparent",
       )}
     >
       <Container className="flex h-header items-center justify-between gap-4">
@@ -40,12 +40,14 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center gap-1">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
-                  <Link
+                  {/* Plain anchor on purpose: top-level nav is a full page load, so it cannot be
+                      stalled by a failed client-router/RSC fetch on a CDN or preview deployment. */}
+                  <a
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
@@ -54,7 +56,7 @@ export function Header() {
                     )}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -62,10 +64,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ThemeToggle />
-          <LinkButton href={demoCta.href} size="sm" className="hidden sm:inline-flex">
-            {demoCta.label}
-          </LinkButton>
+          <ConnectDialog label="Connect" size="sm" />
           <MobileMenu pathname={pathname} />
         </div>
       </Container>

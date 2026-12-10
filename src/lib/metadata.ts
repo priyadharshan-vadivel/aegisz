@@ -2,21 +2,23 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 
 type PageMeta = {
-  title: string;
+  /** `absolute` skips the " · AegisZ" template (Home carries the brand in its own title). */
+  title: string | { absolute: string };
   description: string;
   path: string;
 };
 
 // A page-level openGraph object replaces the root one, so the shared image is set explicitly.
-const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — AI-driven cybersecurity platforms` };
+const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — cybersecurity technology, product engineering and enterprise security solutions` };
 
 export function pageMetadata({ title, description, path }: PageMeta): Metadata {
+  const social = typeof title === "string" ? `${title} · ${site.name}` : title.absolute;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} · ${site.name}`,
+      title: social,
       description,
       url: path,
       siteName: site.name,
@@ -26,7 +28,7 @@ export function pageMetadata({ title, description, path }: PageMeta): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} · ${site.name}`,
+      title: social,
       description,
       images: [ogImage.url],
     },

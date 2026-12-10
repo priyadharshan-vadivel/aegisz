@@ -5,7 +5,7 @@ import { submitContact, submitLead, type Deps } from "../src/lib/server/submit.t
 import { MemoryRateLimiter } from "../src/lib/server/rate-limit.ts";
 import { DOWNLOAD_TTL_MS, signDownloadToken, verifyDownloadToken } from "../src/lib/server/download-token.ts";
 import { hashIp, type LeadRecord } from "../src/lib/server/leads.ts";
-import { hasConsent, sourcePageOf, toE164, validateContact, validateLead } from "../src/lib/forms.ts";
+import { CONSENT_LINK_TEXT, CONSENT_TEXT, hasConsent, sourcePageOf, toE164, validateContact, validateLead } from "../src/lib/forms.ts";
 import { toCsv } from "./csv.ts";
 import type { Mail } from "../src/lib/server/templates.ts";
 
@@ -124,6 +124,31 @@ test("consent is recorded as consent_at on the saved lead", async () => {
   assert.deepEqual(saved[0].consentAt, meta.at);
 });
 
+test("consent wording is exact and names the Privacy Notice", () => {
+  assert.equal(
+    CONSENT_TEXT,
+    "I agree to AegisZ processing these details to respond to my enquiry, as described in the Privacy Notice.",
+  );
+  assert.equal(CONSENT_TEXT.split(CONSENT_LINK_TEXT).length, 2);
+});
+
+test("consent: Sandbox early-access form 422 without it, consent_at stored with it", async () => {
+  const sandbox = { name: "Asha Rao", email: "asha@acme.in", company: "Acme Corp", phoneCountry: "+91", phone: "98765 43210",
+    interest: "cyber-sandbox", message: "Team of 6", sourcePage: "/products/cyber-sandbox", turnstileToken: "ok" };
+  for (const consent of [undefined, false, ""]) {
+    const { d, sent, saved } = deps();
+    const r = await submitContact({ ...sandbox, consent }, meta, d);
+    assert.equal(r.status, 422);
+    assert.ok((r.body.errors as Record<string, string>).consent);
+    assert.equal(sent.length + saved.length, 0);
+  }
+  const { d, saved } = deps();
+  const r = await submitContact({ ...sandbox, consent: "on" }, meta, d);
+  assert.equal(r.status, 200);
+  assert.equal(saved[0].sourcePage, "/products/cyber-sandbox");
+  assert.deepEqual(saved[0].consentAt, meta.at);
+});
+
 /* Contact flow ----------------------------------------------------------- */
 
 test("contact: saves the lead, emails owner (interest-tagged), confirms to sender", async () => {
@@ -142,6 +167,19 @@ test("contact: saves the lead, emails owner (interest-tagged), confirms to sende
   assert.match(sent[0].text, /40 Linux servers/);
   assert.match(sent[0].text, /\+919876543210/);
   assert.equal(sent[1].to, "asha@acme.in");
+});
+
+test("contact: the Sandbox early-access form records its own interest and tag", async () => {
+  const { d, sent, saved } = deps();
+  const r = await submitContact(
+    { ...good, interest: "cyber-sandbox", sourcePage: "/products/cyber-sandbox" },
+    meta,
+    d,
+  );
+  assert.equal(r.status, 200);
+  assert.equal(saved[0].interest, "cyber-sandbox");
+  assert.equal(saved[0].sourcePage, "/products/cyber-sandbox");
+  assert.equal(sent[0].subject, "[Sandbox early access] Acme Corp — Asha Rao");
 });
 
 test("contact: the raw IP is never stored or emailed", async () => {
@@ -202,6 +240,32 @@ test("validation mirrors the client: free-mail and missing fields rejected", asy
   assert.equal(errors.email, "Use your work email address.");
   assert.ok(errors.company);
   assert.ok(errors.interest);
+  assert.equal(sent.length + saved.length, 0);
+});
+
+test("services pages: each interest is on the allow-list, tagged and stored", async () => {
+  // The CTAs on /services/* send ?interest=<value>; the server must accept each
+  // one, tag the email with it and record it against the lead.
+  for (const [interest, tag] of [
+    ["assessment-advisory", "Assessment & advisory"],
+    ["enterprise-solutions", "Enterprise solutions"],
+    ["design-services", "Design services"],
+    ["iaac-demo", "IAAC demo"],
+  ] as const) {
+    const { d, sent, saved } = deps();
+    const r = await submitContact({ ...good, interest, sourcePage: "/services" }, meta, d);
+    assert.equal(r.status, 200, interest);
+    assert.equal(saved[0].interest, interest);
+    assert.ok(sent[0].subject.startsWith(`[${tag}]`), sent[0].subject);
+  }
+});
+
+test("interest: anything off the allow-list is refused server-side", async () => {
+  const { d, sent, saved } = deps();
+  // Looks like one of ours, is not on the list.
+  const r = await submitContact({ ...good, interest: "assessment-advisory-x" }, meta, d);
+  assert.equal(r.status, 422);
+  assert.ok((r.body.errors as Record<string, string>).interest);
   assert.equal(sent.length + saved.length, 0);
 });
 
@@ -340,4 +404,9 @@ test("dev: Turnstile error codes are shown", async () => {
   const r = await submitLead(goodLead, meta, deps({ verifyHuman: async () => "invalid-input-secret", debug: true }).d, link);
   assert.equal(r.status, 400);
   assert.equal(r.body.debug, "turnstile: invalid-input-secret");
+});
+test("Connect dialog: exactly the four Cal ID events, each a cal.id URL", async () => {
+  const { bookingEvents } = await import("../src/content/booking.ts");
+  assert.deepEqual(bookingEvents.map((e) => e.title), ["Enterprise Security Solutions", "Custom Security Design", "Partnership Call", "IAAC Product Demo"]);
+  for (const e of bookingEvents) assert.match(e.url, /^https:\/\/cal\.id\/priyadharshan-aegisz\/[a-z-]+$/, e.title);
 });

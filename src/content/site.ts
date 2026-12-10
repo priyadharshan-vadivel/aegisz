@@ -1,46 +1,50 @@
-import { eventUrl, walkthrough } from "./booking";
+import { booking } from "./booking";
 
 export const site = {
   name: "AegisZ",
   url: "https://aegisz.in",
-  tagline: "AI-driven cybersecurity platforms for enterprises and governments, from India, for the world.",
+  // The profile's footer line. The old "AI-driven cybersecurity platforms" line is retired.
+  tagline: "Cybersecurity technology, product engineering and enterprise security solutions. Built in India.",
   description:
-    "AegisZ is an Indian cybersecurity product company building AI-driven security platforms that protect enterprise and government infrastructure. First in market: IAAC, Intent-Aware Access Control.",
-  location: "Coimbatore, Tamil Nadu, India",
+    "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
+  location: "Tamil Nadu, India",
   email: "contact@aegisz.in",
-  phone: "+91 90808 83442",
-  phoneHref: "tel:+919080883442",
-  // Vulnerability reports (/trust and public/.well-known/security.txt). Keep both in step.
-  securityEmail: "security@aegisz.in",
+  phone: "+91 79049 47207",
+  phoneHref: "tel:+917904947207",
+  // Vulnerability reports (/security and public/.well-known/security.txt). Keep both in step.
+  securityEmail: "contact@aegisz.in",
 } as const;
 
 export type NavItem = { label: string; href: string };
 
+/*
+ * The logo is the link home, so "Home" is not a nav item.
+ */
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Design Services", href: "/design-services" },
+  { label: "Partnerships", href: "/partnerships" },
   { label: "Contact", href: "/contact" },
 ];
 
-/** Every "Book a demo" CTA (and the link in emails) opens the Product Walkthrough event in a new tab. */
-export const bookingUrl = eventUrl(walkthrough);
+/** Every "Book a demo" CTA (and the link in emails) opens the IAAC Product Demo event in a new tab. */
+export const bookingUrl = booking("iaac").url;
 
 export const demoCta: NavItem = { label: "Book a demo", href: bookingUrl };
 
-export const footerNav: NavItem[] = [
-  { label: "Products", href: "/products" },
-  { label: "IAAC", href: "/products/iaac" },
-  { label: "Design Services", href: "/design-services" },
-  { label: "Contact", href: "/contact" },
-];
+/* The footer repeats only the four main links; deep pages are reached from their hubs. */
+export const footerNav: NavItem[] = mainNav;
 
 export const legalNav: NavItem[] = [
-  { label: "Trust", href: "/trust" },
   { label: "Privacy", href: "/privacy" },
+  { label: "Cookies", href: "/cookies" },
   { label: "Terms", href: "/terms" },
+  { label: "Responsible Disclosure", href: "/security" },
+  { label: "Accessibility", href: "/accessibility" },
 ];
 
-// Company LinkedIn page. Footer shows the link only once this is set.
-// TODO: add the company LinkedIn URL when the page exists.
-export const companyLinkedIn: string | null = null;
+/* Company social profiles: footer icons, Organization JSON-LD sameAs and llms.txt. Keep all three in step. */
+export const social = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/aegisz-cybersecurity/" },
+  { name: "Instagram", url: "https://www.instagram.com/aegisz.co/" },
+] as const;

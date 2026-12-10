@@ -2,6 +2,7 @@ import "server-only";
 import { Resend } from "resend";
 import type { Mail } from "./templates";
 import { hashIp } from "./leads";
+import { readJsonCapped, turnstileWithoutSecret } from "./guards";
 
 /* Environment-backed adapters for the API routes. See SETUP.md and .env.example. */
 
@@ -30,12 +31,16 @@ export function resendSender(apiKey: string, from: string) {
 let warned = false;
 
 /**
- * Cloudflare Turnstile check. If TURNSTILE_SECRET_KEY isn't set the check is skipped (with a
- * one-time warning), so forms work before Turnstile is configured. Set both keys in production.
+ * Cloudflare Turnstile check. If TURNSTILE_SECRET_KEY isn't set the check is skipped outside
+ * production (one-time warning) and rejects in production. Set both keys in Vercel Production.
  */
 export async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean | string> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
+    if (turnstileWithoutSecret(process.env.VERCEL_ENV) === "reject") {
+      console.error("[forms] TURNSTILE_SECRET_KEY not set in production: rejecting submissions");
+      return "human verification is not configured";
+    }
     if (!warned) console.warn("[forms] TURNSTILE_SECRET_KEY not set: skipping human verification");
     warned = true;
     return true;
@@ -80,10 +85,5 @@ export function clientMeta(req: Request) {
   return { ip, ipHash: hashIp(ip, ipHashSecret()), userAgent: req.headers.get("user-agent") ?? "", at: new Date() };
 }
 
-export async function readJson(req: Request): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    return null;
-  }
-}
+/** Capped JSON body: null if unparseable, TOO_LARGE (from ./guards) past MAX_BODY_BYTES. */
+export const readJson = (req: Request) => readJsonCapped(req);

@@ -1,129 +1,212 @@
-﻿import { Section, SectionHeading } from "@/components/ui/Section";
-import { site } from "@/content/site";
+import Link from "next/link";
+import { LegalPage, bullets, mailLink, type LegalSection } from "@/components/sections/LegalPage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Privacy",
-  description: "What personal data AegisZ collects through this website, why, where it's stored, and how to have it deleted.",
+  title: "Privacy Notice",
+  description: "What personal data AegisZ collects through this website, why, who processes it, and your rights under India's DPDP Act, 2023.",
   path: "/privacy",
 });
 
-// Draft, pending legal review. Aligned with India's Digital Personal Data Protection Act, 2023.
-// Update LAST_UPDATED whenever the text changes.
-const LAST_UPDATED = "29 October 2026";
+/*
+ * DRAFT, needs legal review before launch (see "NEEDS LEGAL REVIEW" in docs/HANDOFF.md).
+ * Written to the DPDP Act, 2023 and DPDP Rules, 2025 from what the forms (ContactForm, EarlyAccessForm,
+ * DownloadGate), the API routes and the booking links in this repo actually do. When the code changes,
+ * change this text in the same commit and bump POLICY_EFFECTIVE.
+ */
 
-const mail = (
-  <a href={`mailto:${site.email}`} className="text-fg underline underline-offset-4">
-    {site.email}
-  </a>
+/** One row per item of personal data: what it is, and the only thing we use it for. */
+const collected: [string, string][] = [
+  ["Name", "To address you and reply to your enquiry."],
+  ["Work email", "To reply to you and send what you asked for, such as the IAAC overview."],
+  ["Organisation", "To understand who the enquiry is from and prepare a relevant reply."],
+  ["Phone number", "To call you back about your enquiry if email is not enough."],
+  ["Role (optional, contact form)", "To pitch our reply at the right level."],
+  ["Message (optional)", "To answer what you asked."],
+  ["Interest (the topic you choose)", "To send your enquiry to the right person."],
+  ["Page source (the page you sent the form from)", "To know which product or service you were reading about."],
+  ["Consent record (when you ticked the box)", "To show that you agreed, and when."],
+  [
+    "IP address",
+    "To limit abuse. It is held briefly in server memory to rate-limit the forms, and sent to Cloudflare Turnstile for the human check. With your enquiry we store only a keyed one-way hash of it, never the address itself.",
+  ],
+  ["Browser user-agent string", "To spot automated or abusive submissions."],
+];
+
+const processors: [string, string][] = [
+  ["Vercel", "Hosts the website and runs the form handlers. Like any host, it processes your IP address and request details to serve pages."],
+  ["Neon (through Vercel)", "The database that stores each form submission."],
+  ["Resend", "Delivers our notification of your enquiry, your confirmation email and the IAAC overview link."],
+  ["Cloudflare Turnstile", "Checks that a form is being filled in by a person. It loads only on pages with a form."],
+  ["Vimeo", "Plays the film on the homepage. Its player receives your IP address and browser details when it loads."],
+  ["Cal ID", "Takes bookings when you follow a booking link. You leave this site, and Cal ID's own privacy policy applies."],
+];
+
+const rows = (items: [string, string][]) => (
+  <dl className="divide-y divide-border border-y border-border">
+    {items.map(([term, detail]) => (
+      <div key={term} className="grid gap-1 py-3 sm:grid-cols-[14rem_1fr] sm:gap-6">
+        <dt className="font-semibold text-fg">{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    ))}
+  </dl>
 );
 
-const sections: { id: string; title: string; body: React.ReactNode }[] = [
+const sections: LegalSection[] = [
   {
     id: "who",
     title: "Who we are",
     body: (
-      <p>
-        AegisZ is a cybersecurity product company based in {site.location}. We decide how the personal data described here
-        is used. Questions about it go to {mail}.
-      </p>
+      <>
+        <p>
+          This website is run by AegisZ, a proprietorship concern of Priyadharshan Vadivel, based in Tamil Nadu, India.
+          AegisZ decides why and how the personal data described here is used; under the DPDP Act it is the &ldquo;Data
+          Fiduciary&rdquo;.
+        </p>
+        <p>Registered address: [to be confirmed by AegisZ].</p>
+      </>
     ),
   },
   {
     id: "collect",
-    title: "What we collect",
+    title: "What we collect, and why",
     body: (
       <>
         <p>
-          When you send us a message or ask for the IAAC overview, we collect your name, work email, phone number and
-          company. The contact form also asks for your role and a message, both optional.
+          We collect personal data only when you send it through one of three forms: the contact form, the Practical Cyber
+          Sandbox early-access form and the IAAC overview request. Each item is used only for the purpose beside it.
         </p>
+        {rows(collected)}
         <p>
-          To stop abuse, we also record your browser type and a one-way hash of your network address. We never store the
-          address itself.
+          Booking links take you to Cal ID. We receive the details you enter there and use them only for the meeting you
+          booked.
+        </p>
+        <p>We do not run analytics or advertising trackers, and we do not use your details for marketing.</p>
+      </>
+    ),
+  },
+  {
+    id: "basis",
+    title: "Legal basis: your consent",
+    body: (
+      <p>
+        We process your details because you consent by ticking the box on the form. The box is never ticked for you, and
+        the form is not sent without it. You can withdraw consent at any time (see &ldquo;Your rights&rdquo;); this does
+        not affect what we did before you withdrew it.
+      </p>
+    ),
+  },
+  {
+    id: "processors",
+    title: "Who else processes it",
+    body: (
+      <>
+        <p>These services process data on our behalf, or when you choose to use them:</p>
+        {rows(processors)}
+        <p>
+          Some of these providers may process data on servers outside India. We do not sell, rent or trade your personal
+          data.
         </p>
       </>
     ),
   },
   {
-    id: "why",
-    title: "Why we collect it",
-    body: (
-      <p>
-        Only to respond to your request: to reply to your message, arrange a demo, or send you the IAAC overview. We
-        don&apos;t use it for marketing unless you ask us to.
-      </p>
-    ),
-  },
-  {
-    id: "basis",
-    title: "Your consent",
-    body: (
-      <p>
-        We process your details because you agree to it when you tick the consent box on our forms. You can withdraw that
-        consent at any time, as described below.
-      </p>
-    ),
-  },
-  {
-    id: "where",
-    title: "Where it's stored",
-    body: (
-      <p>
-        Your details are stored in our database (Neon, hosted through Vercel) and pass through our email provider (Resend)
-        so we can reply. Cloudflare Turnstile checks that forms are sent by people, not bots. If you book a demo, the
-        booking is handled by Cal.id under its own privacy policy.
-      </p>
-    ),
-  },
-  {
     id: "retention",
     title: "How long we keep it",
-    body: <p>We delete your details 24 months after you last contacted us, or sooner if you ask us to.</p>,
+    body: (
+      <p>
+        We keep your details for 12 months, unless a longer period is required by law. Deletion is automatic: every day,
+        our systems delete enquiries stored through this website once they are 12 months old. You can ask us to delete
+        them sooner at any time.
+      </p>
+    ),
   },
   {
     id: "rights",
     title: "Your rights",
     body: (
+      <>
+        <p>Under India&apos;s Digital Personal Data Protection Act, 2023 you have the right to:</p>
+        {bullets([
+          "access a summary of the personal data we hold about you and how we use it;",
+          "have it corrected, completed or updated;",
+          "have it erased;",
+          "withdraw your consent, as easily as you gave it;",
+          "nominate another person to use these rights if you die or become unable to; and",
+          "have a grievance answered.",
+        ])}
+        <p>
+          To use any of them, email {mailLink} from the address you used on the form and say what you want. One email is
+          enough to withdraw consent. We may ask you to confirm who you are before we act.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Privacy contact and grievances",
+    body: (
+      <>
+        <p>
+          Questions about your personal data, and grievances, go to Priyadharshan Vadivel at {mailLink}. We will answer a
+          grievance within 90 days.
+        </p>
+        <p>If you are not satisfied with our answer, you may complain to the Data Protection Board of India.</p>
+      </>
+    ),
+  },
+  {
+    id: "security",
+    title: "How we protect it",
+    body: (
+      <>
+        <p>
+          The site is served only over HTTPS. Form submissions are checked on the server, screened for spam and
+          rate-limited, then stored in a managed database that only AegisZ can reach. Secrets stay on the server, and we
+          keep a hash of your IP address rather than the address. No system is perfectly secure, and we do not claim ours
+          is.
+        </p>
+        <p>
+          If a personal data breach affects you, we will tell you and the Data Protection Board of India without delay, as
+          the DPDP Rules require: what happened, what it may mean for you, and what we are doing about it.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "children",
+    title: "Children",
+    body: (
       <p>
-        You can ask to see the details we hold about you, correct them, have them deleted, or withdraw your consent. Email{" "}
-        {mail} and we&apos;ll act on it.
+        This website is for businesses and is not directed at children. Please do not send us a child&apos;s personal
+        data.
       </p>
     ),
   },
   {
-    id: "selling",
-    title: "We never sell your data",
-    body: <p>We don&apos;t sell, rent or trade your personal data to anyone.</p>,
-  },
-  {
     id: "changes",
     title: "Changes to this notice",
-    body: <p>If we change how we handle your data, we&apos;ll update this page and the date below.</p>,
+    body: (
+      <p>
+        If we change how we handle personal data, we will update this notice and its effective date first. Cookies and
+        browser storage are covered in the{" "}
+        <Link href="/cookies" className="text-fg underline underline-offset-4">
+          Cookie Notice
+        </Link>
+        .
+      </p>
+    ),
   },
 ];
 
 export default function PrivacyPage() {
   return (
-    <Section labelledBy="privacy-title" className="pt-14 sm:pt-20">
-      <SectionHeading
-        id="privacy-title"
-        as="h1"
-        eyebrow="Legal"
-        title="Privacy notice"
-        body={<p>What we collect through this website, why, and how to have it deleted.</p>}
-      />
-      <div className="mt-16 max-w-measure space-y-12">
-        {sections.map((s) => (
-          <section key={s.id} aria-labelledby={`privacy-${s.id}`}>
-            <h2 id={`privacy-${s.id}`} className="text-h3 text-fg">
-              {s.title}
-            </h2>
-            <div className="mt-3 space-y-3 text-fg-muted">{s.body}</div>
-          </section>
-        ))}
-        <p className="text-sm text-fg-subtle">Last updated: {LAST_UPDATED}</p>
-      </div>
-    </Section>
+    <LegalPage
+      slug="privacy"
+      title="Privacy Notice"
+      intro={<p>What we collect through this website, why, who processes it, and how to use your rights.</p>}
+      sections={sections}
+    />
   );
 }

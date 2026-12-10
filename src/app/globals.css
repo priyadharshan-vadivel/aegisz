@@ -2,9 +2,18 @@
 @import "../styles/theme.css";
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   html {
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    /* color-scheme already darkens this in most browsers; name it so the one
+       part of the page we do not draw still comes from the palette. */
+    scrollbar-color: var(--color-border-strong) var(--color-bg);
   }
 
   /* Keep anything scrolled to (anchor links, focused fields) clear of the sticky header. Set on
@@ -23,21 +32,9 @@
     font-family: var(--font-sans);
     font-size: var(--ae-text-body);
     line-height: 1.6;
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
-  }
-
-  /* Film grain over everything. Static, no blend mode, never intercepts input. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: var(--ae-grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4 {
@@ -54,100 +51,18 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-fg);
+    background-color: var(--color-cta);
+    color: var(--color-cta-fg);
   }
 }
 
 @layer components {
   .label {
-    font-family: var(--font-mono);
     font-size: var(--ae-text-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--color-fg-subtle);
   }
 
-  /* Soft radial light behind a hero visual. The ::after layer is the pulse; set --glow-on: 1. */
-  .glow {
-    position: relative;
-    isolation: isolate;
-  }
-  .glow::before,
-  .glow::after {
-    content: "";
-    position: absolute;
-    /* No horizontal bleed: the blur's ink overflow spreads it, without adding scroll width. */
-    inset: -20% 0 -30%;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      50% 50% at 50% 55%,
-      color-mix(in oklab, var(--color-accent) var(--ae-glow-alpha), transparent) 0%,
-      transparent 70%
-    );
-    filter: blur(40px);
-  }
-  .glow::after {
-    inset: -5% 5% -15%;
-    background: radial-gradient(
-      50% 50% at 50% 55%,
-      color-mix(in oklab, var(--color-accent) calc(var(--ae-glow-alpha) * 1.6), transparent) 0%,
-      transparent 70%
-    );
-    opacity: var(--glow-on, 0);
-    transition: opacity var(--ae-dur-slow) var(--ae-ease-out-expo);
-  }
-
-  /* Shine sweep on hover for pill CTAs */
-  .shine {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, var(--ae-shine) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform var(--ae-dur-slow) var(--ae-ease-out-expo);
-  }
-  .shine:hover::after,
-  .shine:focus-visible::after {
-    transform: translateX(120%);
-  }
-
-  /* Cursor-tracked highlight on cards. --mx/--my are set by CardGlowTracker. */
-  .card-glow {
-    background-repeat: no-repeat;
-  }
-  @media (hover: hover) {
-    .card-glow:hover {
-      background-image: radial-gradient(
-        28rem circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in oklab, var(--color-fg) 6%, transparent),
-        transparent 45%
-      );
-    }
-  }
-
-  .marquee {
-    animation: marquee var(--ae-marquee-dur) linear infinite;
-  }
-  .marquee-wrap:hover .marquee,
-  .marquee-wrap:focus-within .marquee {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Hero word rise: CSS (not JS) so the LCP headline paints before hydration. */
@@ -159,7 +74,8 @@
 }
 @keyframes rise {
   from {
-    opacity: 0;
+    /* Not 0: a fully transparent headline does not count as painted, which delays LCP. */
+    opacity: 0.01;
     transform: translateY(0.35em);
   }
 }
@@ -168,6 +84,51 @@
   50% {
     opacity: 0;
   }
+}
+
+/*
+ * Reveals (Reveal, Stagger). Inert until RevealObserver arms html[data-motion],
+ * which it never does under reduced motion. Transform and opacity only.
+ */
+html[data-motion] [data-reveal],
+html[data-motion] [data-stagger] > * {
+  transition:
+    opacity var(--ae-dur-slow) var(--ae-ease-out-expo),
+    transform var(--ae-dur-slow) var(--ae-ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 80ms);
+}
+html[data-motion] [data-reveal]:not([data-in]),
+html[data-motion] [data-stagger]:not([data-in]) > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Scroll-linked scale (ScaleOnScroll): CSS scroll timelines, no JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-scale {
+      animation: scroll-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .scroll-scale-leave {
+      animation-range: exit 0% exit 100%;
+    }
+    /* Any transform makes this box the containing block for position: fixed, which would pin the
+       docked mini-player to the (off-screen) section instead of the viewport. Docking happens only
+       once the section has scrolled away, so dropping the scale then is never seen. */
+    .scroll-scale:has([data-mini-player]) {
+      animation: none;
+    }
+  }
+}
+@keyframes scroll-scale {
+  from { transform: scale(var(--scale-from)); }
+  to { transform: scale(var(--scale-to)); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

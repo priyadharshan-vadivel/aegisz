@@ -1,44 +1,63 @@
-// Home copy. Keep the whole page under ~250 words of body text.
+/*
+ * Home copy. Profile wording (docs/copy.md), plus the owner's Redesign Phase 1
+ * lines. Do not add a claim that is not in that file or in CLAUDE.md. Each piece
+ * of content appears in one place on the site.
+ */
+import { company, offerings } from "./company";
+import { howWeWork } from "./services";
+
+/** Home order: enterprise, custom engineering, assessment, products. */
+const order = [1, 2, 0, 3];
+
 export const home = {
   hero: {
-    title: "Intent-aware security, built in India.",
-    line: "AegisZ builds AI security platforms that stop harmful actions before they run.",
+    title: "Defend What Matters.",
+    line: "Cybersecurity technology, product engineering and enterprise security solutions.",
+    cta: "Explore",
   },
-  about: {
-    eyebrow: "About",
-    body: "AegisZ is an Indian cybersecurity product company. We design, build and own AI-driven security platforms that protect enterprise and government infrastructure.",
-    statement: "Attackers log in. They don't break in.",
+
+  // Vision first, then Mission, verbatim from company.ts.
+  vision: { label: "Our vision", text: company.vision },
+  mission: { label: "Our mission", text: company.mission },
+
+  why: {
+    title: "The right security technology for organisations in India.",
+    // Profile wording, verbatim. An initiative in development: no vendor names, customers or signed partnerships.
+    body: "AegisZ is developing technology partnerships and product sourcing opportunities with global cybersecurity vendors and technology providers, with the objective of bringing suitable cybersecurity solutions to the Indian market.",
+    custom: "And when you need something specific, we custom-design the security product for it.",
   },
-  vision: {
-    eyebrow: "Vision & mission",
-    // Mission as five short chips (≤ 6 words each).
-    mission: [
-      "Secure digital government for India",
-      "World-class security IP, made here",
-      "Sensitive data stays sovereign",
-      "Stop damage before it happens",
-      "Global reach through trusted partners",
+
+  process: { title: "How we work", steps: howWeWork },
+
+  offerings: { title: "What we do", items: order.map((i) => offerings[i]) },
+
+  principles: {
+    title: "What we hold to",
+    items: [
+      {
+        title: "Customer Security First",
+        body: "Prioritising genuine security requirements and delivering solutions that create meaningful customer value.",
+      },
+      {
+        title: "Architecture Before Tools",
+        body: "Understanding infrastructure, operational requirements, and security risks before recommending technologies.",
+      },
+      {
+        title: "Practical Innovation",
+        body: "Developing useful technologies and hands-on environments that address real-world cybersecurity challenges.",
+      },
+      {
+        title: "Privacy & Sovereign Readiness",
+        body: "Promoting customer control over sensitive information and supporting locally controlled security environments where appropriate.",
+      },
+      {
+        title: "Responsible Technology",
+        body: "Building and delivering cybersecurity solutions with an emphasis on trust, reliability, and accountability.",
+      },
     ],
   },
-  serve: {
-    eyebrow: "Who we serve",
-    title: "Where one misused command matters most",
-    tiles: [
-      { icon: "landmark", label: "Government", line: "Sovereign security, built in India" },
-      { icon: "bank", label: "BFSI", line: "Privileged access, fully audited" },
-      { icon: "server", label: "SaaS & technology", line: "Every production command, checked" },
-      { icon: "factory", label: "Critical infrastructure", line: "Nothing leaves the network" },
-    ],
-  },
-  // IAAC is the only product shown. Never name or describe unreleased products.
-  products: {
-    eyebrow: "Products",
-    title: "Our products",
-    line: "Stops harmful commands before they run, even as root.",
-    more: "More AegisZ products are in development.",
-  },
-  closing: {
-    title: "See IAAC stop a command before it runs.",
-    partnersLabel: "Partners",
-  },
+
+  leadership: { title: "Our team" },
+
+  closing: { title: "Let's secure what matters to you.", cta: "Connect" },
 };

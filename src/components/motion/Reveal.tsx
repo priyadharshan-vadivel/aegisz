@@ -1,31 +1,24 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { dur, easeOutExpo } from "@/styles/motion";
+import type { CSSProperties } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
   delay?: number;
+  /** Ignored; kept for older call sites (the CSS rise is fixed). */
   y?: number;
   as?: "div" | "li";
   className?: string;
 };
 
 /**
- * Fades content up once when it scrolls into view. Under prefers-reduced-motion,
- * MotionConfig (reducedMotion="user") drops the movement and keeps only the fade.
+ * Fades content up once when it scrolls into view. Pure markup: RevealObserver
+ * (mounted once in the layout) flips data-in, and CSS in globals.css does the
+ * motion. The server HTML is the finished, visible page; nothing hides until
+ * the observer arms, and it never arms under reduced motion.
  */
-export function Reveal({ children, delay = 0, y = 24, as = "div", className }: RevealProps) {
-  const Comp = as === "li" ? motion.li : motion.div;
+export function Reveal({ children, delay = 0, as: Tag = "div", className }: RevealProps) {
   return (
-    <Comp
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: dur.slow, delay, ease: easeOutExpo }}
-    >
+    <Tag data-reveal="" className={className} style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}>
       {children}
-    </Comp>
+    </Tag>
   );
 }

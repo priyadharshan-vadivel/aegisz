@@ -1,0 +1,36 @@
+# AegisZ
+
+> Cybersecurity technology, product engineering and enterprise security solutions. Built in India.
+
+AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering. Location: Tamil Nadu, India. Contact: contact@aegisz.in, +91 79049 47207.
+
+## Offerings
+
+- Cybersecurity Assessment & Advisory: helping organisations understand their security posture, identify vulnerabilities, and establish appropriate security controls.
+- Enterprise Cybersecurity Solutions: identifying and delivering suitable cybersecurity technologies aligned with organisational requirements, infrastructure, and security objectives.
+- Custom Security Design & Engineering: designing, engineering, and developing customer-specific cybersecurity products and solutions for specialised requirements and complex infrastructure.
+- Cybersecurity Products & Practical Platforms: developing proprietary cybersecurity technologies and hands-on practical platforms that strengthen infrastructure protection and build verified defender capability.
+
+## Products
+
+- IAAC: evaluates the intent of administrative commands in Linux environments before execution.
+- Practical Cyber Sandbox (prototype available): a browser-based cybersecurity proving ground where learners and security teams run real defensive missions in isolated, containerised environments.
+
+## Key pages
+
+- [Home](https://aegisz.in/)
+- [Services](https://aegisz.in/services)
+- [Assessment & Advisory](https://aegisz.in/services/assessment-advisory)
+- [Enterprise Solutions](https://aegisz.in/services/enterprise-solutions)
+- [Security Engineering](https://aegisz.in/services/security-engineering)
+- [Products](https://aegisz.in/products)
+- [IAAC](https://aegisz.in/products/iaac)
+- [Cyber Sandbox](https://aegisz.in/products/cyber-sandbox)
+- [Partnerships](https://aegisz.in/partnerships)
+- [Contact](https://aegisz.in/contact)
+- [Responsible disclosure](https://aegisz.in/security)
+
+## Social
+
+- [LinkedIn](https://www.linkedin.com/company/aegisz-cybersecurity/)
+- [Instagram](https://www.instagram.com/aegisz.co/)

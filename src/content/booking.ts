@@ -1,44 +1,44 @@
 /*
- * Cal.id booking. Every "Book a demo" CTA and the /contact cards link here; nothing is embedded.
- * Only the events below are public. Never add the Investor Meeting event to the site.
+ * Cal ID booking: the four public events, in this order. The Connect dialog and
+ * the /contact "Book a call" block both render this list, and each link opens
+ * Cal ID in a new tab. Nothing is embedded. Never add the Investor Meeting event.
+ * Import-free so `node --test` can load it.
  */
 
-/** The public Cal.id page that lists the events. Used until an event's own URL is known. */
-export const bookingProfileUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.id/priyadharshan-aegisz";
+export const bookingProfileUrl = "https://cal.id/priyadharshan-aegisz";
 
 export type BookingEvent = {
-  id: "walkthrough" | "partnership";
+  id: "enterprise" | "custom" | "partnership" | "iaac";
   title: string;
   body: string;
-  /** Minutes. Each chip links to the event with ?duration=N. */
-  durations: number[];
-  /** The event's own Cal.id URL, or null to fall back to the profile page. */
-  url: string | null;
+  url: string;
 };
 
 export const bookingEvents: BookingEvent[] = [
   {
-    id: "walkthrough",
-    title: "Product Walkthrough",
-    body: "A guided IAAC walkthrough for your team.",
-    durations: [15, 30],
-    // TODO: paste the exact Product Walkthrough event URL from cal.id/priyadharshan-aegisz.
-    url: null,
+    id: "enterprise",
+    title: "Enterprise Security Solutions",
+    body: "Find the right cybersecurity technology for your organisation, sourced from global vendors and matched to your infrastructure.",
+    url: `${bookingProfileUrl}/enterprise-security-solutions`,
+  },
+  {
+    id: "custom",
+    title: "Custom Security Design",
+    body: "Need something specific? We design and engineer security solutions built for your environment.",
+    url: `${bookingProfileUrl}/security-design`,
   },
   {
     id: "partnership",
     title: "Partnership Call",
-    body: "Explore reselling, integration or collaboration.",
-    durations: [15, 30],
-    // TODO: paste the exact Partnership Call event URL from cal.id/priyadharshan-aegisz.
-    url: null,
+    body: "For cybersecurity vendors and technology providers looking to bring their solutions to the Indian market.",
+    url: `${bookingProfileUrl}/partnership-call`,
+  },
+  {
+    id: "iaac",
+    title: "IAAC Product Demo",
+    body: "A live walkthrough of IAAC, AegisZ's Intent-Aware Access Control for Linux.",
+    url: `${bookingProfileUrl}/product-walkthrough`,
   },
 ];
 
-/** Link to an event, optionally preselecting a duration (Cal's ?duration= on multi-length events). */
-export function eventUrl(event: BookingEvent, duration?: number) {
-  if (!event.url) return bookingProfileUrl;
-  return duration ? `${event.url}?duration=${duration}` : event.url;
-}
-
-export const walkthrough = bookingEvents.find((e) => e.id === "walkthrough")!;
+export const booking = (id: BookingEvent["id"]) => bookingEvents.find((e) => e.id === id)!;

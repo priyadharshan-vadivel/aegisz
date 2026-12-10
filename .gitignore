@@ -28,3 +28,9 @@ skills-lock.json
 
 # Brand source deck (confidential). Local only.
 /brand/*.pdf
+
+# Markdown conversion of the brand profile (confidential, same content as the deck). Local only.
+/docs/AegisZ_Company_Profile_2026.md
+
+# Internal audit reports (the repo is public)
+docs/AUDIT-*.md
