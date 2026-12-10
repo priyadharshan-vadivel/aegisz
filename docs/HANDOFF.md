@@ -1,5 +1,28 @@
 # HANDOFF — AegisZ website rebuild
 
+## Phase 1b (CEO review fixes) — done, pushed, WAITING FOR REVIEW
+- **Partner:** the other relationship has ended and is removed everywhere (code, docs, logo file); `git grep -i` finds none.
+  `/partnerships` shows Dedcell Security only, links to Home's "Why", keeps the availability disclaimer.
+- **Booking:** `src/content/booking.ts` holds the four Cal ID events (read from cal.id/priyadharshan-aegisz).
+  `BookingCards` renders them in the Connect dialog (compact) and as `/contact`'s "Book a call" block; each opens in a
+  new tab with `rel="noopener noreferrer"`. `content/connect.ts` is gone; form `interests` are unchanged (the enquiry
+  form still uses every value, so none were removed).
+- **Home:** whole globe (beside the headline from `lg`, dimmed behind it below), loaded after idle (`GlobeLazy`);
+  Vision/Mission gap 354/561/482 px -> 176/176/240 px; How we work is five steps with the CEO's lines.
+- **Services:** hub and sub-pages in Home's design; no offering descriptions or process (links to `/#process`).
+  Security engineering keeps its summary and engagements. ProcessSteps is now unused outside `/components-preview`.
+- **Footer:** logo + line, the four main links, contact details, one legal row.
+- **Video:** no file in `public/media/`, so Vimeo stays (muted autoplay on view, Vimeo's own Unmute, mini-player).
+- **Perf:** framer-motion is off the shared path (CSS reveals via `RevealObserver`, CSS scroll-driven scale, CSS mobile
+  menu, no `template.tsx`). Only `/products/iaac` and `/products/cyber-sandbox` still load it (wrapped in
+  `MotionProvider` on IAAC). Home first-load JS 183 -> 127 kB.
+- **Lighthouse (local):** desktop 100/100/100/100. Mobile accessibility, best practices and SEO 100, LCP 1.0 s, CLS 0,
+  performance 80-93 (median about 84). **Not proven at 90:** `/privacy`, a plain text page, scores 78-79 on the same
+  laptop, so the local floor is below 90. Confirm with PageSpeed Insights once a build is publicly reachable
+  (previews sit behind Vercel login).
+- **Pending approval:** the small new lines listed in `docs/copy.md` ("Drafted in Phase 1b").
+- **Not touched:** `/products/iaac` still has its own 01-03 "How IAAC works" steps.
+
 ## Redesign Phase 1 (Home) — done, pushed, WAITING FOR CEO REVIEW
 Do not start other pages until Priyadharshan has reviewed Home.
 

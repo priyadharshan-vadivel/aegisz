@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
  */
 
 const DOTS = 11000;
-const DOTS_NARROW = 3600; // phones: fewer, larger dots at a lower frame rate
+const DOTS_NARROW = 2600; // phones: fewer, larger dots at a lower frame rate
 const SECONDS_PER_TURN = 60;
 const TILT = (22 * Math.PI) / 180;
 const FPS = 30;
@@ -52,7 +52,7 @@ export function HeroGlobe({ className }: { className?: string }) {
 
     const narrow = window.matchMedia("(max-width: 639px)").matches;
     const dots = buildDots(narrow ? DOTS_NARROW : DOTS);
-    const dotScale = narrow ? 0.0074 : 0.0052;
+    const dotScale = narrow ? 0.0088 : 0.0052;
     const cosT = Math.cos(TILT);
     const sinT = Math.sin(TILT);
 
@@ -82,6 +82,8 @@ export function HeroGlobe({ className }: { className?: string }) {
         const z0 = c * cLon;
         const y = y0 * cosT - z0 * sinT;
         const z = z0 * cosT + y0 * sinT;
+        // Phones skip the far side: dimmed behind the text it is barely seen, and it is half the work.
+        if (narrow && z <= 0) continue;
         const depth = z <= 0 ? 0 : z < 0.3 ? 1 : z < 0.65 ? 2 : 3;
         const path = paths[dots.colour[i] * ALPHAS.length + depth];
         const px = mid + x * R;
