@@ -15,8 +15,8 @@ const sections: LegalSection[] = [
     title: "Who we are",
     body: (
       <p>
-        AegisZ is an Indian cybersecurity technology and solutions company. We decide why and how the personal data
-        described here is used. Questions about it go to {mailLink}.
+        This site is operated by AegisZ, a proprietorship concern of Priyadharshan Vadivel. AegisZ is an Indian
+        cybersecurity technology and solutions company. We decide why and how the personal data described here is used. Questions about it go to {mailLink}.
       </p>
     ),
   },

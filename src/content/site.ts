@@ -9,8 +9,8 @@ export const site = {
     "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
   location: "Tamil Nadu, India",
   email: "contact@aegisz.in",
-  phone: "+91 90808 83442",
-  phoneHref: "tel:+919080883442",
+  phone: "+91 79049 47207",
+  phoneHref: "tel:+917904947207",
   // Vulnerability reports (/security and public/.well-known/security.txt). Keep both in step.
   securityEmail: "contact@aegisz.in",
 } as const;

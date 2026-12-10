@@ -52,11 +52,11 @@ export const company = {
     },
     {
       name: "Jejo J",
-      title: "Co-Founder & Chief Technology Officer",
+      title: "Co-Founder",
       summary:
         "Leads AegisZ's technology vision, product architecture and engineering across the platform.",
       photo: "/team/jejo-j.webp",
-      photoAlt: "Portrait of Jejo J, Co-Founder and Chief Technology Officer of AegisZ",
+      photoAlt: "Portrait of Jejo J, Co-Founder of AegisZ",
       linkedin: "https://www.linkedin.com/in/jejo-j/",
     },
     {

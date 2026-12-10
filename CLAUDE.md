@@ -82,9 +82,9 @@ We are rebuilding the whole site so it matches the **AegisZ Company Profile 2026
 ## Copy rules (must follow)
 - Use the profile's wording for offerings, products, mission, vision and principles.
 - Refer to the founder as **Priyadharshan Vadivel** (never a nickname).
-- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`), four people in this order: **Priyadharshan Vadivel (Founder & Chief Executive Officer)**, **Jejo J (Co-Founder & Chief Technology Officer)**, **Satyajith Palliyil (Director)**, **Vadivel S (Director)**. Directors have no summary and, until originals are supplied, a monogram plate. Add no one else without Priyadharshan's say-so. Never invent bios or photos.
+- Leadership is data (`company.leadership`, rendered by `Leadership.tsx`), four people in this order: **Priyadharshan Vadivel (Founder & Chief Executive Officer)**, **Jejo J (Co-Founder)**, **Satyajith Palliyil (Director)**, **Vadivel S (Director)**. Directors have no summary and, until originals are supplied, a monogram plate. Add no one else without Priyadharshan's say-so. Never invent bios or photos.
 - **Location: Tamil Nadu, India only; never mention Coimbatore.**
-- Contact: contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in.
+- Contact: contact@aegisz.in · +91 79049 47207 (phone/WhatsApp) · www.aegisz.in.
 - Remove the homepage "Who we serve" tiles (not in the profile) and the IAAC compliance block that lists PCI-DSS / SOC 2 / ISO 27001 / HIPAA / GDPR / DPDP (reads as certifications we hold). Remove every "channel partner", "distributor" and "sells and distributes AegisZ products" line, including in `company.ts` and the contact page.
 - "Attackers log in. They don't break in." belongs on the IAAC page only, not as company positioning.
 - Do NOT claim: MSSP / SOC / 24/7 monitoring; authorised distributor status; commercial availability of the Sandbox (it is a **working prototype** — label "Prototype available", CTA "Request early access"); unverified IAAC performance numbers or specs; client logos, testimonials, certifications or awards we don't have.

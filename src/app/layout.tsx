@@ -32,6 +32,7 @@ const organizationLd = {
   url: site.url,
   logo: `${site.url}/icon.png`,
   email: site.email,
+  telephone: "+91-79049-47207",
   address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
   // Empty until the company LinkedIn page exists (see companyLinkedIn in content/site.ts).
   sameAs: companyLinkedIn ? [companyLinkedIn] : [],

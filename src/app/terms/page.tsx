@@ -14,7 +14,8 @@ const sections: LegalSection[] = [
     title: "Using this site",
     body: (
       <p>
-        These terms apply when you use www.aegisz.in (the &ldquo;site&rdquo;). By using it you agree to them. If you do not
+        These terms apply when you use www.aegisz.in (the &ldquo;site&rdquo;), operated by AegisZ, a proprietorship concern
+        of Priyadharshan Vadivel. By using it you agree to them. If you do not
         agree, please do not use the site.
       </p>
     ),

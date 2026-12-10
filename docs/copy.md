@@ -85,7 +85,7 @@ photo yet; do not invent either.
 | Name | Role | Summary | Photo |
 |---|---|---|---|
 | Priyadharshan Vadivel | Founder & Chief Executive Officer | Leads AegisZ's strategy, growth, partnerships and investor relations. | `/team/priyadharshan-vadivel.webp` |
-| Jejo J | Co-Founder & Chief Technology Officer | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
+| Jejo J | Co-Founder | Leads AegisZ's technology vision, product architecture and engineering across the platform. | `/team/jejo-j.webp` |
 | Satyajith Palliyil | Director | (none) | (none: monogram) |
 | Vadivel S | Director | (none) | (none: monogram) |
 
@@ -98,7 +98,7 @@ Both portraits are the profile's own, lifted from page 13 at their native
 anything larger would be an upscale.
 
 ## Contact
-contact@aegisz.in · +91 90808 83442 (phone/WhatsApp) · www.aegisz.in · Tamil Nadu, India
+contact@aegisz.in · +91 79049 47207 (phone/WhatsApp) · www.aegisz.in · Tamil Nadu, India
 
 ---
 

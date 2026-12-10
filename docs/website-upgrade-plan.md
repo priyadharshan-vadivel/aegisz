@@ -14,11 +14,11 @@ Read this file only during the SEO stage. Canonical host is `https://aegisz.in`.
 | Cyber Sandbox | /products/cyber-sandbox | Practical Cyber Sandbox \| Hands-On Cyber Labs \| AegisZ | A browser-based cyber range where learners and security teams run real defensive missions in isolated environments. Working prototype available. | cyber range India, hands-on cybersecurity labs, cybersecurity skill verification, cybersecurity lab for universities |
 | Partnerships | /partnerships | Cybersecurity Technology Partnerships India \| AegisZ | AegisZ is building partnerships with global cybersecurity vendors to bring EDR, XDR, NDR, email, identity and OT security to the Indian market. | cybersecurity vendor partnership India, enter Indian cybersecurity market |
 | About | /about | About AegisZ \| Indian Cybersecurity Company | Mission, vision, principles and leadership of AegisZ, an Indian cybersecurity technology and solutions company. Defend What Matters. | AegisZ founders, Indian cybersecurity startup |
-| Contact | /contact | Contact AegisZ \| Book a Cybersecurity Consultation | Talk to AegisZ about security assessments, enterprise solutions, IAAC demos or partnerships. Email contact@aegisz.in or call +91 90808 83442. | contact cybersecurity company India, IAAC demo |
+| Contact | /contact | Contact AegisZ \| Book a Cybersecurity Consultation | Talk to AegisZ about security assessments, enterprise solutions, IAAC demos or partnerships. Email contact@aegisz.in or call +91 79049 47207. | contact cybersecurity company India, IAAC demo |
 
 ## JSON-LD
 
-- Organization on every page: name AegisZ, url https://aegisz.in, slogan "Defend What Matters.", email contact@aegisz.in, telephone +91-90808-83442, founder Priyadharshan Vadivel, areaServed IN. Add `sameAs` with the real LinkedIn company page once we have the URL.
+- Organization on every page: name AegisZ, url https://aegisz.in, slogan "Defend What Matters.", email contact@aegisz.in, telephone +91-79049-47207, founder Priyadharshan Vadivel, areaServed IN. Add `sameAs` with the real LinkedIn company page once we have the URL.
 - Service on each service page. SoftwareApplication on the IAAC page. BreadcrumbList on inner pages.
 - Never add ratings, reviews or offers we don't have.
 
