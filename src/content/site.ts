@@ -18,15 +18,12 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 /*
- * The profile's sitemap. /partnerships and /about are built in later stages, so
- * they 404 on the branch preview until then. The logo is the link home, so
- * "Home" is not a nav item.
+ * The logo is the link home, so "Home" is not a nav item.
  */
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "Partnerships", href: "/partnerships" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -45,7 +42,6 @@ export const footerNav: NavItem[] = [
   { label: "IAAC", href: "/products/iaac" },
   { label: "Cyber Sandbox", href: "/products/cyber-sandbox" },
   { label: "Partnerships", href: "/partnerships" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

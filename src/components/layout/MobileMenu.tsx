@@ -4,16 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { LinkButton } from "@/components/ui/Button";
-import { demoCta, mainNav } from "@/content/site";
+import { mainNav } from "@/content/site";
 import { easeOutExpo, dur } from "@/styles/motion";
 import { cn } from "@/lib/cn";
 
 const items = mainNav;
 
 /**
- * The panel is portalled to <body>: the header's backdrop-filter would otherwise become the
- * containing block for this fixed element and clip it.
+ * The panel is portalled to <body> so no header style can become its containing block.
  */
 export function MobileMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
@@ -63,7 +61,7 @@ export function MobileMenu({ pathname }: { pathname: string }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: dur.fast }}
-          className="fixed inset-0 z-[35] overflow-y-auto bg-bg/95 pt-header backdrop-blur-xl lg:hidden"
+          className="fixed inset-0 z-[35] overflow-y-auto bg-bg pt-header lg:hidden"
         >
           <nav aria-label="Mobile" className="px-gutter pt-6 pb-10">
             <ul className="flex flex-col">
@@ -92,9 +90,6 @@ export function MobileMenu({ pathname }: { pathname: string }) {
                 );
               })}
             </ul>
-            <LinkButton href={demoCta.href} size="lg" className="mt-10 w-full" onClick={() => setOpen(false)}>
-              {demoCta.label}
-            </LinkButton>
           </nav>
         </motion.div>
       )}

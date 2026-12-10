@@ -1,319 +1,162 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Section, SectionHeading } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ProcessSteps } from "@/components/ui/ProcessSteps";
-import { TerminalCard } from "@/components/ui/TerminalCard";
-import { CTABand } from "@/components/ui/CTABand";
-import { IntentPaths } from "@/components/hero/IntentPaths";
+import { buttonClasses } from "@/components/ui/Button";
 import { HeroGlobe } from "@/components/hero/HeroGlobe";
-import { LineDraw, Magnetic, Marquee, Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Reveal, ScaleOnScroll, Stagger, StaggerItem } from "@/components/motion";
 import { home } from "@/content/home";
-import { demoCta } from "@/content/site";
 import { visionVideo } from "@/content/video";
 import { ConnectDialog } from "./ConnectDialog";
 import { VideoSlot } from "./VideoSlot";
 
 /*
- * The homepage. Every string comes from src/content/home.ts, which is the
- * profile's own wording. No decorative numerals anywhere: numbers appear only
- * where order is real (the IAAC steps).
- *
- * Surfaces: two white sections only (Why AegisZ, Principles), flat, with black
- * text. Everything else is matte black or the raised ink surface. No two
- * sections share a shape: hero with globe, a statement, an asymmetric split,
- * ruled spec-sheet rows, a terminal split, a full-bleed band, two-column rows,
- * a portrait row, then the closing band.
+ * The homepage: one idea per screen, huge type, a lot of room. No cards, no
+ * eyebrow + heading + grid, no decorative icons. Numbers appear once, on the
+ * process, where the order is real.
  */
 
-/* ---------------- Hero (dark) ---------------- */
+/** Each idea gets a screen. */
+const screen = "flex min-h-[min(100svh,60rem)] flex-col justify-center py-section";
 
 /**
- * One headline, one line, one button. The word rise is CSS, not framer-motion,
- * so the LCP headline paints before hydration. The globe is a canvas in an
- * absolutely positioned, fixed-aspect box: it is never the LCP element and
- * cannot shift layout. It sits right on desktop and behind the text, dimmed, on
- * a phone.
+ * The word rise is CSS, so the LCP headline paints before hydration. The globe
+ * is an absolutely positioned, fixed-aspect canvas rising from the bottom edge:
+ * it cannot shift layout. Its upper dots are faded so the type reads over it.
  */
 export function Hero() {
   const words = home.hero.title.split(" ");
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[28%] bottom-[-8%] w-[118vw] opacity-35 sm:-right-[10%] sm:bottom-auto sm:top-1/2 sm:w-[min(62vw,560px)] sm:-translate-y-1/2 sm:opacity-100 lg:right-[1%] lg:w-[min(50vw,700px)]">
-          <HeroGlobe className="w-full" />
-        </div>
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate flex min-h-[calc(100svh-var(--ae-header-h))] flex-col items-center overflow-hidden text-center"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[38%] -z-10 flex justify-center">
+        <ScaleOnScroll leaving from={1} to={1.14} className="w-[min(132vw,60rem)] shrink-0">
+          <div className="globe-fade">
+            <HeroGlobe className="w-full" />
+          </div>
+        </ScaleOnScroll>
       </div>
-      <Container className="flex min-h-[calc(100svh-var(--ae-header-h))] flex-col justify-between gap-10 pt-12 pb-12 sm:justify-center sm:pt-16 sm:pb-20">
-        <div className="max-w-3xl">
-          <h1 id="hero-title" aria-label={home.hero.title} className="text-display text-fg">
-            {/* The space goes BETWEEN the spans: an inline-block word with a
-                non-breaking space inside left no wrap opportunity at all. */}
-            {words.map((w, i) => (
-              <Fragment key={i}>
-                {i > 0 && " "}
-                <span aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
-                  {w}
-                </span>
-              </Fragment>
-            ))}
-          </h1>
-          <p className="rise mt-8 block max-w-[38ch] text-lead text-fg-muted" style={{ animationDelay: "420ms" }}>
-            {home.hero.line}
-          </p>
-        </div>
-        <div className="rise block sm:mt-12" style={{ animationDelay: "520ms" }}>
-          <Magnetic className="flex sm:inline-flex">
-            <ConnectDialog label={home.hero.cta} className="w-full sm:w-auto" />
-          </Magnetic>
+      <Container className="pt-[clamp(3.5rem,11svh,8rem)] pb-16">
+        <h1 id="hero-title" aria-label={home.hero.title} className="text-display text-fg">
+          {words.map((w, i) => (
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <span aria-hidden className="rise" style={{ animationDelay: `${70 * i}ms` }}>
+                {w}
+              </span>
+            </Fragment>
+          ))}
+        </h1>
+        <p className="rise mx-auto mt-6 block max-w-[34ch] text-lead text-fg" style={{ animationDelay: "320ms" }}>
+          {home.hero.line}
+        </p>
+        <div className="rise mt-9 block" style={{ animationDelay: "420ms" }}>
+          <a href="#vision" className={buttonClasses("primary", "lg")}>
+            {home.hero.cta}
+          </a>
         </div>
       </Container>
     </section>
   );
 }
 
-/* ---------------- Vision and Mission (dark, raised) ---------------- */
-
-/**
- * Large type, two rows divided by hairlines, the label in a narrow left column.
- * A statement, not two cards. Both texts are the profile's, verbatim: never
- * reword them here.
- */
-export function VisionMission() {
-  const v = home.visionMission;
+function Statement({ id, label, text }: { id: string; label: string; text: string }) {
   return (
-    <section
-      id="vision-mission"
-      aria-labelledby="vision-mission-title"
-      className="border-y border-border bg-surface py-section"
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className={screen}>
       <Container>
-        <Eyebrow className="mb-5">{v.eyebrow}</Eyebrow>
-        <h2 id="vision-mission-title" className="sr-only">
-          Vision and mission
+        <Reveal className="mx-auto max-w-5xl">
+          <h2 id={`${id}-title`} className="text-lg font-semibold text-sand">
+            {label}
+          </h2>
+          <ScaleOnScroll from={0.94}>
+            <p className="mt-8 text-statement text-balance text-fg">{text}</p>
+          </ScaleOnScroll>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/** Vision first, then Mission (verbatim), then the film that says both. */
+export function VisionMission() {
+  return (
+    <>
+      <Statement id="vision" {...home.vision} />
+      <Statement id="mission" {...home.mission} />
+      {visionVideo && (
+        <section aria-label={visionVideo.title} className="pb-section">
+          <Container className="max-w-6xl">
+            <ScaleOnScroll from={0.9}>
+              <VideoSlot dockable />
+            </ScaleOnScroll>
+          </Container>
+        </section>
+      )}
+    </>
+  );
+}
+
+export function WhyAegisZ() {
+  const w = home.why;
+  return (
+    <section id="why" aria-labelledby="why-title" className={`${screen} bg-light`}>
+      <Container className="max-w-6xl">
+        <ScaleOnScroll from={0.94}>
+          <h2 id="why-title" className="max-w-[18ch] text-mega text-ink">
+            {w.title}
+          </h2>
+        </ScaleOnScroll>
+        <Reveal className="mt-12 grid gap-8 md:grid-cols-2 md:gap-16">
+          <p className="max-w-measure text-lead text-zinc-500">{w.body}</p>
+          <p className="max-w-[28ch] text-h3 text-ink">{w.custom}</p>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/** The one real sequence on the site's homepage, so the one place with numbers. */
+export function HowWeWork() {
+  const p = home.process;
+  return (
+    <section id="process" aria-labelledby="process-title" className={screen}>
+      <Container className="max-w-6xl">
+        <h2 id="process-title" className="text-lg font-semibold text-sand">
+          {p.title}
         </h2>
-        <LineDraw className="mt-8 border-border-strong" />
-        <Stagger delay={0.1}>
-          {v.panels.map((panel) => (
-            <StaggerItem
-              key={panel.key}
-              className="grid gap-5 border-b border-border-strong py-12 lg:grid-cols-[14rem_1fr] lg:gap-16 lg:py-16"
-            >
-              <p className="label text-fg-subtle">{panel.label}</p>
-              <p className="max-w-[40ch] text-h2 font-semibold tracking-[-0.02em] text-fg">{panel.text}</p>
+        <Stagger as="ul" className="mt-12">
+          {p.steps.map((s) => (
+            <StaggerItem as="li" key={s.label} className="flex items-baseline gap-5 md:gap-10">
+              <span className="w-8 shrink-0 text-lg font-semibold text-green tabular-nums">{s.number}</span>
+              <span className="text-mega text-fg">{s.label}</span>
             </StaggerItem>
           ))}
         </Stagger>
-        {visionVideo && (
-          <div className="mt-12 lg:mt-16">
-            <VideoSlot dockable />
-          </div>
-        )}
       </Container>
     </section>
   );
 }
 
-/* ---------------- Why AegisZ + three pillars (white) ---------------- */
-
-/** Asymmetric split: the overview left, the three pillars as a ruled list right. */
-export function Overview() {
-  const o = home.overview;
-  return (
-    <section id="overview" aria-labelledby="overview-title" className="bg-white py-section">
-      <Container>
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-24">
-          <div>
-            <Eyebrow tone="light" className="mb-5">
-              {o.eyebrow}
-            </Eyebrow>
-            <h2 id="overview-title" className="max-w-[22ch] text-h2 text-ink">
-              {o.title}
-            </h2>
-            <p className="mt-7 max-w-measure text-lead text-zinc-500">{o.body}</p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-medium text-zinc-500">{o.pillarsLabel}</h3>
-            <Stagger as="ul" className="mt-6">
-              {o.pillars.map((p) => (
-                <StaggerItem as="li" key={p.title}>
-                  <div className="border-t border-zinc-200 py-7">
-                    <h4 className="text-h3 text-ink">{p.title}</h4>
-                    <p className="mt-3 max-w-measure text-body text-zinc-500">{p.body}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------------- Four core offerings (dark) ---------------- */
-
-/**
- * Spec-sheet rows, full width: title, description, arrow. Each whole row is the
- * link, so the target is the full row. No cards, no boxes.
- */
+/** Whole row is the link. */
 export function Offerings() {
   const o = home.offerings;
   return (
-    <Section id="offerings" labelledBy="offerings-title">
-      <SectionHeading id="offerings-title" eyebrow={o.eyebrow} title={o.title} />
-      <Stagger as="ul" className="mt-14 border-b border-border-strong">
-        {o.items.map((item) => (
-          <StaggerItem as="li" key={item.title}>
-            <Link
-              href={item.href}
-              className="group grid items-start gap-3 border-t border-border-strong py-8 transition-colors hover:border-accent focus-visible:outline-offset-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] md:gap-12"
-            >
-              <h3 className="text-h3 text-fg">{item.title}</h3>
-              <p className="max-w-measure text-body text-fg-muted">{item.body}</p>
-              <span className="flex items-center gap-1.5 font-medium text-fg">
-                Read more
-                <ArrowUpRight
-                  aria-hidden
-                  strokeWidth={2}
-                  className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
-                />
-              </span>
-            </Link>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
-  );
-}
-
-/* ---------------- IAAC (dark, with the intent paths) ---------------- */
-
-/**
- * Split: heading and link left, the terminal card right, then the profile's
- * three-step row beneath. The intent-path diagram lives here, behind the
- * section, and on /products/iaac: it is IAAC's picture, not the company's.
- */
-export function IaacSection() {
-  const c = home.iaac;
-  return (
-    <section id="iaac" aria-labelledby="iaac-title" className="relative isolate overflow-hidden border-t border-border bg-bg py-section">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-40">
-        <IntentPaths />
-      </div>
-      <Container>
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
-          <div>
-            <Eyebrow className="mb-5">{c.eyebrow}</Eyebrow>
-            <h2 id="iaac-title" className="max-w-[24ch] text-h2 text-fg">
-              {c.title}
-            </h2>
-            <p className="mt-7 max-w-measure text-lead text-fg-muted">{c.body}</p>
-            <Link
-              href={c.href}
-              className="mt-9 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
-            >
-              {c.link}
-              <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
-            </Link>
-          </div>
-          <Reveal>
-            <TerminalCard mode="demo" />
-          </Reveal>
-        </div>
-
-        <div className="mt-20 border-t border-border-strong pt-14">
-          <h3 className="text-sm font-medium text-fg-subtle">{c.stepsLabel}</h3>
-          <ProcessSteps
-            className="mt-8"
-            steps={c.steps.map((s, i) => ({
-              number: `0${i + 1}`,
-              label: s.title,
-              body: s.body,
-            }))}
-          />
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------------- Cyber Sandbox teaser (dark) ---------------- */
-
-/**
- * A full-bleed band, not a card: the Sandbox is one thing, mentioned once. The
- * status label is "Prototype available" and the link only shows the page —
- * there is nothing to buy or sign up for.
- *
- * The band's signature motion is the keyword run beneath it: the profile's
- * mission list, text only, moving slowly. Every word is approved copy, the
- * marquee pauses on hover and focus, and reduced motion swaps the loop for the
- * same list as a static wrap.
- */
-export function SandboxTeaser() {
-  const s = home.sandbox;
-  return (
-    <section id="sandbox" aria-labelledby="sandbox-title" className="border-y border-border bg-surface py-section">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
-          <div className="max-w-2xl">
-            <Eyebrow className="mb-6">{s.eyebrow}</Eyebrow>
-            <h2 id="sandbox-title" className="text-h2 text-fg">
-              {s.title}
-            </h2>
-            <p className="mt-6 max-w-measure text-lead text-fg-muted">{s.body}</p>
-          </div>
-          <div className="flex flex-col items-start gap-6 lg:items-end">
-            <p className="inline-flex items-center rounded-pill border border-dashed border-accent px-4 py-1.5 font-mono text-label uppercase text-accent">
-              {s.status}
-            </p>
-            <Link
-              href={s.href}
-              className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
-            >
-              {s.link}
-              <ArrowUpRight aria-hidden strokeWidth={2} className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </Container>
-
-      <Marquee
-        items={s.missions}
-        label={s.missionsLabel}
-        variant="text"
-        className="mt-14 border-t border-border pt-7"
-      />
-    </section>
-  );
-}
-
-/* ---------------- Five core principles (white) ---------------- */
-
-/** Spec-sheet rows: the principle left, its line right, a hairline between. */
-export function Principles() {
-  const p = home.principles;
-  return (
-    <section id="principles" aria-labelledby="principles-title" className="bg-white py-section">
-      <Container>
-        <div className="max-w-4xl">
-          <Eyebrow tone="light" className="mb-5">
-            {p.eyebrow}
-          </Eyebrow>
-          <h2 id="principles-title" className="text-h2 text-ink">
-            {p.title}
-          </h2>
-        </div>
-        <Stagger as="ul" className="mt-14 border-b border-zinc-200">
-          {p.items.map((item) => (
-            <StaggerItem as="li" key={item.title}>
-              <div className="grid gap-3 border-t border-zinc-200 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-16">
-                <h3 className="text-h3 text-ink">{item.title}</h3>
-                <p className="max-w-measure text-body text-zinc-500">{item.body}</p>
-              </div>
+    <section id="offerings" aria-labelledby="offerings-title" className={`${screen} bg-light`}>
+      <Container className="max-w-6xl">
+        <h2 id="offerings-title" className="text-lg font-semibold text-zinc-500">
+          {o.title}
+        </h2>
+        <Stagger as="ul" className="mt-10">
+          {o.items.map((item) => (
+            <StaggerItem as="li" key={item.title} className="border-t border-zinc-200 first:border-t-0">
+              <Link href={item.href} className="group block py-10">
+                <h3 className="max-w-[24ch] text-h2 text-ink group-hover:text-accent-text">{item.title}</h3>
+                <p className="mt-4 max-w-measure text-body text-zinc-500">{item.body}</p>
+                <span className="mt-3 inline-block text-body font-semibold text-accent-text underline-offset-4 group-hover:underline">
+                  Learn more
+                </span>
+              </Link>
             </StaggerItem>
           ))}
         </Stagger>
@@ -322,16 +165,41 @@ export function Principles() {
   );
 }
 
-/* ---------------- Closing band (dark) ---------------- */
-
-export function HomeCta() {
+export function Principles() {
+  const p = home.principles;
   return (
-    <CTABand
-      title={home.closing.title}
-      body={home.closing.body}
-      cta={{ href: demoCta.href, label: "Book a demo" }}
-      secondary={{ href: "/contact", label: "Talk to us" }}
-    />
+    <section id="principles" aria-labelledby="principles-title" className={screen}>
+      <Container className="max-w-5xl">
+        <h2 id="principles-title" className="text-lg font-semibold text-sand">
+          {p.title}
+        </h2>
+        <Stagger as="ul" className="mt-14 space-y-12">
+          {p.items.map((item) => (
+            <StaggerItem as="li" key={item.title}>
+              <h3 className="text-h2 text-fg">{item.title}</h3>
+              <p className="mt-3 max-w-measure text-body text-fg-muted">{item.body}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </Container>
+    </section>
   );
 }
 
+export function Closing() {
+  const c = home.closing;
+  return (
+    <section aria-labelledby="closing-title" className={`${screen} items-center bg-light text-center`}>
+      <Container>
+        <ScaleOnScroll from={0.9}>
+          <h2 id="closing-title" className="mx-auto max-w-[16ch] text-mega text-ink">
+            {c.title}
+          </h2>
+        </ScaleOnScroll>
+        <div className="mt-12">
+          <ConnectDialog label={c.cta} />
+        </div>
+      </Container>
+    </section>
+  );
+}

@@ -11,7 +11,6 @@ const routes: { path: string; priority: number }[] = [
   { path: "/products/iaac", priority: 0.9 },
   { path: "/products/cyber-sandbox", priority: 0.8 },
   { path: "/partnerships", priority: 0.7 },
-  { path: "/about", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
   { path: "/security", priority: 0.4 },
   { path: "/privacy", priority: 0.2 },

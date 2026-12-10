@@ -1,76 +1,38 @@
 /*
- * Home copy. Every string here is the AegisZ Company Profile 2026's own wording,
- * recorded verbatim in docs/copy.md. Do not reword it, and do not add a claim
- * that is not in that file or in CLAUDE.md.
+ * Home copy. Profile wording (docs/copy.md), plus the owner's Redesign Phase 1
+ * lines. Do not add a claim that is not in that file or in CLAUDE.md. Each piece
+ * of content appears in one place on the site.
  */
-import { company, offerings, pillars } from "./company";
-import { iaac } from "./iaac";
-import { sandbox } from "./sandbox";
+import { company, offerings } from "./company";
+import { howWeWork } from "./services";
+
+/** Home order: enterprise, custom engineering, assessment, products. */
+const order = [1, 2, 0, 3];
 
 export const home = {
   hero: {
     title: "Defend What Matters.",
     line: "Cybersecurity technology, product engineering and enterprise security solutions.",
-    cta: "Connect with us",
+    cta: "Explore",
   },
 
-  /*
-   * The profile's own Vision and Mission, read from company.ts so the About
-   * stage reuses one copy. Verbatim: do not reword either, "empowering"
-   * included.
-   */
-  visionMission: {
-    eyebrow: "Vision & mission",
-    panels: [
-      { key: "vision", label: "Our vision", text: company.vision },
-      { key: "mission", label: "Our mission", text: company.mission },
-    ],
+  // Vision first, then Mission, verbatim from company.ts.
+  vision: { label: "Our vision", text: company.vision },
+  mission: { label: "Our mission", text: company.mission },
+
+  why: {
+    title: "The right security technology for organisations in India.",
+    // Profile wording, verbatim. An initiative in development: no vendor names, customers or signed partnerships.
+    body: "AegisZ is developing technology partnerships and product sourcing opportunities with global cybersecurity vendors and technology providers, with the objective of bringing suitable cybersecurity solutions to the Indian market.",
+    custom: "And when you need something specific, we custom-design the security product for it.",
   },
 
-  overview: {
-    eyebrow: "Why AegisZ",
-    title: "An Indian cybersecurity technology and solutions company",
-    body: "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
-    pillarsLabel: "How we work",
-    // The profile's three pillars, from company.ts so /services reads the same copy.
-    pillars,
-  },
+  process: { title: "How we work", steps: howWeWork },
 
-  offerings: {
-    eyebrow: "What we do",
-    title: "Four core offerings",
-    // The profile's four offerings, from company.ts; the services pages read the same copy.
-    items: offerings,
-  },
-
-  iaac: {
-    eyebrow: "Our product",
-    title: "IAAC evaluates intent before a command runs",
-    body: "IAAC evaluates the intent of administrative commands in Linux environments before execution.",
-    link: `Explore ${iaac.name}`,
-    href: iaac.href,
-    stepsLabel: "How IAAC works",
-    // iaac.steps is the profile's "How IAAC works", shared with /products/iaac.
-    steps: iaac.steps,
-  },
-
-  // One source for the Sandbox copy: src/content/sandbox.ts.
-  sandbox: {
-    eyebrow: "In development",
-    status: sandbox.label,
-    title: sandbox.name,
-    body: sandbox.oneLiner,
-    link: `See the ${sandbox.shortName}`,
-    href: sandbox.href,
-    // The profile's mission list, run as a keyword band. Approved copy, and the
-    // only keywords on this page that are not already a heading.
-    missionsLabel: "Missions in the Sandbox",
-    missions: sandbox.missions,
-  },
+  offerings: { title: "What we do", items: order.map((i) => offerings[i]) },
 
   principles: {
-    eyebrow: "Core principles",
-    title: "Five principles we build on",
+    title: "What we hold to",
     items: [
       {
         title: "Customer Security First",
@@ -95,13 +57,7 @@ export const home = {
     ],
   },
 
-  leadership: {
-    eyebrow: "Leadership",
-    title: "Who runs AegisZ",
-  },
+  leadership: { title: "Our team" },
 
-  closing: {
-    title: "See IAAC evaluate a command before it runs",
-    body: "Book a walkthrough, or tell us what you are trying to protect.",
-  },
+  closing: { title: "Let's secure what matters to you.", cta: "Connect" },
 };

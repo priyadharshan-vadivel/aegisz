@@ -1,13 +1,4 @@
-import {
-  Hero,
-  HomeCta,
-  IaacSection,
-  Offerings,
-  Overview,
-  Principles,
-  SandboxTeaser,
-  VisionMission,
-} from "@/components/sections/home";
+import { Closing, Hero, HowWeWork, Offerings, Principles, VisionMission, WhyAegisZ } from "@/components/sections/home";
 import { Leadership } from "@/components/sections/Leadership";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -19,21 +10,17 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-// TODO: customer proof (logos, case studies or quotes) once approved for publication. Do not invent.
 export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* Vision and Mission sit directly under the hero, then Why AegisZ leads
-          into the three pillars. The rest keeps its established order. */}
       <VisionMission />
-      <Overview />
+      <WhyAegisZ />
+      <HowWeWork />
       <Offerings />
-      <IaacSection />
-      <SandboxTeaser />
       <Principles />
       <Leadership />
-      <HomeCta />
+      <Closing />
     </>
   );
 }

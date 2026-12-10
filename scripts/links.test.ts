@@ -69,7 +69,7 @@ test("every header and footer link resolves 200 on every page", SKIP, async () =
   assert.ok(checked.size >= 8, `only ${checked.size} links found; the crawl is not seeing the nav`);
 });
 
-test("policy pages are in the sitemap and linked from the footer; /trust redirects to /security", SKIP, async () => {
+test("policy pages are in the sitemap and linked from the footer; /trust and /about redirect", SKIP, async () => {
   const policies = ["/privacy", "/terms", "/cookies", "/security", "/accessibility"];
   const sitemap = await (await get("/sitemap.xml")).text();
   const footer = [...hrefs(await (await get("/")).text())];
@@ -77,6 +77,9 @@ test("policy pages are in the sitemap and linked from the footer; /trust redirec
     assert.ok(sitemap.includes(`<loc>https://aegisz.in${p}</loc>`), `${p} missing from sitemap`);
     assert.ok(footer.includes(p), `${p} missing from header/footer links`);
   }
+  const about = await get("/about");
+  assert.equal(about.status, 301);
+  assert.equal(new URL(about.headers.get("location")!, BASE).pathname, "/");
   const r = await get("/trust");
   assert.equal(r.status, 301);
   assert.equal(new URL(r.headers.get("location")!, BASE).pathname, "/security");

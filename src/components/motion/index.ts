@@ -13,10 +13,10 @@
  */
 export { LineDraw } from "./LineDraw";
 export { Magnetic } from "./Magnetic";
-export { Marquee } from "./Marquee";
 export { MotionProvider } from "./MotionProvider";
 export { ParallaxLayer } from "./ParallaxLayer";
 export { Reveal } from "./Reveal";
+export { ScaleOnScroll } from "./ScaleOnScroll";
 export { ScrollProgress } from "./ScrollProgress";
 export { Stagger, StaggerItem } from "./Stagger";
 export { WordReveal } from "./WordReveal";

@@ -46,6 +46,7 @@ export function Footer() {
                 {site.phone}
               </a>
             </li>
+            <li className="inline-flex min-h-11 items-center text-fg-muted">{site.location}</li>
             {companyLinkedIn && (
               <li>
                 <a href={companyLinkedIn} target="_blank" rel="noopener noreferrer" className={linkCls}>

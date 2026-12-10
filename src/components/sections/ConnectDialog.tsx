@@ -1,17 +1,18 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { X } from "lucide-react";
 import { buttonClasses } from "@/components/ui/Button";
 import { connectOptions } from "@/content/connect";
 import { cn } from "@/lib/cn";
 
 /*
- * Hero "Connect with us". The trigger is a real link to /contact, so it works with no JS and
+ * The "Connect" button (header, closing screen). The trigger is a real link to /contact, so it works with no JS and
  * during SSR; with JS it opens a native <dialog> (showModal gives the focus trap, Esc to close
  * and focus return for free). Each choice is a plain link to /contact?interest=<allow-listed value>.
  */
-export function ConnectDialog({ label, className }: { label: string; className?: string }) {
+export function ConnectDialog({ label, className, size = "lg" }: { label: string; className?: string; size?: "sm" | "lg" }) {
+  const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
 
   const open = (e: React.MouseEvent) => {
@@ -27,25 +28,25 @@ export function ConnectDialog({ label, className }: { label: string; className?:
 
   return (
     <>
-      <a href="/contact" onClick={open} aria-haspopup="dialog" className={buttonClasses("primary", "lg", className)}>
+      <a href="/contact" onClick={open} aria-haspopup="dialog" className={buttonClasses("primary", size, className)}>
         {label}
       </a>
       <dialog
         ref={ref}
-        aria-labelledby="connect-title"
+        aria-labelledby={titleId}
         onClose={restoreScroll}
         // Clicks on the backdrop land on the <dialog> element itself, not on its content.
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close();
         }}
         className={cn(
-          "m-auto w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100svh-2rem)] overflow-y-auto rounded-lg border border-border-strong bg-surface p-0 text-fg",
+          "m-auto text-left whitespace-normal w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100svh-2rem)] overflow-y-auto rounded-lg border border-border-strong bg-surface p-0 text-fg",
           "backdrop:bg-black/70",
         )}
       >
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
-            <h2 id="connect-title" className="text-h3 text-fg">
+            <h2 id={titleId} className="text-h3 text-fg">
               How can we help?
             </h2>
             <button

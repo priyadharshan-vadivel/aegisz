@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { LinkButton } from "@/components/ui/Button";
+import { ConnectDialog } from "@/components/sections/ConnectDialog";
 import { Wordmark } from "@/components/brand/Logo";
-import { demoCta, mainNav } from "@/content/site";
+import { mainNav } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
 
@@ -28,15 +28,10 @@ export function Header() {
 
   return (
     <header
-      /*
-       * Transparent only at the very top, where it sits on a dark hero. Once
-       * scrolled it goes fully opaque rather than bg-bg/70: pages now alternate
-       * black and white sections, and a 70% black bar over a white section read
-       * as muddy grey.
-       */
+      // Clear over the hero; once scrolled, a solid translucent bar. No backdrop blur: it costs frames.
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-[var(--ae-dur-base)] ease-out-expo",
-        scrolled ? "border-border bg-bg" : "border-transparent bg-transparent",
+        scrolled ? "border-border bg-bg/92" : "border-transparent bg-transparent",
       )}
     >
       <Container className="flex h-header items-center justify-between gap-4">
@@ -69,9 +64,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <LinkButton href={demoCta.href} size="sm" className="hidden sm:inline-flex">
-            {demoCta.label}
-          </LinkButton>
+          <ConnectDialog label="Connect" size="sm" />
           <MobileMenu pathname={pathname} />
         </div>
       </Container>

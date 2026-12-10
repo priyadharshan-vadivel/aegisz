@@ -29,7 +29,9 @@ const nextConfig: NextConfig = {
       // land on a dead anchor. It goes to the homepage instead.
       { source: "/industries", destination: "/", permanent: true },
       { source: "/trust", destination: "/security", statusCode: 301 },
-      { source: "/company", destination: "/#about", permanent: true },
+      { source: "/company", destination: "/", permanent: true },
+      // The About page was folded into the homepage (Redesign Phase 1).
+      { source: "/about", destination: "/", statusCode: 301 },
       // /design-services became offering 03's page on the Services stage.
       // statusCode, not permanent: `permanent: true` emits 308, and CLAUDE.md's
       // sitemap asks for a 301 here (it reserves 308 for the www -> apex hop).
