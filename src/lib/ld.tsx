@@ -58,3 +58,17 @@ export function serviceLd({ name, description, path }: { name: string; descripti
     areaServed: { "@type": "Country", name: "India" },
   };
 }
+
+/** SoftwareApplication for a product page. Approved copy only; no offers, ratings or price. */
+export function softwareLd({ name, description, path }: { name: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    applicationCategory: "SecurityApplication",
+    operatingSystem: "Linux",
+    url: abs(path),
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  };
+}

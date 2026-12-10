@@ -6,6 +6,7 @@ import { Stagger, StaggerItem } from "@/components/motion";
 import { iaac } from "@/content/iaac";
 import { sandbox } from "@/content/sandbox";
 import { demoCta } from "@/content/site";
+import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -42,6 +43,7 @@ const products = [
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }])} />
       <section aria-labelledby="products-title" className="overflow-hidden">
         <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
           <h1 id="products-title" className="max-w-[20ch] text-display text-fg">

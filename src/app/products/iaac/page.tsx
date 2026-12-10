@@ -9,6 +9,7 @@ import { TerminalCard } from "@/components/ui/TerminalCard";
 import { Magnetic, Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
 import { iaac } from "@/content/iaac";
 import { demoCta } from "@/content/site";
+import { JsonLd, breadcrumbLd, softwareLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -34,6 +35,8 @@ export const metadata = pageMetadata({
 export default function IaacPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: iaac.name, path: iaac.href }])} />
+      <JsonLd data={softwareLd({ name: iaac.name, description: iaac.intro, path: iaac.href })} />
       {/* ---------------- Hero (dark) ---------------- */}
       <section aria-labelledby="iaac-hero" className="overflow-hidden">
         <Container className="pt-14 pb-section sm:pt-24">

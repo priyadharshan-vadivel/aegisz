@@ -5,6 +5,7 @@ import { BookingCards } from "@/components/sections/BookingCards";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { site } from "@/content/site";
 import { partners } from "@/content/company";
+import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -18,6 +19,7 @@ export default function ContactPage() {
   const metier = partners.find((p) => p.name === "Metier Genesis")!;
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       {/* 1. Book a call: native cards linking to the public Cal.id events */}
       <Section labelledBy="contact-title" className="pt-14 sm:pt-20">
         <SectionHeading

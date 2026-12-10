@@ -52,6 +52,8 @@ test("every JSON-LD block is valid JSON with the expected shape", SKIP, () => {
       }
     }
     assert.ok(types.includes("Organization") && types.includes("WebSite"), `${route}: ${types}`);
+    if (route !== "/") assert.ok(types.includes("BreadcrumbList"), `${route}: BreadcrumbList missing`);
+    if (route === "/products/iaac") assert.ok(types.includes("SoftwareApplication"), `${route}: SoftwareApplication missing`);
   }
 });
 

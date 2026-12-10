@@ -6,6 +6,7 @@ import { Magnetic, Stagger, StaggerItem } from "@/components/motion";
 import { HairlineField } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
 import { sandbox } from "@/content/sandbox";
+import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -40,6 +41,7 @@ export const metadata = pageMetadata({
 export default function CyberSandboxPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: sandbox.shortName, path: sandbox.href }])} />
       {/* ---------------- Hero (dark) ---------------- */}
       <section aria-labelledby="sandbox-hero" className="overflow-hidden">
         <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">

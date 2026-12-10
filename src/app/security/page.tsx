@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { site } from "@/content/site";
+import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -143,6 +144,7 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
 export default function SecurityPage() {
   return (
     <Section labelledBy="security-title" className="pt-14 sm:pt-20">
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Responsible disclosure", path: "/security" }])} />
       <SectionHeading
         id="security-title"
         as="h1"
@@ -173,12 +175,9 @@ export default function SecurityPage() {
       </a>
 
       <div className="mt-16 max-w-measure space-y-12">
-        {sections.map((s, i) => (
+        {sections.map((s) => (
           <section key={s.id} id={s.id} aria-labelledby={`security-${s.id}`}>
-            <h2 id={`security-${s.id}`} className="flex gap-3 text-h3 text-fg">
-              <span aria-hidden className="font-mono text-fg-subtle tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+            <h2 id={`security-${s.id}`} className="text-h3 text-fg">
               {s.title}
             </h2>
             <div className="mt-4 space-y-4 text-fg-muted">{s.body}</div>
@@ -186,10 +185,7 @@ export default function SecurityPage() {
         ))}
 
         <section id="acknowledgements" aria-labelledby="security-acknowledgements">
-          <h2 id="security-acknowledgements" className="flex gap-3 text-h3 text-fg">
-            <span aria-hidden className="font-mono text-fg-subtle tabular-nums">
-              {String(sections.length + 1).padStart(2, "0")}
-            </span>
+          <h2 id="security-acknowledgements" className="text-h3 text-fg">
             Acknowledgements
           </h2>
           <div className="mt-4 text-fg-muted">

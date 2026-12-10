@@ -1,6 +1,7 @@
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { site } from "@/content/site";
 import { POLICY_EFFECTIVE } from "@/content/legal";
+import { JsonLd, breadcrumbLd } from "@/lib/ld";
 
 export type LegalSection = { id: string; title: string; body: React.ReactNode };
 
@@ -32,6 +33,7 @@ export function LegalPage({
 }) {
   return (
     <Section labelledBy={`${slug}-title`} className="pt-14 sm:pt-20">
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: title, path: `/${slug}` }])} />
       <SectionHeading id={`${slug}-title`} as="h1" eyebrow="Legal" title={title} body={intro} />
       <p className="mt-6 text-sm text-fg-subtle">Effective {POLICY_EFFECTIVE}</p>
       <div className="mt-14 max-w-measure space-y-12">
