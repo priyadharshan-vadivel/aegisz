@@ -1,5 +1,26 @@
 # HANDOFF — AegisZ website rebuild
 
+## Launch job (2026-12-11)
+**Retention (done):** `vercel.json` cron calls `GET /api/cron/purge-leads` daily at 21:30 UTC (03:00 IST). It needs
+`Authorization: Bearer $CRON_SECRET` (401 otherwise, including when the secret is unset). It deletes leads whose
+`created_at` and `consent_at` are both older than 12 months and logs only `purged N lead(s)`. Test: `scripts/retention.test.ts`.
+Resend logs and inbox copies are not purged: delete them by hand. `/privacy` says deletion is automatic; effective 11 December 2026.
+
+**Production env vars (Vercel → Settings → Environment Variables → Production):**
+`DATABASE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `DOWNLOAD_SECRET`,
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, **`CRON_SECRET` (new: random 32+ chars, `openssl rand -hex 32`)**.
+Turnstile fails closed in production, so a missing Turnstile key rejects every lead.
+
+**Pre-merge check (local `VERCEL_ENV=production` build):** every sitemap route 200; `/about` 301 `/`, `/design-services` 301
+`/services/security-engineering`, `/industries` 308 `/`, `/trust` 301 `/security`, www 308 apex; CSP, HSTS, nosniff,
+X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP present; no X-Robots-Tag; robots, sitemap, llms.txt,
+security.txt, manifest, OG image served; JSON-LD parsed by `seo.test.ts`; 109/109 tests.
+
+**Live domain blocker (found 2026-12-11):** `https://aegisz.in` answers **307 → https://www.aegisz.in** (Vercel domain
+setting), and our code sends www → apex (308). Together they loop. Before merging: Vercel → Project → Settings →
+Domains → make `aegisz.in` the primary (no redirect) and set `www.aegisz.in` to "Redirect to aegisz.in" (308).
+Cloudflare proxies in front of Vercel (`Server: cloudflare`); check that it has no page rule or redirect of its own.
+
 ## Legal/policy upgrade + social links + final recheck (done 2026-12-10, pushed)
 
 **NEEDS LEGAL REVIEW** (lawyer to read `/privacy`, `/cookies`, `/terms`, `/security`, `/accessibility` before launch). Every open item:
