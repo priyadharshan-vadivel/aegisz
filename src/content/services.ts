@@ -24,15 +24,15 @@ const offering = (number: string) => offerings.find((o) => o.number === number)!
 const pillar = (number: string) => pillars.find((p) => p.number === number)!;
 
 /**
- * CLAUDE.md's process pattern (signature layout 6):
- * 01 Understand → 02 Design → 03 Engineer → 04 Validate.
- * Labels only — the profile gives no bodies for these steps, so none are written.
+ * How we work: the one numbered sequence on Home. Wording approved by
+ * Priyadharshan (Phase 1b). Shown only on Home; other pages link to /#process.
  */
 export const howWeWork = [
-  { number: "01", label: "Understand" },
-  { number: "02", label: "Design" },
-  { number: "03", label: "Engineer" },
-  { number: "04", label: "Validate" },
+  { number: "01", label: "Understand", body: "We sit with your team to understand your environment and security requirements." },
+  { number: "02", label: "Design", body: "We recommend the right approach: a proven product from a global vendor, or a solution built for you." },
+  { number: "03", label: "Engineer", body: "We source the product from the vendor, or engineer the solution ourselves." },
+  { number: "04", label: "Validate", body: "We test it against your defined security objectives." },
+  { number: "05", label: "Deploy", body: "We deploy it into your infrastructure and network." },
 ] as const;
 
 export const servicesHub = {
@@ -120,11 +120,5 @@ export const designServices = {
     "Sovereign or air-gapped deployments where no data may leave the network.",
     "Sector-specific controls for regulated industries such as banking, insurance and critical infrastructure.",
     "Integration of AegisZ enforcement and audit capabilities into a customer's existing systems.",
-  ],
-  process: [
-    { number: "01", label: "Requirement", body: "We map the threat model, compliance obligations and operating environment." },
-    { number: "02", label: "Design", body: "We propose the architecture and scope, reusing proven AegisZ components where possible." },
-    { number: "03", label: "Build and validate", body: "We develop, test and pilot in the customer's environment." },
-    { number: "04", label: "Deploy and support", body: "We hand over with documentation, then provide updates and support." },
   ],
 } as const;

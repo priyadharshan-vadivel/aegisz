@@ -1,31 +1,17 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { CTABand } from "@/components/ui/CTABand";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { LinkButton } from "@/components/ui/Button";
-import { RuleCard } from "@/components/ui/RuleCard";
-import { Stagger, StaggerItem } from "@/components/motion";
+import { ConnectDialog } from "@/components/sections/ConnectDialog";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { servicesHub } from "@/content/services";
 import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(servicesHub.meta);
 
-const [one, two, three, four] = servicesHub.offerings;
-
 /*
- * The services hub: one overview statement, then the profile's four offerings
- * at four different sizes.
- *
- * Deliberately not a four-card grid — Home already shows these four as one, and
- * CLAUDE.md forbids repeating an identical card grid down the site. 01 is an
- * editorial block, 02 and 03 are numbered cards at two widths with 02 dropped
- * down the page, and 04 is a full-width row that leaves /services for
- * /products, because offering 04 is the products area and has no service page.
- *
- * Signature motion: one Stagger walks the four blocks in, and the rule above
- * them draws itself across.
+ * The services hub, Home's design. The offerings' descriptions and "How we
+ * work" are told once, on Home; here each offering is a title that links to
+ * its page, and the process links back to Home.
  */
 export default function ServicesPage() {
   return (
@@ -37,120 +23,45 @@ export default function ServicesPage() {
         ])}
       />
 
-      <section aria-labelledby="services-title">
-        <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
-          <h1 id="services-title" className="max-w-[22ch] text-display text-fg">
+      <section aria-labelledby="services-title" className="flex min-h-[min(80svh,52rem)] flex-col justify-center py-section">
+        <Container className="max-w-5xl">
+          <h1 id="services-title" className="max-w-[16ch] text-display text-fg">
             {servicesHub.title}
           </h1>
           <p className="mt-8 max-w-measure text-lead text-fg-muted">{servicesHub.overview}</p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="offerings-title" className="bg-light py-section">
+        <Container className="max-w-5xl">
+          <h2 id="offerings-title" className="text-lg font-semibold text-zinc-500">
+            What we do
+          </h2>
+          <Stagger as="ul" className="mt-8">
+            {servicesHub.offerings.map((o) => (
+              <StaggerItem as="li" key={o.href} className="border-t border-zinc-200 first:border-t-0">
+                <Link href={o.href} className="group block py-8">
+                  <span className="block max-w-[22ch] text-h2 text-ink group-hover:text-accent-text">{o.title}</span>
+                </Link>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <Link href="/#process" className="mt-10 inline-flex min-h-11 items-center font-semibold text-accent-text underline-offset-4 hover:underline">
+            See how we work
+          </Link>
+        </Container>
+      </section>
+
+      <section aria-labelledby="services-cta-title" className="py-section text-center">
+        <Container className="max-w-4xl">
+          <h2 id="services-cta-title" className="text-mega text-fg">
+            Tell us what you need to protect
+          </h2>
           <div className="mt-10">
-            <LinkButton href="/contact" size="lg">
-              Talk to us
-            </LinkButton>
+            <ConnectDialog label="Connect" />
           </div>
         </Container>
       </section>
-
-      <section aria-labelledby="offerings-title" className="bg-white py-section">
-        <Container>
-          <Eyebrow tone="light" className="mb-5">
-            What we do
-          </Eyebrow>
-          <h2 id="offerings-title" className="max-w-[24ch] text-h2 text-ink">
-            Four core offerings
-          </h2>
-          <Stagger className="mt-16 grid gap-x-12 gap-y-16 lg:grid-cols-12">
-            {/* 01 — the wide one: the offering name at section size. */}
-            <StaggerItem className="lg:col-span-7">
-              <Link href={one.href} className="group block rounded-sm focus-visible:outline-offset-4">
-                <div className="border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo group-hover:-translate-y-0.5 group-hover:border-accent group-focus-visible:-translate-y-0.5 group-focus-visible:border-accent motion-reduce:group-hover:translate-y-0 motion-reduce:group-focus-visible:translate-y-0">
-                  <h3 className="max-w-[22ch] text-h2 text-ink">{one.title}</h3>
-                  <p className="mt-6 max-w-measure text-lead text-zinc-500">{one.body}</p>
-                  <ReadMore />
-                </div>
-              </Link>
-            </StaggerItem>
-
-            {/* 02 — narrow, and dropped down the page so the row is not a pair. */}
-            <StaggerItem className="lg:col-span-4 lg:col-start-9 lg:pt-24">
-              <Link href={two.href} className="group block rounded-sm focus-visible:outline-offset-4">
-                <RuleCard
-                  title={two.title}
-                  tone="light"
-                  titleAs="h3"
-                  interactive
-                  body={
-                    <>
-                      {two.body}
-                      <ReadMore />
-                    </>
-                  }
-                />
-              </Link>
-            </StaggerItem>
-
-            {/* 03 — half width, under 02, so the three read down and to the right. */}
-            <StaggerItem className="lg:col-span-5 lg:col-start-8">
-              <Link href={three.href} className="group block rounded-sm focus-visible:outline-offset-4">
-                <RuleCard
-                  title={three.title}
-                  tone="light"
-                  titleAs="h3"
-                  interactive
-                  body={
-                    <>
-                      {three.body}
-                      <ReadMore />
-                    </>
-                  }
-                />
-              </Link>
-            </StaggerItem>
-
-            {/* 04 — the products area. A row, not a card, because it leaves /services. */}
-            <StaggerItem className="lg:col-span-12">
-              <Link
-                href={four.href}
-                className="group grid gap-6 rounded-sm border-t border-zinc-200 pt-7 transition-[transform,border-color] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-accent focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12"
-              >
-                <div>
-                  <h3 className="text-h3 text-ink">{four.title}</h3>
-                  <p className="mt-3 max-w-measure text-body text-zinc-500">{four.body}</p>
-                </div>
-                <span className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-text">
-                  {servicesHub.productsLink}
-                  <ArrowUpRight
-                    aria-hidden
-                    strokeWidth={2}
-                    className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </Link>
-            </StaggerItem>
-          </Stagger>
-        </Container>
-      </section>
-
-      {/* The /products band's heading, already approved, and no body line: there
-          is no closing copy for services in docs/copy.md and none is invented. */}
-      <CTABand
-        id="services-cta"
-        title="Tell us what you need to protect"
-        cta={{ href: "/contact", label: "Talk to us" }}
-      />
     </>
-  );
-}
-
-function ReadMore() {
-  return (
-    <span className="mt-5 flex items-center gap-1.5 font-medium text-ink">
-      Read more
-      <ArrowUpRight
-        aria-hidden
-        strokeWidth={2}
-        className="size-4 transition-transform duration-[var(--ae-dur-fast)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </span>
   );
 }
