@@ -1,52 +1,44 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LAND_B64, LAND_H, LAND_W } from "@/lib/landMask";
+import { EARTH_B64, EARTH_H, EARTH_PALETTE, EARTH_W } from "@/lib/earthTexture";
 import { cn } from "@/lib/cn";
 
 /*
- * The hero globe: land-only dots on a Fibonacci sphere, orthographic, flat.
- * Canvas 2D, no dependency. Nothing but dots and one pulse ring over Tamil Nadu.
- *
- * Dots are drawn in four opacity buckets so a frame is five fills, not two
- * thousand. Back-facing dots are the same dot at a lower opacity: no blur, glow,
- * shadow or gradient anywhere. Colours are read from the theme tokens.
+ * The hero globe: dots on a Fibonacci sphere, each coloured from a 180x90 Earth
+ * texture, orthographic and flat. Canvas 2D, no dependency, no glow. Dots are
+ * pre-bucketed by colour so a frame is a few dozen fills, not thousands.
+ * Back-facing dots are the same colour at low opacity.
  */
 
-const CANDIDATES = 7000; // ~29% land -> ~2,000 dots
+const DOTS = 7500;
 const SECONDS_PER_TURN = 60;
-const TILT = (20 * Math.PI) / 180;
+const TILT = (22 * Math.PI) / 180;
 const FPS = 30;
-const INDIA = { lat: 11, lon: 78 };
-const START_LON = 72; // centre longitude of the static / first frame
-
-const rad = (d: number) => (d * Math.PI) / 180;
+const START_LON = 62; // centre longitude of the static / first frame
+const ALPHAS = [0.1, 0.5, 0.8, 1]; // back, rim, mid, facing
 
 function buildDots() {
-  const bytes = Uint8Array.from(atob(LAND_B64), (c) => c.charCodeAt(0));
-  const isLand = (lat: number, lon: number) => {
-    const col = Math.min(LAND_W - 1, Math.floor(((lon + 180) / 360) * LAND_W));
-    const row = Math.min(LAND_H - 1, Math.floor(((90 - lat) / 180) * LAND_H));
-    const i = row * LAND_W + col;
-    return (bytes[i >> 3] >> (7 - (i & 7))) & 1;
-  };
-  const sinLat: number[] = [];
-  const cosLat: number[] = [];
-  const sinLon: number[] = [];
-  const cosLon: number[] = [];
+  const bytes = Uint8Array.from(atob(EARTH_B64), (c) => c.charCodeAt(0));
   const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < CANDIDATES; i++) {
-    const s = 1 - (2 * (i + 0.5)) / CANDIDATES; // sin(lat)
-    const lat = (Math.asin(s) * 180) / Math.PI;
-    let lon = ((i * golden * 180) / Math.PI) % 360;
-    lon = ((lon + 540) % 360) - 180;
-    if (!isLand(lat, lon)) continue;
-    sinLat.push(s);
-    cosLat.push(Math.sqrt(1 - s * s));
-    sinLon.push(Math.sin(rad(lon)));
-    cosLon.push(Math.cos(rad(lon)));
+  const sinLat = new Float32Array(DOTS);
+  const cosLat = new Float32Array(DOTS);
+  const sinLon = new Float32Array(DOTS);
+  const cosLon = new Float32Array(DOTS);
+  const colour = new Uint8Array(DOTS);
+  for (let i = 0; i < DOTS; i++) {
+    const s = 1 - (2 * (i + 0.5)) / DOTS; // sin(lat)
+    const lon = (((i * golden) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    const col = Math.min(EARTH_W - 1, Math.floor(((lon + Math.PI) / (2 * Math.PI)) * EARTH_W));
+    const row = Math.min(EARTH_H - 1, Math.floor(((Math.PI / 2 - Math.asin(s)) / Math.PI) * EARTH_H));
+    const t = row * EARTH_W + col;
+    colour[i] = t % 2 ? bytes[t >> 1] & 15 : bytes[t >> 1] >> 4;
+    sinLat[i] = s;
+    cosLat[i] = Math.sqrt(1 - s * s);
+    sinLon[i] = Math.sin(lon);
+    cosLon[i] = Math.cos(lon);
   }
-  return { n: sinLat.length, sinLat, cosLat, sinLon, cosLon };
+  return { sinLat, cosLat, sinLon, cosLon, colour };
 }
 
 export function HeroGlobe({ className }: { className?: string }) {
@@ -54,91 +46,57 @@ export function HeroGlobe({ className }: { className?: string }) {
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const css = getComputedStyle(document.documentElement);
-    const orange = css.getPropertyValue("--ae-accent").trim() || "orange";
-    const white = css.getPropertyValue("--ae-white").trim() || "white";
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
     const dots = buildDots();
     const cosT = Math.cos(TILT);
     const sinT = Math.sin(TILT);
-    const indiaLat = { s: Math.sin(rad(INDIA.lat)), c: Math.cos(rad(INDIA.lat)) };
 
-    let size = 0;
-    let dpr = 1;
     const fit = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = canvas.clientWidth;
-      canvas.width = Math.round(size * dpr);
-      canvas.height = Math.round(size * dpr);
+      const px = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+      canvas.width = px;
+      canvas.height = px;
     };
-
-    // Opacity buckets for front dots; index 0 is the back hemisphere.
-    const ALPHAS = [0.14, 0.42, 0.68, 0.92];
 
     const draw = (t: number) => {
       const w = canvas.width;
-      const R = w * 0.48;
-      const cx = w / 2;
-      const cy = w / 2;
-      const dotR = Math.max(1, w * 0.0042);
-      // Spin: the Earth turns eastward, so the centre longitude decreases.
-      const centre = rad(START_LON - (360 * t) / SECONDS_PER_TURN);
+      const R = w * 0.495;
+      const mid = w / 2;
+      const dot = Math.max(1, w * 0.0038);
+      // The Earth turns eastward, so the centre longitude decreases.
+      const centre = ((START_LON - (360 * t) / SECONDS_PER_TURN) * Math.PI) / 180;
       const sc = Math.sin(centre);
       const cc = Math.cos(centre);
+      const paths: Path2D[] = Array.from({ length: EARTH_PALETTE.length * ALPHAS.length }, () => new Path2D());
 
-      ctx.clearRect(0, 0, w, w);
-      const paths = ALPHAS.map(() => new Path2D());
-      const whites = new Path2D();
-
-      for (let i = 0; i < dots.n; i++) {
-        const sl = dots.sinLon[i];
-        const cl = dots.cosLon[i];
-        const sLon = sl * cc - cl * sc;
-        const cLon = cl * cc + sl * sc;
+      for (let i = 0; i < DOTS; i++) {
+        const sLon = dots.sinLon[i] * cc - dots.cosLon[i] * sc;
+        const cLon = dots.cosLon[i] * cc + dots.sinLon[i] * sc;
         const c = dots.cosLat[i];
         const x = c * sLon;
         const y0 = dots.sinLat[i];
         const z0 = c * cLon;
         const y = y0 * cosT - z0 * sinT;
         const z = z0 * cosT + y0 * sinT;
-        const px = cx + x * R;
-        const py = cy - y * R;
-        const target =
-          z <= 0 ? paths[0] : z < 0.12 && i % 4 === 0 ? whites : paths[z < 0.35 ? 1 : z < 0.7 ? 2 : 3];
-        target.moveTo(px + dotR, py);
-        target.arc(px, py, dotR, 0, Math.PI * 2);
+        const depth = z <= 0 ? 0 : z < 0.3 ? 1 : z < 0.65 ? 2 : 3;
+        const path = paths[dots.colour[i] * ALPHAS.length + depth];
+        const px = mid + x * R;
+        const py = mid - y * R;
+        // Dots shrink toward the limb, which is what reads as a sphere.
+        const r = dot * (depth === 0 ? 0.7 : 0.55 + 0.45 * z);
+        path.moveTo(px + r, py);
+        path.arc(px, py, r, 0, Math.PI * 2);
       }
 
-      ctx.fillStyle = orange;
-      paths.forEach((p, k) => {
-        ctx.globalAlpha = ALPHAS[k];
-        ctx.fill(p);
-      });
-      ctx.globalAlpha = 0.9;
-      ctx.fillStyle = white;
-      ctx.fill(whites);
-
-      // One pulse ring on Tamil Nadu, only while it faces the viewer.
-      const sLon = Math.sin(rad(INDIA.lon)) * cc - Math.cos(rad(INDIA.lon)) * sc;
-      const cLon = Math.cos(rad(INDIA.lon)) * cc + Math.sin(rad(INDIA.lon)) * sc;
-      const x = indiaLat.c * sLon;
-      const y0 = indiaLat.s;
-      const z0 = indiaLat.c * cLon;
-      const y = y0 * cosT - z0 * sinT;
-      const z = z0 * cosT + y0 * sinT;
-      if (z > 0.3) {
-        const face = Math.min(1, (z - 0.3) / 0.4);
-        const phase = (t % 2.6) / 2.6;
-        ctx.globalAlpha = (1 - phase) * 0.9 * face;
-        ctx.strokeStyle = orange;
-        ctx.lineWidth = Math.max(1, w * 0.003);
-        ctx.beginPath();
-        ctx.arc(cx + x * R, cy - y * R, dotR * (2 + phase * 9), 0, Math.PI * 2);
-        ctx.stroke();
+      ctx.clearRect(0, 0, w, w);
+      // Back faces first, then front.
+      for (let d = 0; d < ALPHAS.length; d++) {
+        ctx.globalAlpha = ALPHAS[d];
+        for (let k = 0; k < EARTH_PALETTE.length; k++) {
+          ctx.fillStyle = EARTH_PALETTE[k];
+          ctx.fill(paths[k * ALPHAS.length + d]);
+        }
       }
       ctx.globalAlpha = 1;
     };
@@ -152,7 +110,7 @@ export function HeroGlobe({ className }: { className?: string }) {
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS) return;
+      if (now - last < 1000 / FPS - 2) return;
       t += Math.min((now - last) / 1000, 0.1);
       last = now;
       draw(t);
@@ -167,7 +125,7 @@ export function HeroGlobe({ className }: { className?: string }) {
         running = false;
         cancelAnimationFrame(raf);
       }
-      if (!want && reduce.matches) draw(0);
+      if (reduce.matches) draw(0);
     };
 
     fit();
