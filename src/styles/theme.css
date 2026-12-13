@@ -48,7 +48,7 @@
   --ae-allow: var(--ae-white);
   --ae-block: var(--ae-accent);
   --ae-review: var(--ae-zinc-400);
-  --ae-danger: var(--ae-logo); /* errors stay orange; never colour alone: prefix + 2px border */
+  --ae-danger: #ff8a80; /* errors: never colour alone, always the "Error:" prefix + 2px border. Orange stays logo-only. */
   --ae-focus: var(--ae-blue); /* >= 3:1 on both black and white */
   --ae-plate: var(--ae-white); /* partner logos ship on white */
 
@@ -67,7 +67,6 @@
   --ae-text-body: 1.0625rem; /* 17px */
   --ae-text-label: 0.875rem; /* 14px small label, sentence case */
   --ae-radius-media: 24px;
-  --ae-text-label: 0.875rem; /* 14px small label, sentence case */
 
   --ae-radius-sm: 8px;
   --ae-radius-md: 14px;

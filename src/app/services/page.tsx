@@ -54,7 +54,7 @@ export default function ServicesPage() {
       <CTABand
         id="services-cta"
         title="Not sure which service fits?"
-        body="Tell us the systems and the risk on a short call. We will say whether it is an assessment, a rollout or a build."
+        body="Tell us the systems and the risk on a short call. We will say whether it is an assessment, consulting, a rollout or a build."
         cta={{ href: "/contact", label: "Book a call" }}
       />
     </>
