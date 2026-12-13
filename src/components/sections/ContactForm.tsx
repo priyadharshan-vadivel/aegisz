@@ -99,7 +99,7 @@ export function ContactForm() {
           onChange={(e) => setInterest(e.target.value)}
           aria-invalid={errors.interest ? true : undefined}
           aria-describedby={errors.interest ? `${id("interest")}-err` : undefined}
-          className={cn(inputBase, errors.interest ? "border-danger" : "border-border-strong")}
+          className={cn(inputBase, errors.interest ? "border-2 border-danger" : "border-border-strong")}
         >
           <option value="" disabled>
             Choose one
@@ -129,7 +129,7 @@ export function ContactForm() {
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${id("message")}-err` : undefined}
           placeholder="Your environment, fleet size, compliance needs or timeline"
-          className={cn(inputBase, errors.message ? "border-danger" : "border-border-strong")}
+          className={cn(inputBase, errors.message ? "border-2 border-danger" : "border-border-strong")}
         />
         {errors.message && (
           <p id={`${id("message")}-err`} className="mt-1.5 text-sm text-danger">
@@ -144,7 +144,7 @@ export function ContactForm() {
 
       {state.kind === "error" && (
         <p role="alert" className="text-sm text-danger">
-          {state.message} You can also email{" "}
+          <span className="font-semibold">Error:</span> {state.message} You can also email{" "}
           <a href={`mailto:${site.email}`} className="underline underline-offset-4">
             {site.email}
           </a>

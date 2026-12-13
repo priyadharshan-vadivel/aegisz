@@ -23,7 +23,7 @@
   --ae-sand: #d9c99a; /* rare highlight, dark surfaces only */
   --ae-logo: #ff5100; /* the AegisZ mark ONLY */
   --ae-light: #f5f5f7;
-  --ae-ink: #1d1d1f; /* text on light */
+  --ae-ink: color-mix(in oklab, var(--ae-black) 88%, var(--ae-zinc-500)); /* text on light, from the zinc ramp */
   --ae-white: #ffffff;
   --ae-zinc-200: #d2d2d7; /* hairlines on light */
   --ae-zinc-400: #a1a1a6; /* secondary text on dark (7.9:1) */
@@ -40,7 +40,7 @@
   --ae-border-strong: #2c323d;
   --ae-fg: #f5f5f7;
   --ae-fg-muted: var(--ae-zinc-400);
-  --ae-fg-subtle: #8e8e93; /* 6.2:1 on base */
+  --ae-fg-subtle: color-mix(in oklab, var(--ae-zinc-400) 70%, var(--ae-zinc-500)); /* between zinc 400 and 500, >= 4.5:1 on base */
   --ae-cta: var(--ae-blue);
   --ae-cta-fg: var(--ae-white);
   --ae-accent-fg: var(--ae-black);
@@ -48,11 +48,10 @@
   --ae-allow: var(--ae-white);
   --ae-block: var(--ae-accent);
   --ae-review: var(--ae-zinc-400);
-  --ae-danger: #ff8a80;
+  --ae-danger: var(--ae-logo); /* errors stay orange; never colour alone: prefix + 2px border */
   --ae-focus: var(--ae-blue); /* >= 3:1 on both black and white */
   --ae-plate: var(--ae-white); /* partner logos ship on white */
 
-  --ae-shadow-tile: none;
 }
 
 /* ---------- Theme-independent ---------- */
@@ -60,15 +59,13 @@
   --ae-font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --ae-font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Type scale. Hero headline tops out at 72px (4.5rem) per the profile, not 120px. */
-  --ae-text-display: clamp(2.75rem, 1.2rem + 6.6vw, 6rem); /* 44px -> 96px */
-  --ae-text-mega: clamp(2.5rem, 1.1rem + 5.4vw, 5rem); /* one-idea screens */
+  /* Type scale: five sizes. text-display and text-mega resolve to h1, text-statement to h2,
+     text-lead to h3, so old class names keep working without a sixth value. */
   --ae-text-h1: clamp(2.5rem, 1rem + 4.8vw, 4.5rem);
-  --ae-text-statement: clamp(2rem, 1rem + 3.6vw, 3.5rem);
   --ae-text-h2: clamp(1.875rem, 1rem + 2.6vw, 3rem);
   --ae-text-h3: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);
-  --ae-text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --ae-text-body: 1.0625rem; /* 17px */
+  --ae-text-label: 0.875rem; /* 14px small label, sentence case */
   --ae-radius-media: 24px;
   --ae-text-label: 0.875rem; /* 14px small label, sentence case */
 
@@ -138,11 +135,11 @@
   --font-sans: var(--ae-font-sans);
   --font-mono: var(--ae-font-mono);
 
-  --text-display: var(--ae-text-display);
+  --text-display: var(--ae-text-h1);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 800;
-  --text-mega: var(--ae-text-mega);
+  --text-mega: var(--ae-text-h1);
   --text-mega--line-height: 1.05;
   --text-mega--letter-spacing: -0.03em;
   --text-mega--font-weight: 800;
@@ -150,7 +147,7 @@
   --text-h1--line-height: 1.02;
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 800;
-  --text-statement: var(--ae-text-statement);
+  --text-statement: var(--ae-text-h2);
   --text-statement--line-height: 1.06;
   --text-statement--letter-spacing: -0.02em;
   --text-statement--font-weight: 800;
@@ -162,7 +159,7 @@
   --text-h3--line-height: 1.25;
   --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 700;
-  --text-lead: var(--ae-text-lead);
+  --text-lead: var(--ae-text-h3);
   --text-lead--line-height: 1.5;
   --text-body: var(--ae-text-body);
   --text-body--line-height: 1.6;
@@ -170,6 +167,13 @@
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0;
   --text-label--font-weight: 600;
+  /* Tailwind's default steps point at the same five tokens. */
+  --text-sm: var(--ae-text-label);
+  --text-sm--line-height: 1.4;
+  --text-base: var(--ae-text-body);
+  --text-base--line-height: 1.6;
+  --text-lg: var(--ae-text-h3);
+  --text-lg--line-height: 1.4;
 
   --radius-sm: var(--ae-radius-sm);
   --radius-md: var(--ae-radius-md);
@@ -184,6 +188,5 @@
   --container-site: var(--ae-container-max);
   --container-measure: var(--ae-measure);
 
-  --shadow-tile: var(--ae-shadow-tile);
   --ease-out-expo: var(--ae-ease-out-expo);
 }

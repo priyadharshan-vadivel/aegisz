@@ -29,11 +29,11 @@ export function TextField({ id, name, label, error, required, type = "text", aut
         autoComplete={autoComplete}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-err` : undefined}
-        className={cn(inputBase, error ? "border-danger" : "border-border-strong")}
+        className={cn(inputBase, error ? "border-2 border-danger" : "border-border-strong")}
       />
       {error && (
         <p id={`${id}-err`} className="mt-1.5 text-sm text-danger">
-          {error}
+          <span className="font-semibold">Error:</span> {error}
         </p>
       )}
     </div>
@@ -70,12 +70,12 @@ export function PhoneField({ id, error }: { id: string; error?: string }) {
           placeholder="98765 43210"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-err` : undefined}
-          className={cn(inputBase, "min-w-0", error ? "border-danger" : "border-border-strong")}
+          className={cn(inputBase, "min-w-0", error ? "border-2 border-danger" : "border-border-strong")}
         />
       </div>
       {error && (
         <p id={`${id}-err`} className="mt-1.5 text-sm text-danger">
-          {error}
+          <span className="font-semibold">Error:</span> {error}
         </p>
       )}
     </div>
@@ -98,7 +98,7 @@ export function ConsentField({ id, error }: { id: string; error?: string }) {
           aria-describedby={error ? `${id}-err` : undefined}
           className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--color-accent)]"
         />
-        <label htmlFor={id} className="cursor-pointer text-[0.9375rem] text-fg-muted">
+        <label htmlFor={id} className="cursor-pointer text-body text-fg-muted">
           {consentBefore}
           <Link href="/privacy" className="text-fg underline underline-offset-4">
             {CONSENT_LINK_TEXT}
@@ -108,7 +108,7 @@ export function ConsentField({ id, error }: { id: string; error?: string }) {
       </div>
       {error && (
         <p id={`${id}-err`} className="mt-1.5 text-sm text-danger">
-          {error}
+          <span className="font-semibold">Error:</span> {error}
         </p>
       )}
     </div>

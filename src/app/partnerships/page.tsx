@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { buttonClasses } from "@/components/ui/Button";
+import { CTABand } from "@/components/ui/CTABand";
 import { booking } from "@/content/booking";
 import { partners, partnersDisclaimer } from "@/content/company";
 import { JsonLd, breadcrumbLd } from "@/lib/ld";
@@ -75,23 +75,15 @@ export default function PartnershipsPage() {
         </section>
       ))}
 
-      <section aria-labelledby="partners-cta-title" className="py-section text-center">
-        <Container className="max-w-4xl">
-          <h2 id="partners-cta-title" className="text-mega text-fg">
-            {call.title}
-          </h2>
-          <p className="mx-auto mt-6 max-w-measure text-lead text-fg-muted">{call.body}</p>
-          <a
-            href={call.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClasses("primary", "lg", "mt-10")}
-          >
-            Book a partnership call<span className="sr-only"> (opens Cal ID in a new tab)</span>
-          </a>
-          <p className="mx-auto mt-16 max-w-measure text-sm text-fg-subtle">{partnersDisclaimer}</p>
-        </Container>
-      </section>
+      <CTABand
+        id="partners-cta"
+        title="Bringing a vendor product to India?"
+        body={call.body}
+        cta={{ href: call.url, label: "Book a partnership call" }}
+      />
+      <Container className="max-w-5xl pb-section">
+        <p className="max-w-measure text-sm text-fg-subtle">{partnersDisclaimer}</p>
+      </Container>
     </>
   );
 }
