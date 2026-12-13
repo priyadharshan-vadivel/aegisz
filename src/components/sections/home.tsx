@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { buttonClasses } from "@/components/ui/Button";
 import { GlobeLazy } from "@/components/hero/GlobeLazy";
-import { Reveal } from "@/components/motion/Reveal";
 import { ScaleOnScroll } from "@/components/motion/ScaleOnScroll";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { home } from "@/content/home";
@@ -66,14 +65,12 @@ export function Hero() {
 
 function Statement({ id, label, text }: { id: string; label: string; text: string }) {
   return (
-    <Reveal>
+    <div>
       <h2 id={`${id}-title`} className="text-lg font-semibold text-sand">
         {label}
       </h2>
-      <ScaleOnScroll from={0.94}>
-        <p className="mt-8 text-statement text-balance text-fg">{text}</p>
-      </ScaleOnScroll>
-    </Reveal>
+      <p className="mt-8 text-statement text-balance text-fg">{text}</p>
+    </div>
   );
 }
 
@@ -111,15 +108,13 @@ export function WhyAegisZ() {
   return (
     <section id="why" aria-labelledby="why-title" className={`${screen} bg-light`}>
       <Container className="max-w-6xl">
-        <ScaleOnScroll from={0.94}>
-          <h2 id="why-title" className="max-w-[18ch] text-mega text-ink">
-            {w.title}
-          </h2>
-        </ScaleOnScroll>
-        <Reveal className="mt-12 grid gap-8 md:grid-cols-2 md:gap-16">
+        <h2 id="why-title" className="max-w-[18ch] text-mega text-ink">
+          {w.title}
+        </h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-16">
           <p className="max-w-measure text-lead text-zinc-500">{w.body}</p>
           <p className="max-w-[28ch] text-h3 text-ink">{w.custom}</p>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
@@ -159,9 +154,9 @@ export function Offerings() {
         <h2 id="offerings-title" className="text-lg font-semibold text-zinc-500">
           {o.title}
         </h2>
-        <Stagger as="ul" className="mt-10">
+        <ul className="mt-10">
           {o.items.map((item) => (
-            <StaggerItem as="li" key={item.title} className="border-t border-zinc-200 first:border-t-0">
+            <li key={item.title} className="border-t border-zinc-200 first:border-t-0">
               <Link href={item.href} className="group block py-10">
                 <h3 className="max-w-[24ch] text-h2 text-ink group-hover:text-accent-text">{item.title}</h3>
                 <p className="mt-4 max-w-measure text-body text-zinc-500">{item.body}</p>
@@ -169,9 +164,9 @@ export function Offerings() {
                   Learn more
                 </span>
               </Link>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </ul>
       </Container>
     </section>
   );
@@ -185,14 +180,14 @@ export function Principles() {
         <h2 id="principles-title" className="text-lg font-semibold text-sand">
           {p.title}
         </h2>
-        <Stagger as="ul" className="mt-14 space-y-12">
+        <ul className="mt-14 space-y-12">
           {p.items.map((item) => (
-            <StaggerItem as="li" key={item.title}>
+            <li key={item.title}>
               <h3 className="text-h2 text-fg">{item.title}</h3>
               <p className="mt-3 max-w-measure text-body text-fg-muted">{item.body}</p>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </ul>
       </Container>
     </section>
   );
@@ -203,11 +198,9 @@ export function Closing() {
   return (
     <section aria-labelledby="closing-title" className={`${screen} items-center bg-light text-center`}>
       <Container>
-        <ScaleOnScroll from={0.9}>
-          <h2 id="closing-title" className="mx-auto max-w-[16ch] text-mega text-ink">
-            {c.title}
-          </h2>
-        </ScaleOnScroll>
+        <h2 id="closing-title" className="mx-auto max-w-[16ch] text-mega text-ink">
+          {c.title}
+        </h2>
         <div className="mt-12">
           <ConnectDialog label={c.cta} />
         </div>

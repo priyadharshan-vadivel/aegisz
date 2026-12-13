@@ -12,9 +12,9 @@ export function Card({ as: Tag = "div", className, interactive, children }: Card
   return (
     <Tag
       className={cn(
-        "rounded-tile border border-border bg-surface p-7 shadow-tile sm:p-8",
+        "rounded-tile border border-border bg-surface p-7 sm:p-8",
         interactive &&
-          "transition-[border-color,transform] duration-[var(--ae-dur-base)] ease-out-expo hover:-translate-y-0.5 hover:border-border-strong focus-within:border-border-strong",
+          "transition-colors duration-[var(--ae-dur-fast)] hover:border-border-strong focus-within:border-border-strong",
         className,
       )}
     >

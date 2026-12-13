@@ -34,13 +34,16 @@ Our Mission:
 | 02 | Product Engineering | Developing proprietary cybersecurity products, practical defence platforms, and tailored customer security solutions. |
 | 03 | Technology Ecosystem | Developing relationships with international cybersecurity vendors to evaluate, position, and bring enterprise security technologies to the Indian market. |
 
-## Four core offerings
+## Core offerings (four from the profile, plus Consulting added Dec 2026)
 | # | Offering | Description |
 |---|---|---|
-| 01 | Cybersecurity Assessment & Advisory | Helping organisations understand their security posture, identify vulnerabilities, and establish appropriate security controls. |
+| 01 | Cybersecurity Assessment (site name; profile: Assessment & Advisory) | Helping organisations understand their security posture, identify vulnerabilities, and establish appropriate security controls. |
 | 02 | Enterprise Cybersecurity Solutions | Identifying and delivering suitable cybersecurity technologies aligned with organisational requirements, infrastructure, and security objectives. |
 | 03 | Custom Security Design & Engineering | Designing, engineering, and developing customer-specific cybersecurity products and solutions for specialised requirements and complex infrastructure. |
 | 04 | Cybersecurity Products & Practical Platforms | Developing proprietary cybersecurity technologies and hands-on practical platforms that strengthen infrastructure protection and build verified defender capability. |
+| 05 | Cybersecurity Consulting | Independent, vendor-neutral guidance to plan, prioritise and strengthen your organisation's security. |
+
+Consulting areas of engagement (approved by Priyadharshan, Dec 2026; not in the 2026 profile): Security strategy and roadmap · Architecture and technology selection advisory · Vendor-neutral solution evaluation · Security policy and governance guidance · Incident readiness planning · Ongoing technical advisory.
 
 ## IAAC
 The **only** approved description of what IAAC does:

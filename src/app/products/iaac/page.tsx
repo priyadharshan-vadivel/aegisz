@@ -188,7 +188,7 @@ export default function IaacPage() {
       {/* ---------------- 06 Try it (dark band) ---------------- */}
       <section id="try-it" aria-labelledby="try-title" className="border-y border-border bg-surface py-section">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
             <div>
               <Eyebrow className="mb-5">
                 Try it

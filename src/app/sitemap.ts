@@ -5,6 +5,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/services", priority: 0.9 },
   { path: "/services/assessment-advisory", priority: 0.8 },
+  { path: "/services/consulting", priority: 0.8 },
   { path: "/services/enterprise-solutions", priority: 0.8 },
   { path: "/services/security-engineering", priority: 0.8 },
   { path: "/products", priority: 0.9 },

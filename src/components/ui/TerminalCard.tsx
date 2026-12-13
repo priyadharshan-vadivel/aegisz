@@ -48,7 +48,7 @@ function Chrome({ caption }: { caption: string }) {
       <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
       <span aria-hidden className="size-2.5 rounded-full bg-border-strong" />
       {/* fg-muted, not fg-subtle: #71717A on the terminal surface is 3.9:1, under AA. */}
-      <span className="ml-2 truncate font-mono text-[0.75rem] text-fg-muted">{caption}</span>
+      <span className="ml-2 truncate font-mono text-label text-fg-muted">{caption}</span>
     </div>
   );
 }
@@ -66,7 +66,7 @@ function Panel({
     <div
       ref={ref}
       className={cn(
-        "overflow-hidden rounded-lg border border-border-strong bg-surface text-left shadow-tile",
+        "overflow-hidden rounded-lg border border-border-strong bg-surface text-left",
         className,
       )}
     >
@@ -195,7 +195,7 @@ function Transcript({ still, caption, className }: { still: boolean; caption: st
         aria-hidden
         className={cn(
           "space-y-5 font-mono leading-relaxed",
-          still ? "p-5 text-[0.75rem]" : "min-h-[17rem] p-5 text-[0.8125rem] sm:p-7 sm:text-[0.9375rem]",
+          still ? "p-5 text-label" : "min-h-[17rem] p-5 text-label sm:p-7 sm:text-body",
         )}
       >
         {shown.map((l, i) => (
@@ -249,7 +249,7 @@ function Interactive({ caption, tone, className }: { caption: string; tone: Tone
       <Panel>
         <Chrome caption={caption} />
 
-        <div className="flex min-h-[15rem] flex-col justify-end gap-4 p-5 font-mono text-[0.8125rem] leading-relaxed sm:p-7 sm:text-[0.9375rem]">
+        <div className="flex min-h-[15rem] flex-col justify-end gap-4 p-5 font-mono text-label leading-relaxed sm:p-7 sm:text-body">
           {log.length === 0 && (
             <p className="text-fg-subtle">
               Type any Linux command, or pick one below. We&apos;ll show what IAAC would decide.
@@ -291,7 +291,7 @@ function Interactive({ caption, tone, className }: { caption: string; tone: Tone
             />
             <button
               type="submit"
-              className="rounded-sm border border-border-strong px-2.5 py-1 text-[0.75rem] text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
+              className="rounded-sm border border-border-strong px-2.5 py-1 text-label text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
             >
               Run
             </button>
@@ -316,7 +316,7 @@ function Interactive({ caption, tone, className }: { caption: string; tone: Tone
                   inputRef.current?.focus();
                 }}
                 className={cn(
-                  "rounded-pill border px-3.5 py-1.5 font-mono text-[0.75rem] transition-colors",
+                  "rounded-pill border px-3.5 py-1.5 font-mono text-label transition-colors",
                   dark
                     ? "border-border-strong text-fg hover:border-fg-subtle hover:bg-surface-2"
                     : "border-zinc-200 text-ink hover:border-zinc-500 hover:bg-zinc-100",

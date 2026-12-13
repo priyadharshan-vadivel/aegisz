@@ -7,9 +7,9 @@ import { JsonLd, breadcrumbLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Book a call",
+  title: "Book a Cybersecurity Call",
   description:
-    "Book a call with AegisZ about enterprise security solutions, custom security design, a partnership or an IAAC demo, or send us a message.",
+    "Book a cybersecurity call with AegisZ about consulting, enterprise security solutions, custom security design, a partnership or an IAAC demo.",
   path: "/contact",
 });
 
@@ -22,7 +22,7 @@ export default function ContactPage() {
       <section aria-labelledby="contact-title" className="py-section">
         <Container className="max-w-5xl">
           <h1 id="contact-title" className="text-mega text-fg">
-            Book a call
+            Book a cybersecurity call
           </h1>
           <p className="mt-6 max-w-measure text-lead text-fg-muted">Pick the call that fits. Booking opens in a new tab.</p>
           <div className="mt-14">
