@@ -171,7 +171,7 @@
   --text-sm--line-height: 1.4;
   --text-base: var(--ae-text-body);
   --text-base--line-height: 1.6;
-  --text-lg: var(--ae-text-h3);
+  --text-lg: var(--ae-text-body); /* was 18px; nearest of the five sizes (wordmark, section labels) */
   --text-lg--line-height: 1.4;
 
   --radius-sm: var(--ae-radius-sm);
