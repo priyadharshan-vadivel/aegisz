@@ -6,8 +6,8 @@
 import { company, offerings } from "./company";
 import { howWeWork } from "./services";
 
-/** Home order: enterprise, custom engineering, assessment, products. */
-const order = [1, 2, 0, 3];
+/** Home order: enterprise, custom engineering, assessment, consulting, products. */
+const order = [2, 3, 0, 1, 4];
 
 export const home = {
   hero: {

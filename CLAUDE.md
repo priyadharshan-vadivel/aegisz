@@ -49,7 +49,7 @@ Reference: apple.com. Minimal, very generous space, huge confident type, one ide
 - **Booking:** the four Cal ID events in `src/content/booking.ts` (Enterprise Security Solutions, Custom Security Design, Partnership Call, IAAC Product Demo) drive both the Connect dialog and the `/contact` "Book a call" block; each opens in a new tab.
 
 ## Sitemap
-`/` · `/services` · `/services/assessment-advisory` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
+`/` · `/services` · `/services/assessment-advisory` · `/services/consulting` · `/services/enterprise-solutions` · `/services/security-engineering` · `/products` · `/products/iaac` · `/products/cyber-sandbox` · `/partnerships` · `/contact` · plus the policy pages `/privacy`, `/terms`, `/cookies`, `/security` (responsible disclosure; `/trust` 301s to it) and `/accessibility`, all linked from the footer.
 301 redirects: `/about` → `/`, and `/design-services` → `/services/security-engineering` (in `next.config.ts` redirects, or `vercel.json`). `/insights` is out of scope for this phase.
 
 ## Copy rules (must follow)

@@ -39,11 +39,11 @@ export const servicesHub = {
   meta: {
     title: "Cybersecurity Services in India",
     description:
-      "Cybersecurity assessment and advisory, enterprise security solutions and custom security design and engineering from AegisZ, built in India.",
+      "Cybersecurity assessment and consulting, enterprise security solutions and custom security design and engineering from AegisZ, built in India.",
     path: "/services",
   },
   eyebrow: "Services",
-  title: "Cybersecurity services, built in India",
+  title: "Cybersecurity services and consulting, built in India",
   // copy.md, "Positioning" → Overview. Verbatim.
   overview:
     "AegisZ is an Indian cybersecurity technology and solutions company focused on protecting digital infrastructure through proprietary security products, enterprise cybersecurity solutions, and tailored security engineering.",
@@ -67,14 +67,25 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     path: "/services/assessment-advisory",
-    short: "Assessment & advisory",
+    short: "Assessment",
     offering: offering("01"),
     pillar: pillar("01"),
     meta: {
-      title: "Cybersecurity Assessment & Advisory in India",
+      title: "Cybersecurity Assessment in India",
       description: offering("01").body,
     },
     interest: "assessment-advisory",
+  },
+  {
+    path: "/services/consulting",
+    short: "Consulting",
+    offering: offering("05"),
+    pillar: pillar("01"),
+    meta: {
+      title: "Cybersecurity Consulting in India",
+      description: offering("05").body,
+    },
+    interest: "consulting",
   },
   {
     path: "/services/enterprise-solutions",
@@ -105,6 +116,19 @@ export const servicePages: ServicePage[] = [
 ];
 
 export const servicePage = (path: string) => servicePages.find((p) => p.path === path)!;
+
+/** Areas of engagement on /services/consulting. */
+export const consulting = {
+  heading: "Areas of engagement",
+  areas: [
+    "Security strategy and roadmap",
+    "Architecture and technology selection advisory",
+    "Vendor-neutral solution evaluation",
+    "Security policy and governance guidance",
+    "Incident readiness planning",
+    "Ongoing technical advisory",
+  ],
+} as const;
 
 /*
  * The old /design-services copy, moved to /services/security-engineering.

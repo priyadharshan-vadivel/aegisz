@@ -45,7 +45,7 @@ export default function ProductsPage() {
       <section aria-labelledby="products-title" className="overflow-hidden">
         <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
           <h1 id="products-title" className="max-w-[20ch] text-display text-fg">
-            Two products, built in India
+            Cybersecurity products built in India
           </h1>
           <p className="mt-8 max-w-[44ch] text-lead text-fg-muted">
             Proprietary cybersecurity technologies and hands-on practical platforms.

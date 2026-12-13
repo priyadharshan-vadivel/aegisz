@@ -68,9 +68,15 @@ export const pillars = [
 export const offerings = [
   {
     number: "01",
-    title: "Cybersecurity Assessment & Advisory",
+    title: "Cybersecurity Assessment",
     body: "Helping organisations understand their security posture, identify vulnerabilities, and establish appropriate security controls.",
     href: "/services/assessment-advisory",
+  },
+  {
+    number: "05",
+    title: "Cybersecurity Consulting",
+    body: "Independent, vendor-neutral guidance to plan, prioritise and strengthen your organisation's security.",
+    href: "/services/consulting",
   },
   {
     number: "02",
