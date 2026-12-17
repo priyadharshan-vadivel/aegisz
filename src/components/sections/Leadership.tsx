@@ -12,10 +12,12 @@ export function Leadership() {
         <h2 id="team-title" className="text-center text-mega text-fg">
           {home.leadership.title}
         </h2>
+        {/* Each person spans three subgrid rows (photo, name, title), so names and titles
+            line up across a row even when one wraps. */}
         {/* 168px at most, so the smallest (340px) source stays sharp on 2x screens. */}
-        <Stagger as="ul" className="mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-4">
+        <Stagger as="ul" className="mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-3">
           {company.leadership.map((p) => (
-            <StaggerItem as="li" key={p.name} className="text-center">
+            <StaggerItem as="li" key={p.name} className="row-span-3 grid grid-rows-subgrid gap-y-0 text-center">
               <Image
                 src={p.photo}
                 alt={`${p.name}, ${p.title}`}
