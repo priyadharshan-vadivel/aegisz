@@ -35,9 +35,8 @@ export const company = {
     { name: "Satyajith Palliyil", title: "Director", photo: "/team/satyajith-palliyil.webp" },
     { name: "Vadivel S", title: "Director", photo: "/team/vadivel-s.webp" },
     { name: "Jejo J", title: "Co-Founder", photo: "/team/jejo-j.webp" },
-    // Waiting on new photos; uncomment once public/team/anush-satyajit.webp and louis-lloyd.webp are final.
-    // { name: "Anush Satyajit", title: "Cybersecurity Lead", photo: "/team/anush-satyajit.webp" },
-    // { name: "Lloyd Lewis", title: "Cybersecurity Lead", photo: "/team/louis-lloyd.webp" },
+    { name: "Anush Satyajit", title: "Cybersecurity Lead", photo: "/team/anush-satyajit.webp" },
+    { name: "Lloyd Lewis", title: "Cybersecurity Lead", photo: "/team/louis-lloyd.webp" },
   ] as Leader[],
 };
 
