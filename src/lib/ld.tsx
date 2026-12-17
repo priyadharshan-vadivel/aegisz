@@ -21,6 +21,9 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
+/** One id for the AegisZ Organization, so every block's publisher/provider points at the same node. */
+export const orgId = `${site.url}/#organization`;
+
 const abs = (path: string) => `${site.url}${path === "/" ? "" : path}`;
 
 /** BreadcrumbList for an inner page. Pass the trail without the page's own host. */
@@ -52,6 +55,7 @@ export function serviceLd({ name, description, path }: { name: string; descripti
     url: abs(path),
     provider: {
       "@type": "Organization",
+      "@id": orgId,
       name: site.name,
       url: site.url,
     },
@@ -60,15 +64,27 @@ export function serviceLd({ name, description, path }: { name: string; descripti
 }
 
 /** SoftwareApplication for a product page. Approved copy only; no offers, ratings or price. */
-export function softwareLd({ name, description, path }: { name: string; description: string; path: string }) {
+export function softwareLd({
+  name,
+  description,
+  path,
+  applicationCategory = "SecurityApplication",
+  operatingSystem = "Linux",
+}: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name,
     description,
-    applicationCategory: "SecurityApplication",
-    operatingSystem: "Linux",
+    applicationCategory,
+    operatingSystem,
     url: abs(path),
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", "@id": orgId, name: site.name, url: site.url },
   };
 }
