@@ -217,11 +217,11 @@ export default function IaacPage() {
             <div className="md:pt-2">
               <p className="max-w-measure text-lead text-zinc-500">{iaac.deployment}</p>
               <p className="mt-6 max-w-measure text-body text-zinc-500">
-                Try it hands-on in the{" "}
+                IAAC also powers the pre-execution threat defence missions in the{" "}
                 <Link href="/products/cyber-sandbox" className="font-medium text-accent-text underline-offset-4 hover:underline">
                   Practical Cyber Sandbox
                 </Link>
-                , where its pre-execution missions run.
+                .
               </p>
               <Link
                 href="/contact"
