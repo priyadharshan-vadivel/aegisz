@@ -6,7 +6,8 @@ import { Magnetic, Stagger, StaggerItem } from "@/components/motion";
 import { HairlineField } from "@/components/sections/sandbox";
 import { EarlyAccessForm } from "@/components/sections/EarlyAccessForm";
 import { sandbox } from "@/content/sandbox";
-import { JsonLd, breadcrumbLd } from "@/lib/ld";
+import Link from "next/link";
+import { JsonLd, breadcrumbLd, softwareLd } from "@/lib/ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -42,6 +43,16 @@ export default function CyberSandboxPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, { name: sandbox.shortName, path: sandbox.href }])} />
+      {/* Browser-based (docs/copy.md), so the OS is the browser. No offers or price: it is a prototype. */}
+      <JsonLd
+        data={softwareLd({
+          name: sandbox.name,
+          description: sandbox.oneLiner,
+          path: sandbox.href,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web browser",
+        })}
+      />
       {/* ---------------- Hero (dark) ---------------- */}
       <section aria-labelledby="sandbox-hero" className="overflow-hidden">
         <Container className="pt-14 pb-20 sm:pt-24 sm:pb-24">
@@ -174,6 +185,13 @@ export default function CyberSandboxPage() {
             <p className="mt-6 max-w-measure text-lead text-fg-muted">
               Tell us who you are and what you&apos;d use it for. We&apos;ll be in touch about access as the platform
               develops.
+            </p>
+            <p className="mt-6 max-w-measure text-body text-fg-muted">
+              Its pre-execution threat defence missions are powered by{" "}
+              <Link href="/products/iaac" className="font-medium text-accent underline-offset-4 hover:underline">
+                AegisZ IAAC
+              </Link>
+              .
             </p>
           </div>
           <div className="lg:pt-2">

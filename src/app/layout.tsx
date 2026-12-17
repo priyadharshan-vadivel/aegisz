@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontMono, fontSans } from "@/styles/fonts";
 import { site, social } from "@/content/site";
+import { orgId } from "@/lib/ld";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": orgId,
   name: site.name,
   url: site.url,
   logo: `${site.url}/icon.png`,
