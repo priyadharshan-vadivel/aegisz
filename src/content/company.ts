@@ -10,8 +10,10 @@
 export type Leader = {
   name: string;
   title: string;
-  /** Square portrait under public/. */
-  photo: string;
+  /** Square portrait under public/. Omit for an initials tile. */
+  photo?: string;
+  /** Shown on the tile when there is no photo. */
+  initials?: string;
 };
 
 export const company = {
@@ -37,6 +39,7 @@ export const company = {
     { name: "Jejo J", title: "Co-Founder", photo: "/team/jejo-j.webp" },
     { name: "Anush Satyajit", title: "Cybersecurity Lead", photo: "/team/anush-satyajit.webp" },
     { name: "Lloyd Lewis", title: "Cybersecurity Lead", photo: "/team/louis-lloyd.webp" },
+    { name: "Naresh Kumar B", title: "Consultant", initials: "NK" },
   ] as Leader[],
 };
 
